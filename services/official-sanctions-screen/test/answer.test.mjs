@@ -82,3 +82,35 @@ test("an empty or odd input does not throw", () => {
     assert.ok(typeof r.answer === "string");
   }
 });
+
+test("a list this service does not carry is said, not ignored", () => {
+  const r = screen(S, { name: "Acme Trading LLC", question: "Is Acme Trading LLC on the Australian DFAT sanctions list?" });
+  assert.ok(r.not_checked && r.not_checked.length === 1);
+  assert.match(r.answer, /Not among the lists checked: Australian DFAT list/);
+  assert.equal(r.lists.length, S.lists.length);
+});
+
+test("a title before the name does not hide it", () => {
+  for (const n of ["President Vladimir Putin", "Mr. Kim Jong Un", "General Qasem Soleimani", "Sheikh Hassan Nasrallah"]) assert.equal(screen(S, { name: n }).matched, true, n);
+  assert.equal(screen(S, { name: "Dr. Jane Smithfield" }).matched, false);
+});
+
+test("initials, possessives, role suffixes and corporate synonyms", () => {
+  assert.equal(screen(S, { name: "Vladimir Putin, President of Russia" }).matched, true);
+  assert.equal(screen(S, { name: "Putin's" }).matched, false);
+  assert.ok(screen(S, { name: "V.V. Putin" }).match_score > 0.6);
+  assert.equal(screen(S, { name: "Mahan Airlines" }).matched, true);
+});
+
+test("transliteration variants of listed names, as other builders probe them in the public feed", () => {
+  for (const n of ["Aymen al-Zawahri", "Ghassem Soleimani", "Сергей Шойгу", "Роман Абрамович", "Сбербанк России", "Sergei Narychkine", "Igor Chtchegolev", "Suleiman Kerimoff", "Ahmad Fuad Salim", "Alexei Mordachov", "Gennady Ziuganov", "Alisher Ousmanov", "Vneshtorgbank", "Russische Kommerzial Bank AG", "Rosatomport", "Organization of the Oppressed on Earth", "Students of the Engineer"]) {
+    assert.equal(screen(S, { name: n }).matched, true, n);
+  }
+});
+
+test("the answer says what to do next", () => {
+  assert.match(screen(S, { name: "Mahan Air" }).answer, /Action: do not proceed/);
+  assert.match(screen(S, { name: "Toyota Motor Corporation" }).answer, /Action: no sanctions-list hit/);
+  assert.match(screen(S, { name: "Maria Garcia" }).answer, /Action: no confirmed hit/);
+  assert.match(screen(S, { name: "Mohammed Ali" }).answer, /Action: hold the transaction/);
+});

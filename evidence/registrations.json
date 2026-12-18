@@ -13,9 +13,9 @@
   "tx": "0x03a1a9b4ff012548dc97b1088a2e7958c3035c9f292fa79b732e40682847b03f",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/pubmed-paper-search.yaml",
-  "scored_epoch": 217,
-  "rank": 8,
-  "score": 0.9747
+  "scored_epoch": 218,
+  "rank": 7,
+  "score": 0.9906
  },
  {
   "id": 6364,
@@ -31,9 +31,9 @@
   "tx": "0xa3499c3bb9182f545ba4022493b2933d35a8794c0baaa3ca30e12995ccdcb318",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/arxiv-preprint-search.yaml",
-  "scored_epoch": 217,
-  "rank": 1,
-  "score": 0.9989
+  "scored_epoch": 218,
+  "rank": 22,
+  "score": 0.5742
  },
  {
   "id": 6365,
@@ -157,9 +157,9 @@
   "tx": "0x4ca5baea8e5daf3206a2c5701d4c7182b4d143779dc5843ebcc0f59cdf4204e9",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/wikidata-company-profile.yaml",
-  "scored_epoch": 217,
-  "rank": 10,
-  "score": 0.0019
+  "scored_epoch": 218,
+  "rank": 5,
+  "score": 0.9918
  },
  {
   "id": 6372,

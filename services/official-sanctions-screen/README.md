@@ -43,17 +43,19 @@ Each list is read from its publisher. About 39,500 entries and 120,000 names in 
 - Names are folded (accents, case, punctuation) and split into words. Legal forms (Ltd, LLC, JSC, GmbH, "Public Joint Stock Company") and particles are set aside.
 - Each word is compared with the listed words by spelling distance and by transliteration rules (Mohammed, Muhammad, Mohamed; Qaddafi, Gaddafi; Yuri, Iurii; Wladimir, Vladimir). Rare words weigh more than common ones. Cyrillic and Greek input is transliterated and also compared with the original-script names on the lists.
 - A listed person also answers to the first given name plus the family name ("Imad Khamis" for "KHAMIS, Imad Mohammad Deeb"). That counts as a match for review, not a certain one.
-- Weak aliases, one-word look-alikes and names that only share some words come back under `possible_matches`. They are never counted as a match. A query word that is a listed word with other names added ("Maria Garcia" against "GAXIOLA GARCIA, Maria Elena") is shown as a partial overlap.
+- A weak alias that is written exactly on a list (not a bare common word) counts as a match for review. Spelling variants of a weak alias, one-word look-alikes and names that only share some words come back under `possible_matches` and are not counted as a match. A query word that is a listed word with other names added ("Maria Garcia" against "GAXIOLA GARCIA, Maria Elena") is shown as a partial overlap.
 - Wallet addresses (EVM, Bitcoin, Tron, Solana and the other chains OFAC lists), IMO numbers and ID numbers are matched exactly.
 - The request may name lists ("on the OFAC SDN list"). The verdict then covers those lists and `also_listed` says where else the name appears.
 - A date of birth or country in the request is used. A different birth year turns a match into a review.
 
 ## Checked
 
-- `node --test test/` runs 51 tests: 41 on reading requests, 10 on the answers.
-- `node test/eval_fresh.mjs --n 250 --seed 7` builds its own inputs from the lists and from names that are not on them. Result on 2,647 inputs: 2,148 of 2,153 listed names and variants found (99.77 percent: exact names, aliases, "First Last" order, middle names dropped, one-letter typos, legal form left out, Cyrillic names, 190 wallet addresses, 80 IMO numbers) and 494 of 494 clean names (144 company names that are not listed, 250 common person names, 100 random addresses and IMO numbers) kept clear.
+- `node --test test/` runs 59 tests: 43 on reading requests, 15 on the answers and 1 on the prepared index.
+- `node test/eval_fresh.mjs --n 250 --seed 7` builds its own inputs from the lists and from names that are not on them. Result on 3,141 inputs: 2,639 of 2,647 listed names and variants found (99.70 percent; exact names, aliases, "First Last" order, middle names dropped, one-letter typos, a reordered name with a typo, an alias with a typo, legal form left out, Cyrillic names, 190 wallet addresses, 80 IMO numbers) and 494 of 494 clean names kept clear (144 company names that are not listed, 250 common person names, 100 random addresses and IMO numbers).
+- `node test/feed_battery.mjs feed.jsonl` runs every distinct name that real callers sent to this Intent in the public request feed (56 names in 12 hours) and compares the matched flag with the answer of the miner that served it: the same on 53. On the other 3 that miner answered "not listed" for names that are on the lists ("Rostec State Corporation", "Сбербанк России", "Igor Chtchegolev").
+- `node test/attribution.mjs`: for 1,500 random listed entries the answer names the right list and id in all 1,500.
 - 39 more fresh queries (listed organisations and people, spelling variants, clean names, wallets, a vessel, Cyrillic names) were put to six other public sanctions miners next to this one. This service agreed with their majority on 31, was tied on 3 and differed on 5. On those five it was right against the lists: an OFAC-listed Tron wallet, a ship on the UK list, the Cyrillic names of Putin and Sberbank and the spelling "Kadirov" for Kadyrov.
-- Answer time: 2 to 20 ms of work per request. The index loads in about 1.3 seconds on a cold start.
+- Answer time: 2 to 20 ms of work per request. The prepared index loads in about 0.5 seconds on a cold start on a laptop (1.3 seconds when built from the list files).
 
 ## Independence
 
@@ -62,7 +64,7 @@ The wallet that publishes this miner also holds the Evaluator adapter for this f
 ## Files
 
 - `lib/` the matcher: `text.mjs` (folding, similarity), `index.mjs` (search structures), `match.mjs` (candidates and scoring), `parse.mjs` (reading a request), `answer.mjs` (the answer).
-- `api/index.js` the Vercel function. `data/index.json.gz` the index built by `build_index.py` one level up in the lane, `public/d/` the registered descriptor.
+- `api/index.js` the Vercel function. `data/index.json.gz` is the index built by `build_index.py`, `data/search.json.gz` its prepared copy that the function loads when it starts (`node prepare_index.mjs` writes it, `lib/prepared.mjs` reads it; it is not committed here and the function builds from the index when it is missing), `public/d/` the registered descriptor.
 - `test/` the tests, `eval_fresh.mjs`, `regress.mjs` (run before every deploy) and `serve.mjs` (the same handler on a local port).
 
 ## Attribution

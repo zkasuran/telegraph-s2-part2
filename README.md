@@ -1,6 +1,6 @@
 # Telegraph Season II Part 2: miners, adapters and evaluation material
 
-Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The first twelve miners were registered and the evaluation rows uploaded on 17 December. The sanctions screen (official-sanctions-screen, registration 6481) was built and registered on 18 December; the node lists it as pending. Of the adapters, 11 were registered from 17 December and 13 on 15 and 16 December. The numbers below were read from the node on 2026-12-18 11:25 UTC. `python3 verify.py` repeats the checks against the node.
+Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The first twelve miners were registered and the evaluation rows uploaded on 17 December. The sanctions screen (official-sanctions-screen, registration 6481) was built and registered on 18 December; the node lists it as pending. Of the adapters, 11 were registered from 17 December and 13 on 15 and 16 December. The numbers below were read from the node on 2026-12-18 12:09 UTC. `python3 verify.py` repeats the checks against the node.
 
 | Track | What is here | State on the node |
 |---|---|---|
@@ -15,17 +15,17 @@ Thirteen public-data services answer for nine Telegraph Intents. Each route read
 
 | Registration | Service | Intent | Node validation | Latest epoch score (rank among miners of the Intent) | Descriptor SHA-256 |
 |---|---|---|---|---|---|
-| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 217: 0.9747 (rank 8 of 17 scored) | `299dbaf31f9c4139...` |
-| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 217: 0.9989 (rank 1 of 17 scored) | `1c6dec53939e5331...` |
-| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.997 (rank 1 of 31 scored) | `14214d9de545c513...` |
-| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 217: 0.9916 (rank 4 of 31 scored) | `73ff11fbb183d4be...` |
+| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 218: 0.9906 (rank 7 of 26 scored) | `299dbaf31f9c4139...` |
+| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 218: 0.5742 (rank 22 of 26 scored) | `1c6dec53939e5331...` |
+| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.997 (rank 1 of 29 scored) | `14214d9de545c513...` |
+| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 217: 0.9916 (rank 4 of 29 scored) | `73ff11fbb183d4be...` |
 | 6367 | [wikipedia-fact-check](descriptors/wikipedia-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8583 (rank 2 of 13 scored) | `bdbab692a921d922...` |
 | 6368 | [pubmed-fact-check](descriptors/pubmed-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8974 (rank 1 of 13 scored) | `a8e9ae909a7218ea...` |
 | 6369 | [wikipedia-question-answering](descriptors/wikipedia-question-answering.yaml) | QUESTION_ANSWERING_GENERAL | approved 5 of 5, active | epoch 218: 0.0008 (rank 10 of 16 scored) | `85067057f1b2cada...` |
-| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 217: 0.9993 (rank 6 of 15 scored) | `256ec2190e74293c...` |
-| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 217: 0.0019 (rank 10 of 8 scored) | `e37384140eb332d9...` |
+| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 217: 0.9993 (rank 6 of 14 scored) | `256ec2190e74293c...` |
+| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 218: 0.9918 (rank 5 of 12 scored) | `e37384140eb332d9...` |
 | 6372 | [google-news-headlines](descriptors/google-news-headlines.yaml) | NEWS_SEARCH_GENERAL | approved 4 of 5, active | epoch 218: 0.0217 (rank 5 of 23 scored) | `34ee26af7421640f...` |
-| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.9713 (rank 8 of 31 scored) | `06461101e3fa32ba...` |
+| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.9713 (rank 8 of 29 scored) | `06461101e3fa32ba...` |
 | 6374 | [code-review-static-scan](descriptors/code-review-static-scan.yaml) | CODE_REVIEW_GENERAL | approved 4 of 5, active | epoch 218: 1 (rank 2 of 10 scored) | `71294224e9c28a48...` |
 | 6481 | [official-sanctions-screen](descriptors/official-sanctions-screen.yaml) | SANCTIONS_SCREENING_MATCH_GENERAL | queued, pending | not scored yet | `7497e8993f228fa6...` |
 

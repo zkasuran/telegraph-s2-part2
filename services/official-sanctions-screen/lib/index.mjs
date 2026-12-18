@@ -15,6 +15,22 @@ export function readIndex(path) {
 const EXTRA_COUNTRIES = ["usa", "us", "united states", "united states of america", "america", "uk", "united kingdom", "britain", "great britain", "england", "uae", "united arab emirates", "russia", "russian federation", "south korea", "north korea", "korea", "iran", "syria", "china", "hong kong", "taiwan", "vietnam", "laos", "burma", "myanmar", "turkey", "turkiye", "cyprus", "malta", "estonia", "latvia", "lithuania", "germany", "france", "italy", "spain", "netherlands", "switzerland", "singapore", "india", "pakistan", "ukraine", "belarus", "venezuela", "cuba", "nigeria", "kenya", "south africa", "brazil", "mexico", "canada", "australia", "japan", "israel", "lebanon", "iraq", "libya", "yemen", "sudan", "somalia", "afghanistan", "kazakhstan", "uzbekistan", "georgia", "armenia", "azerbaijan", "moldova", "serbia", "bulgaria", "romania", "poland", "czechia", "czech republic", "hungary", "austria", "belgium", "luxembourg", "ireland", "portugal", "greece", "norway", "sweden", "denmark", "finland", "iceland", "thailand", "malaysia", "indonesia", "philippines", "bangladesh", "sri lanka", "nepal", "egypt", "morocco", "algeria", "tunisia", "saudi arabia", "qatar", "kuwait", "bahrain", "oman", "jordan"];
 const NATION_WORDS = "russian russia iranian iran syrian syria korean korea north south chinese china belarusian belarus venezuelan venezuela cuban cuba afghan afghanistan iraqi iraq libyan libya yemeni yemen sudanese sudan somali somalia lebanese lebanon ukrainian ukraine myanmar burmese burma turkish turkey emirati uae arab arabia saudi hong kong".split(" ");
 
+export function makeWeight(N, df, countryWords) {
+  const lnN = Math.log(N + 1);
+  const weightCache = new Map();
+  return function weight(t) {
+    let w = weightCache.get(t);
+    if (w !== undefined) return w;
+    const d = df.get(t) || 0;
+    w = d === 0 ? 0.92 : Math.max(0.12, Math.log((N + 1) / (d + 0.5)) / lnN);
+    if (t.length === 1) w = 0.1;
+    if (GENERIC.has(t) || countryWords.has(t)) w = Math.min(w, 0.22);
+    if (/(ovich|evich|ievich|ovitch|ovna|evna|ievna|yevich|ovych|ivna|ivich|yevna)$/.test(t) && t.length > 6) w = Math.min(w, 0.25);
+    weightCache.set(t, w);
+    return w;
+  };
+}
+
 export function buildSearch(raw) {
   const { lists, entries } = raw;
   const vEntry = [], vKind = [], vCore = [], vAll = [], vDisp = [];
@@ -91,19 +107,7 @@ export function buildSearch(raw) {
     }
   }
 
-  const N = entries.length;
-  const lnN = Math.log(N + 1);
-  const weightCache = new Map();
-  function weight(t) {
-    let w = weightCache.get(t);
-    if (w !== undefined) return w;
-    const d = df.get(t) || 0;
-    w = d === 0 ? 0.92 : Math.max(0.12, Math.log((N + 1) / (d + 0.5)) / lnN);
-    if (GENERIC.has(t) || countryWords.has(t)) w = Math.min(w, 0.22);
-    if (/(ovich|evich|ievich|ovitch|ovna|evna|ievna|yevich|ovych|ivna|ivich|yevna)$/.test(t) && t.length > 6) w = Math.min(w, 0.25);
-    weightCache.set(t, w);
-    return w;
-  }
+  const weight = makeWeight(entries.length, df, countryWords);
 
   // vocabulary for fuzzy token lookup
   const vocab = Array.from(postings.keys());

@@ -406,7 +406,7 @@ def parse_ca(path):
             continue
         typ = "p" if given else ("v" if ship else "e")
         name = ship or (clean(f"{last}, {given}") if given else last)
-        ent = {"L": "CA", "id": f"{sched}:{item}" if item else "", "t": typ, "n": name, "al": [], "pr": [country.split(" / ")[0]] if country else []}
+        ent = {"L": "CA", "id": f"Schedule {sched}, item {item}" if item and sched else item, "t": typ, "n": name, "al": [], "pr": [country.split(" / ")[0]] if country else []}
         if on:
             ent["on"] = on
             latest = max(latest, on)

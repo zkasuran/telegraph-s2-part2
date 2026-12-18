@@ -49,6 +49,21 @@ for (const e of sample(prim.filter((x) => tokenize(x.n).some((t) => t.length >= 
   const q = t.slice(); q[i] = typo(tok);
   if (fold(q.join(" ")) !== fold(e.n)) add("one-letter typo", q.join(" "), true, { note: e.n });
 }
+// two changes at once
+for (const e of sample(prim.filter((x) => x.t === "p" && x.n.includes(",") && tokenize(x.n).some((t) => t.length >= 6)), N)) {
+  const [l, f] = e.n.split(/,\s*/);
+  const toks = `${f} ${l}`.split(/\s+/);
+  const idx = toks.map((x, i) => [x, i]).filter(([x]) => x.replace(/[^\p{L}]/gu, "").length >= 6);
+  if (!idx.length) continue;
+  const [tok, i] = pick(idx);
+  toks[i] = typo(tok.toLowerCase());
+  add("person reordered and mistyped", toks.join(" "), true, { note: e.n });
+}
+for (const e of sample(E.filter((x) => x.al.some((a) => a[1] === "s" && latin(a[0]) && tokenize(a[0]).some((t) => t.length >= 6))), N)) {
+  const a = pick(e.al.filter((x) => x[1] === "s" && latin(x[0]) && tokenize(x[0]).some((t) => t.length >= 6)));
+  const t = tokenize(a[0]); const idx = t.map((x, i) => [x, i]).filter(([x]) => x.length >= 6); const [tok, i] = pick(idx); t[i] = typo(tok);
+  add("alias with a typo", t.join(" "), true, { note: a[0] });
+}
 for (const e of sample(prim.filter((x) => x.t === "e" && /\s(?:ltd\.?|llc|jsc|co\.?|limited|inc\.?|corp\.?|gmbh|ooo|oao|zao|pjsc|ag)$/i.test(x.n)), N)) {
   const q = e.n.replace(/\s(?:ltd\.?|llc|jsc|co\.?|limited|inc\.?|corp\.?|gmbh|ooo|oao|zao|pjsc|ag)$/i, "").trim();
   if (q.length > 3) add("entity without its legal form", q, true, { note: e.n });

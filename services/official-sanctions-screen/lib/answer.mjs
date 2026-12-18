@@ -79,6 +79,10 @@ export function screen(S, input) {
   else {
     cands = lookupIds(S, entityRaw);
     if (entityRaw) cands = cands.concat(matchNames(S, entityRaw, ctx));
+    // "Vladimir Putin, President of Russia": the first part alone is tried when it is two words or more
+    if (req.first) cands = cands.concat(matchNames(S, req.first, { entityLike: ctx.entityLike }));
+    // a listed name can carry its own parenthesis ("RUNNING BROOK, LLC (USA)"): the name as given is tried too
+    if (req.whole && req.whole !== entityRaw && /[()]/.test(req.whole)) cands = cands.concat(matchNames(S, req.whole, { entityLike: ctx.entityLike }));
   }
   // list scope
   const wanted = req.lists;
@@ -87,10 +91,10 @@ export function screen(S, input) {
   const outside = cands.filter((c) => !inScope(c));
   const byEntry = (arr) => { const m = new Map(); for (const c of arr) { const cur = m.get(c.entry); if (!cur || c.score > cur.score) m.set(c.entry, c); } return Array.from(m.values()).sort((a, b) => b.score - a.score || (a.kind === 0 ? 0 : 1) - (b.kind === 0 ? 0 : 1) || LIST_PRIORITY[S.lists[S.entries[a.entry].l].code] - LIST_PRIORITY[S.lists[S.entries[b.entry].l].code]); };
   const sc = byEntry(scoped);
-  const strong = sc.filter((c) => c.score >= STRONG && c.kind !== 2);
-  const near = sc.filter((c) => c.score >= NEAR && c.score < STRONG && c.kind !== 2);
-  const possible = sc.filter((c) => c.score >= POSSIBLE && c.score < NEAR || (c.kind === 2 && c.score >= POSSIBLE));
-  const elsewhere = byEntry(outside).filter((c) => c.score >= STRONG && c.kind !== 2);
+  const strong = sc.filter((c) => c.score >= STRONG);
+  const near = sc.filter((c) => c.score >= NEAR && c.score < STRONG);
+  const possible = sc.filter((c) => c.score >= POSSIBLE && c.score < NEAR);
+  const elsewhere = byEntry(outside).filter((c) => c.score >= NEAR);
 
   const checked = S.lists.filter((L) => !wanted || wanted.has(L.code));
   const query = entityRaw || String(input.name || input.question || "").trim();
@@ -117,6 +121,13 @@ export function screen(S, input) {
   const poss = (matched ? possible.filter((c) => !hits.includes(c) && c.score >= 0.82) : possible).slice(0, matched ? 1 : 2).map((c) => matchObject(S, c));
   const matchedLists = [...new Set(hits.map((c) => S.lists[S.entries[c.entry].l].name))];
 
+  const ACTION = {
+    BLOCK: "Action: do not proceed; escalate to compliance and check the official entry before any payment or onboarding.",
+    REVIEWHIT: "Action: hold the transaction and verify identity (date of birth, ID or address) against the listed entry before deciding.",
+    REVIEW: "Action: no confirmed hit; confirm the exact legal name and identifiers before relying on this result.",
+    CLEAR: "Action: no sanctions-list hit on these lists; continue your other checks (a list screen is not a legal clearance).",
+  };
+  const action = label === "BLOCK" ? ACTION.BLOCK : label === "REVIEW" ? (matched ? ACTION.REVIEWHIT : ACTION.REVIEW) : ACTION.CLEAR;
   const listLine = checked.map(pubString);
   let answer, brief;
   const top = hits[0];
@@ -134,7 +145,7 @@ export function screen(S, input) {
       `Matched on ${where}` + (matches.length > 1 ? ` (${hits.length} entr${hits.length === 1 ? "y" : "ies"})` : "") + ". " +
       (commonName ? "This is a common name: confirm with a date of birth or ID. " : "") +
       (ctxDiffers ? "The birth year given differs from the listed one. " : "") +
-      `Lists checked: ${checked.map(pubShort).join("; ")}.`;
+      `${action} Lists checked: ${checked.map(pubShort).join("; ")}.`;
     brief = `${label === "BLOCK" ? "Match" : "Possible match"}: ${matchedLists.join(", ")}`.slice(0, 80);
   } else {
     const scopeNote = wanted ? `the ${joinList(checked.map((L) => L.name))} list${checked.length > 1 ? "s" : ""} you named` : "any list checked";
@@ -148,12 +159,13 @@ export function screen(S, input) {
         ? ` Partial overlap only: ${displayName(pe)} (${S.lists[pe.l].name}) contains every word given plus other names.`
         : ` Closest listed name: ${displayName(pe)} (${S.lists[pe.l].name}, score ${possible[0].score.toFixed(2)}), not a match.`;
     }
-    answer = `${label === "REVIEW" ? "No confirmed match, review advised." : "No match."} "${query}" was not found on ${scopeNote}.${extra} Lists checked: ${checked.map(pubShort).join("; ")}.`;
+    answer = `${label === "REVIEW" ? "No confirmed match, review advised." : "No match."} "${query}" was not found on ${scopeNote}.${extra} ${action} Lists checked: ${checked.map(pubShort).join("; ")}.`;
     brief = wanted ? `No match on ${checked.map((L) => L.name).join(", ")}`.slice(0, 80) : `No match on ${checked.length} lists`;
     if (label === "REVIEW" && possible.length) brief = (possible[0].partial ? "No match, partial name overlap to review" : "No match, near name to review").slice(0, 80);
     if (elsewhere.length) brief = `Not on named lists, listed on ${S.lists[S.entries[elsewhere[0].entry].l].name}`.slice(0, 80);
   }
 
+  if (req.missing && req.missing.length) answer += ` Not among the lists checked: ${joinList(req.missing)}.`;
   const out = {
     answer,
     brief,
@@ -167,6 +179,7 @@ export function screen(S, input) {
   if (poss.length) out.possible_matches = poss;
   out.lists = listLine;
   out.match_count = hits.length;
+  if (req.missing && req.missing.length) out.not_checked = req.missing;
   if (elsewhere.length && wanted) out.also_listed = [...new Set(elsewhere.slice(0, 3).map((c) => S.lists[S.entries[c.entry].l].name))];
   out.screened_at = new Date().toISOString().slice(0, 19) + "Z";
   Object.defineProperty(out, "ms", { value: Date.now() - t0, enumerable: false });

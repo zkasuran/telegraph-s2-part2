@@ -1,11 +1,16 @@
-import { readIndex, buildSearch } from "../lib/index.mjs";
+import { loadSearch } from "../lib/load.mjs";
 import { screen } from "../lib/answer.mjs";
 
 export const config = { maxDuration: 30 };
 
 let SEARCH = null;
 function search() {
-  if (!SEARCH) SEARCH = buildSearch(readIndex(new URL("../data/index.json.gz", import.meta.url).pathname));
+  if (!SEARCH) {
+    const t0 = Date.now();
+    const { S, via } = loadSearch(new URL("../data/", import.meta.url));
+    SEARCH = S;
+    console.log(JSON.stringify({ boot_ms: Date.now() - t0, via, entries: S.entries.length }));
+  }
   return SEARCH;
 }
 

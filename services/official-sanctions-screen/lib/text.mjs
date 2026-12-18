@@ -9,7 +9,7 @@ export const LEGAL = new Set((
   "kk kg eg ev ug mbh zoo fze fzco fzc dmcc lda sl sau sac eirl cv bvba nvsa ptd sdn llp lllp pllc pc na nt sc"
 ).split(" "));
 // Words that carry no identity ("of", articles, Arabic and Romance particles).
-export const STOP = new Set("the of and for de del della di du des la le les el lo los las da das do dos van von der den het een bin ibn ben bint binti ul".split(" "));
+export const STOP = new Set("the of and for de del della di du des la le les el lo los las da das do dos van von der den het een bin ibn ben bint binti ul jr sr".split(" "));
 // Words common to many entity names: they count, but little.
 export const GENERIC = new Set((
   "bank banking company group holding holdings international intl global trading trade services service shipping ship ships maritime marine oil gas petroleum energy industries industry industrial " +
@@ -18,6 +18,15 @@ export const GENERIC = new Set((
   "state national republic federal joint stock public private partners partnership management advisors advisers asset assets securities exchange markets market digital network networks labs lab media " +
   "design studio studios collective translations farms farm foods food pharma pharmaceutical pharmaceuticals medical health hotel hotels travel tours tour"
 ).split(" "));
+
+// Titles and honorifics before a name: "President Putin", "General Soleimani", "Sheikh Hassan Nasrallah".
+export const TITLES = new Set("mr mrs ms miss mx dr prof professor president vice prime minister pm chancellor general gen lt lieutenant col colonel maj major capt captain cmdr commander admiral marshal sir lord lady dame hon honorable honourable excellency h e sheikh sheik shaykh sayyid sayed seyyed imam ayatollah hojatoleslam mullah mulla hajji haji emir amir king prince princess sultan tsar chief senator governor mayor judge justice ambassador".split(" "));
+// Leading titles removed, when a name is left.
+export function stripTitles(tokens) {
+  let i = 0;
+  while (i < tokens.length - 1 && TITLES.has(tokens[i])) i++;
+  return i ? tokens.slice(i) : tokens;
+}
 
 const MULTI_LEGAL = [
   /\bpublic joint[- ]stock company\b/g, /\bclosed joint[- ]stock company\b/g, /\bopen joint[- ]stock company\b/g, /\bjoint[- ]stock company\b/g,
@@ -47,6 +56,7 @@ export function translit(s) {
 // Fold to lower case ASCII-like letters and digits separated by single spaces.
 export function fold(s) {
   s = String(s ?? "").normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().replace(SPECIAL_RE, (c) => SPECIAL[c]);
+  s = s.replace(/(\p{L})['’]s\b/gu, "$1");
   s = s.replace(/[’‘`´ʼʻ'ʹ]/g, "");
   s = s.replace(/&/g, " and ");
   s = s.replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -164,10 +174,17 @@ function skel(t) {
   return v;
 }
 
+// Generic corporate words that mean the same ("airlines" and "air", "holdings" and "holding").
+const EQUIV = new Map();
+for (const group of [["air", "airline", "airlines", "airways", "airway"], ["holding", "holdings"], ["service", "services"], ["industry", "industries"], ["enterprise", "enterprises"], ["company", "companies"], ["bank", "banks", "banco", "banque", "bankasi"], ["group", "groupe", "grupo", "gruppe"], ["international", "intl", "internacional", "internationale"], ["corporation", "corporacion", "corporate"], ["trading", "trade", "traders"], ["shipping", "ship", "ships", "shipments"], ["technology", "technologies", "tech"], ["system", "systems"], ["petroleum", "petrol"]]) for (const w of group) EQUIV.set(w, group[0]);
+export function equivClass(t) { return EQUIV.get(t) || t; }
+
 // Canonical transliteration form: spellings of one name that differ only by the usual transliteration habits become equal.
 export function canon(tok) {
   if (!/^[a-z]+$/.test(tok)) return tok;
   let s = tok.replace(/^iu/, "yu").replace(/^ia/, "ya").replace(/^ie/, "ye").replace(/^io/, "yo").replace(/^j(?=[aeiou])/, "y");
+  // the same Russian letters in French, German and English spellings: Chtchegolev and Shchegolev, Kerimoff and Kerimov, Tchaikovsky and Chaikovsky
+  s = s.replace(/schtsch|shtsh|chtch|shtch|shch/g, "sh").replace(/tsch|tch/g, "ch").replace(/(?<=[oe])ff$/, "v");
   s = s.replace(/ph/g, "f").replace(/kh/g, "h").replace(/gh/g, "g").replace(/dh/g, "d").replace(/ck/g, "k").replace(/q/g, "k").replace(/w/g, "v").replace(/ou/g, "u").replace(/oo/g, "u").replace(/ee/g, "i");
   s = s.replace(/(iy|yy|ij)$/, "i").replace(/ey$/, "ei").replace(/y$/, "i").replace(/ii$/, "i");
   s = s.replace(/x/g, "ks").replace(/(.)\1+/g, "$1");
@@ -177,6 +194,7 @@ export function canon(tok) {
 // Similarity of a query token a to a listed token b, 0 to 1. 1 only for equal tokens.
 export function tokSim(a, b) {
   if (a === b) return 1;
+  if (a.length > 2 && EQUIV.has(a) && EQUIV.get(a) === EQUIV.get(b)) return 0.96;
   const la = a.length, lb = b.length;
   if (la === 1) return b[0] === a ? 0.72 : 0; // a query initial against a listed token that starts with it
   if (lb === 1) return 0;
@@ -192,7 +210,8 @@ export function tokSim(a, b) {
     const jw = jaroWinkler(a, b);
     const pen = mx <= 5 ? 0.07 : mx === 6 ? 0.04 : mx === 7 ? 0.02 : 0;
     best = Math.max(jw - pen, 1 - d / mx - 0.02);
-    if (a[0] !== b[0]) best = Math.min(best - 0.05, 0.78);
+    // a different first letter is a different name, unless one spelling only lacks the first letter of the other
+    if (a[0] !== b[0] && !(mx - mn === 1 && (a.slice(1) === b || b.slice(1) === a))) best = Math.min(best - 0.05, 0.78);
     if (mx <= 5) best = Math.min(best, 0.8);
     if (mx <= 8 && d >= 2) best = Math.min(best, 0.78);
   }

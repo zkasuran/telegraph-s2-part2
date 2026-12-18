@@ -85,19 +85,34 @@ def main():
             raise SystemExit(f"{c}: {v['records']} records against {old} before: refusing to deploy")
     if meta["entries"] < 35000:
         raise SystemExit(f"only {meta['entries']} entries: refusing to deploy")
-    run([str(Path(NODE)), "--test", "test/parse.test.mjs"], cwd=APP, timeout=300)
-    r = run([str(Path(NODE)), "test/regress.mjs", str(nxt)], cwd=APP, timeout=600, check=False)
-    log("regression: " + " | ".join(r.stdout.strip().splitlines()[-2:]))
-    if r.returncode:
-        raise SystemExit("regression failed, not deploying:\n" + r.stdout[-800:])
+    # put the new index and its prepared copy in the app, test them there, restore the old pair when anything fails
+    data = APP / "data"
+    backup_dir = STATE / "previous-data"
+    backup_dir.mkdir(exist_ok=True)
+    for fn in ("index.json.gz", "search.json.gz"):
+        if (data / fn).exists():
+            shutil.copyfile(data / fn, backup_dir / fn)
+
+    def restore():
+        for fn in ("index.json.gz", "search.json.gz"):
+            if (backup_dir / fn).exists():
+                shutil.copyfile(backup_dir / fn, data / fn)
+
+    try:
+        shutil.copyfile(nxt, data / "index.json.gz")
+        run([str(Path(NODE)), "prepare_index.mjs"], cwd=APP, timeout=300)
+        run([str(Path(NODE)), "--test", "test/"], cwd=APP, timeout=600)
+        r = run([str(Path(NODE)), "test/regress.mjs"], cwd=APP, timeout=600, check=False)
+        log("regression: " + " | ".join(r.stdout.strip().splitlines()[-2:]))
+        if r.returncode:
+            raise SystemExit("regression failed, not deploying:\n" + r.stdout[-800:])
+    except BaseException:
+        restore()
+        raise
     if a.dry:
+        restore()
         log("dry run: not deployed")
         return
-    old_index = APP / "data" / "index.json.gz"
-    backup = STATE / "index.previous.json.gz"
-    if old_index.exists():
-        shutil.copyfile(old_index, backup)
-    shutil.copyfile(nxt, old_index)
     prev_url = (STATE / "last_deploy_url.txt").read_text().strip() if (STATE / "last_deploy_url.txt").exists() else ""
     d = run(["vercel", "deploy", "--prod", "--yes", "--name", "official-sanctions-screen"], cwd=APP, timeout=600)
     m = re.findall(r"https://official-sanctions-screen-[a-z0-9]+-[a-z0-9-]+\.vercel\.app", d.stdout + d.stderr)
@@ -113,7 +128,7 @@ def main():
         log(f"live check error: {str(e)[:100]}")
     if not ok:
         log("live check failed: restoring the previous deployment")
-        shutil.copyfile(backup, old_index)
+        restore()
         if prev_url:
             run(["vercel", "alias", "set", prev_url, "official-sanctions-screen.vercel.app"], cwd=APP, check=False)
         raise SystemExit("deploy rolled back")

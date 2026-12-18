@@ -1,5 +1,5 @@
 // Name matching against the sanctions index.
-import { tokenize, coreTokens, tokSim, trigrams, skeleton, translit, hasNonLatinLetters, fold, legalForms } from "./text.mjs";
+import { tokenize, coreTokens, tokSim, trigrams, skeleton, translit, hasNonLatinLetters, fold, legalForms, stripTitles } from "./text.mjs";
 
 const FUZZY_CACHE = new Map();
 
@@ -123,6 +123,8 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
   const variants = [];
   const toks = tokenize(raw);
   if (toks.length) variants.push({ tok: toks, via: "name" });
+  const bare = stripTitles(toks);
+  if (bare.length !== toks.length) variants.push({ tok: bare, via: "name" });
   if (hasNonLatinLetters(raw)) {
     const tr = tokenize(translit(raw));
     if (tr.length) variants.push({ tok: tr, via: "translit" });
@@ -155,16 +157,24 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
       if (qCore.length === 1 && S.vCore[v].length > 1 && al.nv > 1 && score < 0.99) score = Math.min(score, 0.8);
       const qf = qForms, vf = legalForms(S.vAll[v]);
       if (qf.size && vf.size && ![...qf].some((x) => vf.has(x))) score = Math.min(score - 0.06, 0.88);
-      if (al.minHigh < 0.8 && score > 0.84) score = 0.84;
+      if (al.minHigh < 0.84 && score > 0.84) score = 0.84;
+      // an initial in place of a given name identifies nobody: review, never a certain match
+      const initialUsed = qCore.some((x) => x.length === 1 && !S.vCore[v].includes(x));
+      if (initialUsed && score > 0.88) { score = 0.88; }
       // every word of a two-word or longer query is in a longer listed name: not a match, but a person should look
       let partial = false;
       if (qCore.length >= 2 && al.covQ >= 0.95 && al.minHigh >= 0.92 && al.extra >= 1 && al.extra <= 2 && (kind === 0 || kind === 1 || kind === 4) && score < 0.72) {
         score = 0.78 - 0.03 * al.extra; partial = true;
       }
-      const full = tokenize(raw).join(" ") === S.vAll[v].join(" ");
+      const full = tokenize(raw).join(" ") === S.vAll[v].join(" ") || (qv.tok.join(" ") === S.vAll[v].join(" "));
       if (full && kind !== 2 && kind !== 5) score = 1;
-      let note = "";
-      if (kind === 2) { score = Math.min(score, 0.84); note = "weak alias"; }
+      let note = initialUsed ? "initial instead of a given name" : "";
+      if (kind === 2) {
+        // a weak a.k.a. is still an alias on the list: an exact one that is not a bare common word is a match for review, the rest are only possible matches
+        const distinctive = full && (S.vCore[v].length >= 2 || (S.vCore[v][0].length >= 4 && (S.df.get(S.vCore[v][0]) || 0) <= 3));
+        score = distinctive && score >= 0.99 ? 0.88 : Math.min(score, 0.84);
+        note = "weak alias";
+      }
       if (kind === 5) { score = Math.min(score, 0.93); note = "given and family name only"; }
       const cur = best.get(e);
       if (!cur || score > cur.score || (score === cur.score && kind < cur.kind)) {
@@ -203,7 +213,7 @@ export function lookupIds(S, text) {
   const seen = new Set();
   const push = (entry, by, ref) => { const k = entry + by; if (!seen.has(k)) { seen.add(k); hits.push({ entry, by, ref, score: 1, kind: 0, exact: true }); } };
   for (const m of t.matchAll(/\b0x[a-fA-F0-9]{40}\b/g)) for (const e of S.addrMap.get(m[0].toLowerCase()) || []) push(e, "address", m[0]);
-  for (const m of t.matchAll(/\b(?:bc1[a-z0-9]{20,70}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|T[1-9A-HJ-NP-Za-km-z]{33}|r[1-9A-HJ-NP-Za-km-z]{24,34}|X[1-9A-HJ-NP-Za-km-z]{33}|[LM][a-km-zA-HJ-NP-Z1-9]{26,33}|4[0-9AB][1-9A-HJ-NP-Za-km-z]{93}|[1-9A-HJ-NP-Za-km-z]{32,44}|[a-z0-9]{40,64})\b/g)) {
+  for (const m of t.matchAll(/\b(?:bc1[a-z0-9]{20,70}|[13][a-km-zA-HJ-NP-Z1-9]{25,34}|T[1-9A-HJ-NP-Za-km-z]{33}|r[1-9A-HJ-NP-Za-km-z]{24,34}|X[1-9A-HJ-NP-Za-km-z]{33}|[LM][a-km-zA-HJ-NP-Z1-9]{26,33}|[48][0-9AB][1-9A-HJ-NP-Za-km-z]{93}|[1-9A-HJ-NP-Za-km-z]{32,44}|[a-z0-9]{40,64})\b/g)) {
     for (const e of S.addrMap.get(m[0]) || []) push(e, "address", m[0]);
   }
   for (const m of t.matchAll(/\bIMO\s*:?\s*(\d{7})\b/gi)) for (const e of S.imoMap.get(m[1]) || []) push(e, "imo", m[1]);

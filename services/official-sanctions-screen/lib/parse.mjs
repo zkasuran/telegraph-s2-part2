@@ -7,6 +7,7 @@ const ADDR_RES = [
   /\b[13][a-km-zA-HJ-NP-Z1-9]{25,34}\b/,
   /\bT[1-9A-HJ-NP-Za-km-z]{33}\b/,
   /\br[1-9A-HJ-NP-Za-km-z]{24,34}\b/,
+  /\b[48][0-9AB][1-9A-HJ-NP-Za-km-z]{93}\b/,
   /\b(?=[1-9A-HJ-NP-Za-km-z]*\d)(?=[1-9A-HJ-NP-Za-km-z]*[a-z])(?=[1-9A-HJ-NP-Za-km-z]*[A-Z])[1-9A-HJ-NP-Za-km-z]{32,44}\b/,
 ];
 // words that describe the party in a sentence ("the carrier Mahan Air"); "bank" or "exchange" are left out because they are often part of the name
@@ -47,7 +48,9 @@ export function looksLikeSentence(t) {
   if (/[?]/.test(s)) return true;
   if (/\b(?:sanction(?:s|ed)?|screen(?:ing|ed)?|against|ofac|sdn|appears?|whether|listed|verify|onboard|designated)\b/i.test(s)) return true;
   if (/^(?:please|is|are|does|do|did|can|could|should|we|our|i|my|before|check|run|name\s*:|customer|counterparty)\b/i.test(s) && s.split(/\s+/).length > 2) return true;
-  return s.split(/\s+/).length > 12;
+  // a long run of capitals is an official entity name, not a sentence
+  if (s === s.toUpperCase() && !/[?]/.test(s)) return false;
+  return false;
 }
 
 function quoted(text) {
@@ -116,6 +119,23 @@ export function requestedLists(text) {
   return set.size ? set : null;
 }
 
+// Lists the caller names that this service does not carry.
+const OTHER_LISTS = [
+  [/\b(?:australia|australian|dfat)\b/, "Australian DFAT list"],
+  [/\b(?:switzerland|swiss|seco)\b/, "Swiss SECO list"],
+  [/\b(?:japan|japanese|meti)\b/, "Japanese METI and MOF lists"],
+  [/\bsingapore\b/, "Singapore MAS list"],
+  [/\bhong kong\b/, "Hong Kong list"],
+  [/\b(?:bis|entity list|consolidated screening list|denied persons|unverified list|military end user)\b/, "US trade lists (BIS Entity List, Consolidated Screening List)"],
+  [/\binterpol\b/, "Interpol notices"],
+  [/\bworld bank\b/, "World Bank debarment list"],
+  [/\b(?:pep|peps|politically exposed)\b/, "politically exposed person lists"],
+];
+export function otherLists(text) {
+  const f = ` ${fold(text)} `;
+  return OTHER_LISTS.filter(([re]) => re.test(f)).map(([, n]) => n);
+}
+
 export function extractYears(text) {
   const years = new Set();
   const t = String(text);
@@ -150,7 +170,7 @@ export function parseRequest(input, S) {
     const q = quoted(text);
     entity = (q.length ? q[0] : "") || viaPatterns(text);
     if (!entity && !/[?]/.test(text) && text.split(/\s+/).length <= 8) entity = text;
-    if (!entity) entity = properNounPhrase(text) || text.slice(0, 120);
+    if (!entity) entity = properNounPhrase(text) || text.slice(0, 300);
   }
   entity = stripOuter(entity);
   // context hidden inside the name: "Ivan Petrov, DOB 1974, Cyprus"
@@ -177,9 +197,12 @@ export function parseRequest(input, S) {
       if (m) { const f = fold(m[1]).split(" "); for (let n = Math.min(3, f.length); n >= 1; n--) { const p = f.slice(0, n).join(" "); if (S.countryPhrases.has(p)) { country = p; break; } } }
     }
   }
+  const whole = entity;
   core = stripContext(core);
   const lists = requestedLists(both.split(entity).join(" ").split(core).join(" "));
   const toks = tokenize(core);
   const entityLike = toks.some((t) => LEGAL.has(t) || (GENERIC.has(t) && ["bank", "airlines", "airways", "shipping", "holding", "holdings", "trading", "group", "company"].includes(t)));
-  return { entity: core, original: both, years, country, lists, entityLike, address: addr };
+  const first = segs.length > 1 ? segs[0] : "";
+  const missing = otherLists(both.split(entity).join(" ").split(core).join(" "));
+  return { entity: core, whole, first: first && fold(first).split(" ").length >= 2 && first !== core ? first : "", original: both, years, country, lists, entityLike, address: addr, missing };
 }
