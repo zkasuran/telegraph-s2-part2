@@ -1,11 +1,11 @@
 # Telegraph Season II Part 2: miners, adapters and evaluation material
 
-Everything here was registered, uploaded or promoted by the node from 17 December 2026 (the start of Part 2) by one wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The numbers below were read from the node on 2026-12-18 03:43 UTC. `python3 verify.py` repeats the checks against the node.
+Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The 12 miners were registered and the evaluation rows uploaded on 17 December. Of the adapters, 9 were registered from 17 December and 13 on 15 and 16 December. The numbers below were read from the node on 2026-12-18 08:36 UTC. `python3 verify.py` repeats the checks against the node.
 
 | Track | What is here | State on the node |
 |---|---|---|
 | Miners | 12 services in `services/`, one descriptor each in `descriptors/` | 12 of 12 active, every one approved by the node's validation |
-| WASM adapters | 7 adapters, folder per registration in `wasm/` | all 7 canonical and active, rank 1 in their Intent |
+| WASM adapters | 22 adapters, folder per registration in `wasm/` | all 22 canonical and active, rank 1 in their Intent |
 | Evaluation pool material | 46 Intents, provenance card each in `eval-pool/cards/` | 6,834 rows held, 6,660 eligible |
 | MCP use | one real ask per service through Telegraph MCP, receipt kept | `evidence/` |
 
@@ -15,24 +15,26 @@ Twelve public-data services answer for twelve Telegraph Intents. Each route read
 
 | Registration | Service | Intent | Node validation | Latest epoch score (rank among miners of the Intent) | Descriptor SHA-256 |
 |---|---|---|---|---|---|
-| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 215: 0.9986 (rank 2 of 21 scored) | `299dbaf31f9c4139...` |
-| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 215: 0.9997 (rank 1 of 21 scored) | `1c6dec53939e5331...` |
-| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 215: 0.9988 (rank 7 of 30 scored) | `14214d9de545c513...` |
-| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 215: 0.9999 (rank 2 of 30 scored) | `73ff11fbb183d4be...` |
-| 6367 | [wikipedia-fact-check](descriptors/wikipedia-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 215: 0.0354 (rank 10 of 17 scored) | `bdbab692a921d922...` |
-| 6368 | [pubmed-fact-check](descriptors/pubmed-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 215: 0.0992 (rank 5 of 17 scored) | `a8e9ae909a7218ea...` |
-| 6369 | [wikipedia-question-answering](descriptors/wikipedia-question-answering.yaml) | QUESTION_ANSWERING_GENERAL | approved 5 of 5, active | epoch 215: 0.9932 (rank 5 of 15 scored) | `85067057f1b2cada...` |
-| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 215: 0.9995 (rank 7 of 23 scored) | `256ec2190e74293c...` |
-| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 215: 0.9594 (rank 6 of 12 scored) | `e37384140eb332d9...` |
-| 6372 | [google-news-headlines](descriptors/google-news-headlines.yaml) | NEWS_SEARCH_GENERAL | approved 4 of 5, active | epoch 215: 0 (rank 16 of 22 scored) | `34ee26af7421640f...` |
-| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 215: 0.9999 (rank 1 of 30 scored) | `06461101e3fa32ba...` |
-| 6374 | [code-review-static-scan](descriptors/code-review-static-scan.yaml) | CODE_REVIEW_GENERAL | approved 4 of 5, active | epoch 215: 1 (rank 2 of 8 scored) | `71294224e9c28a48...` |
+| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 217: 0.9747 (rank 8 of 25 scored) | `299dbaf31f9c4139...` |
+| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 217: 0.9989 (rank 1 of 25 scored) | `1c6dec53939e5331...` |
+| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 216: 0.9999 (rank 3 of 21 scored) | `14214d9de545c513...` |
+| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 216: 0.9999 (rank 2 of 21 scored) | `73ff11fbb183d4be...` |
+| 6367 | [wikipedia-fact-check](descriptors/wikipedia-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8583 (rank 2 of 21 scored) | `bdbab692a921d922...` |
+| 6368 | [pubmed-fact-check](descriptors/pubmed-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8974 (rank 1 of 21 scored) | `a8e9ae909a7218ea...` |
+| 6369 | [wikipedia-question-answering](descriptors/wikipedia-question-answering.yaml) | QUESTION_ANSWERING_GENERAL | approved 5 of 5, active | epoch 216: 0.7465 (rank 3 of 12 scored) | `85067057f1b2cada...` |
+| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 216: 0.9255 (rank 10 of 13 scored) | `256ec2190e74293c...` |
+| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 216: 0.9751 (rank 7 of 8 scored) | `e37384140eb332d9...` |
+| 6372 | [google-news-headlines](descriptors/google-news-headlines.yaml) | NEWS_SEARCH_GENERAL | approved 4 of 5, active | epoch 217: 0.9999 (rank 6 of 23 scored) | `34ee26af7421640f...` |
+| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 216: 0.9999 (rank 1 of 21 scored) | `06461101e3fa32ba...` |
+| 6374 | [code-review-static-scan](descriptors/code-review-static-scan.yaml) | CODE_REVIEW_GENERAL | approved 4 of 5, active | epoch 216: 1 (rank 3 of 3 scored) | `71294224e9c28a48...` |
 
-Each descriptor is served byte for byte as registered (`descriptors/manifest.json` holds the SHA-256 of all twelve and the node's hash equals it). The registration and update transactions are in `evidence/registrations.json`. Scores are the node's own record of epoch 215.
+Each descriptor is served byte for byte as registered (`descriptors/manifest.json` holds the SHA-256 of all twelve and the node's hash equals it). The registration and update transactions are in `evidence/registrations.json`. Scores are the node's own record of epoch 217.
 
 ## WASM adapters
 
-The node's own decision for each adapter is saved beside its page. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
+22 adapters registered after the round-one form closed (8 December 2026, 08:00 UTC) are canonical and active on the node today, each rank 1 in its Intent. 9 were registered from 17 December. 13 were registered on 15 and 16 December, ahead of the Part 2 window: 11 became canonical before 17 December and 2 on or after it. The page of each adapter and the table show both dates. The node's own decision for each adapter is saved beside its page. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
+
+### Registered from 17 December (9)
 
 | Registration | Intent | Node decision | Win rate | Registered | Canonical since |
 |---|---|---|---|---|---|
@@ -43,10 +45,30 @@ The node's own decision for each adapter is saved beside its page. Intent defini
 | [1501](wasm/IP_GEOLOCATION-1501/README.md) | IP_GEOLOCATION | first_canonical | 87.0% of 23 pairs | 2026-12-17 10:09 | 2026-12-17 16:28 |
 | [1512](wasm/CODE_REVIEW-1512/README.md) | CODE_REVIEW | first_canonical | 96.6% of 29 pairs | 2026-12-17 10:35 | 2026-12-17 19:37 |
 | [1528](wasm/DOCUMENT_AUTHENTICITY-1528/README.md) | DOCUMENT_AUTHENTICITY | first_canonical | 81.5% of 27 pairs | 2026-12-17 17:31 | 2026-12-18 00:56 |
+| [1543](wasm/CRYPTO_TRANSFER_VERIFY-1543/README.md) | CRYPTO_TRANSFER_VERIFY | first_canonical | 77.8% of 27 pairs | 2026-12-18 02:28 | 2026-12-18 06:56 |
+| [1544](wasm/DATACENTER_TELEMETRY_VERIFY-1544/README.md) | DATACENTER_TELEMETRY_VERIFY | first_canonical | 75.0% of 24 pairs | 2026-12-18 02:28 | 2026-12-18 06:40 |
+
+### Registered on 15 and 16 December, before the window opened (13)
+
+| Registration | Intent | Node decision | Win rate | Registered | Canonical since |
+|---|---|---|---|---|---|
+| [1434](wasm/CORPORATE_REGISTRY_LOOKUP-1434/README.md) | CORPORATE_REGISTRY_LOOKUP | first_canonical | 83.3% of 30 pairs | 2026-12-15 22:32 | 2026-12-16 01:34 |
+| [1429](wasm/REGRESSION_VERIFY-1429/README.md) | REGRESSION_VERIFY | first_canonical | 95.5% of 22 pairs | 2026-12-15 22:32 | 2026-12-16 00:51 |
+| [1431](wasm/SERVER_UPTIME_MONITOR-1431/README.md) | SERVER_UPTIME_MONITOR | first_canonical | 88.5% of 26 pairs | 2026-12-15 22:32 | 2026-12-16 01:09 |
+| [1432](wasm/VENDOR_VERIFY-1432/README.md) | VENDOR_VERIFY | won | 83.3% of 30 pairs | 2026-12-15 22:32 | 2026-12-16 01:18 |
+| [1442](wasm/INVOICE_LEDGER_RECONCILE-1442/README.md) | INVOICE_LEDGER_RECONCILE | first_canonical | 71.4% of 21 pairs | 2026-12-15 22:38 | 2026-12-16 04:05 |
+| [1445](wasm/REGULATORY_FILING_MONITOR-1445/README.md) | REGULATORY_FILING_MONITOR | first_canonical | 96.2% of 26 pairs | 2026-12-15 22:38 | 2026-12-17 06:37 |
+| [1439](wasm/VULNERABILITY_TRIAGE-1439/README.md) | VULNERABILITY_TRIAGE | first_canonical | 66.7% of 27 pairs | 2026-12-15 22:38 | 2026-12-16 03:59 |
+| [1452](wasm/RESEARCH_SYNTHESIS-1452/README.md) | RESEARCH_SYNTHESIS | first_canonical | 100.0% of 24 pairs | 2026-12-15 22:44 | 2026-12-16 10:34 |
+| [1453](wasm/SANCTIONS_SCREENING_MATCH-1453/README.md) | SANCTIONS_SCREENING_MATCH | first_canonical | 75.9% of 29 pairs | 2026-12-15 22:44 | 2026-12-16 07:34 |
+| [1470](wasm/SPORTS_SCORE-1470/README.md) | SPORTS_SCORE | first_canonical | 90.0% of 30 pairs | 2026-12-16 00:14 | 2026-12-17 06:36 |
+| [1476](wasm/PLAGIARISM_DETECTION-1476/README.md) | PLAGIARISM_DETECTION | first_canonical | 68.0% of 25 pairs | 2026-12-16 05:08 | 2026-12-16 10:27 |
+| [1480](wasm/PURCHASE_ORDER_VERIFY-1480/README.md) | PURCHASE_ORDER_VERIFY | first_canonical | 100.0% of 21 pairs | 2026-12-16 05:08 | 2026-12-16 13:10 |
+| [1478](wasm/RESEARCH_QUERY-1478/README.md) | RESEARCH_QUERY | first_canonical | 83.3% of 30 pairs | 2026-12-16 05:08 | 2026-12-16 13:15 |
 
 ## Evaluation pool material
 
-Rows were uploaded between 2026-12-17 00:35 and 2026-12-17 00:39 UTC on 17 December, signed with the registration wallet only. The node holds 6,834 rows for this wallet: 6,660 eligible, 169 in quarantine under the pool's rate limit and 5 rejected. The node classes 5,867 of the rows as attested: 40 Intents are built from named public sources, with a truth written from the source. The other 6 Intents are constructed scenarios whose truth was computed by running code (the cards say so). The node classes their 967 rows as unverified. Each Intent has a provenance card (what the rows are, how the truth is derived, the sources and their licences, the seed). The rows and their generators are protected evaluation material: they are not published here and go to reviewers through the private review path. The node's count per Intent and the hash of the sorted row hashes are in `eval-pool/node-state.json`, so a reviewer can match a delivered file to what the node holds.
+Rows were uploaded between 2026-12-17 00:35 and 2026-12-17 00:39 UTC, signed with the registration wallet only. The node holds 6,834 rows for this wallet: 6,660 eligible, 169 in quarantine under the pool's rate limit and 5 rejected. The node classes 5,867 of the rows as attested: 40 Intents are built from named public sources, with a truth written from the source. The other 6 Intents are constructed scenarios whose truth was computed by running code (the cards say so). The node classes their 967 rows as unverified. Each Intent has a provenance card (what the rows are, how the truth is derived, the sources and their licences, the seed). The rows and their generators are protected evaluation material: they are not published here and go to reviewers through the private review path. The node's count per Intent and the hash of the sorted row hashes are in `eval-pool/node-state.json`, so a reviewer can match a delivered file to what the node holds.
 
 | Intent | Rows on the node | Eligible | Node provenance class | Grounding | Provenance card |
 |---|---|---|---|---|---|
