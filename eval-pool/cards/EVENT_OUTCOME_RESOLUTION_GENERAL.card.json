@@ -1,0 +1,38 @@
+{
+ "intent": "EVENT_OUTCOME_RESOLUTION_GENERAL",
+ "rows": 154,
+ "grounding": "public",
+ "describe": "Questions that resolve a named, settled event for a prediction market or conditional contract: earthquake windows, station-day weather thresholds, ball-game win and totals lines, and ECB reference-rate conditions, all historical (2024 and 2025).",
+ "truth_derivation": "Every verdict is computed from the cached public record for the named event: USGS catalog events filtered by magnitude, radius (haversine) and window; Open-Meteo daily maxima and precipitation compared with the contract threshold; MLB and NHL final scores; Frankfurter ECB reference rates. The truth states the verdict, the deciding value, the date and the source call.",
+ "sources": [
+  {
+   "name": "USGS FDSN earthquake catalog",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+  },
+  {
+   "name": "Open-Meteo historical weather archive",
+   "url": "https://archive-api.open-meteo.com/v1/archive"
+  },
+  {
+   "name": "MLB statsapi schedule and live feed",
+   "url": "https://statsapi.mlb.com/api/v1/schedule"
+  },
+  {
+   "name": "NHL api-web schedule and boxscore",
+   "url": "https://api-web.nhle.com/v1/schedule/"
+  },
+  {
+   "name": "Frankfurter ECB reference exchange rates",
+   "url": "https://api.frankfurter.app/"
+  }
+ ],
+ "license": "USGS public domain; Open-Meteo CC BY 4.0; MLB and NHL factual scores; Frankfurter ECB reference rates (ECB open data).",
+ "seed": 20261216,
+ "error_kinds": {
+  "flipped_verdict": 38,
+  "wrong_date": 39,
+  "wrong_scale": 38,
+  "wrong_value": 39
+ },
+ "scenarios": 77
+}

@@ -1,0 +1,25 @@
+{
+ "intent": "IP_GEOLOCATION_GENERAL",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Questions asking where a public IP address is located geographically, answered from a dated ip-api.com geolocation snapshot: city, region, country, coordinates, timezone and provider.",
+ "truth_derivation": "Every location fact is read from the cached ip-api.com batch answer retrieved on 2026-12-16: country, region, city, latitude, longitude, timezone, ISP, organisation and AS for the queried IP. The prompt carries the dated snapshot so the row stays true. The worse answer swaps in a city from another record, the location of another IP, swapped coordinates, the provider headquarters or a wrong timezone.",
+ "sources": [
+  {
+   "name": "ip-api.com free IP geolocation API",
+   "url": "http://ip-api.com/"
+  }
+ ],
+ "license": "ip-api.com free endpoint, free for non-commercial use; only factual fields are used and the service is named as the source",
+ "seed": 20261216,
+ "error_kinds": {
+  "coords_swap": 34,
+  "hq_for_geoloc": 33,
+  "wrong_city": 33,
+  "wrong_country": 34,
+  "wrong_timezone": 31
+ },
+ "scenario_count": 70,
+ "scenario_key": "one IP address with its dated geolocation record",
+ "max_rows_per_scenario": 3
+}

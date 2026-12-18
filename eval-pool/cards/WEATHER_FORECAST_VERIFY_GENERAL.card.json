@@ -1,0 +1,27 @@
+{
+ "intent": "WEATHER_FORECAST_VERIFY_GENERAL",
+ "rows": 164,
+ "grounding": "public",
+ "describe": "Verification of archived GFS forecasts for 24 world cities on three fixed past dates (2026-07-16, 2026-09-03, 2026-11-20) against the ERA5 reanalysis: maximum and minimum temperature, precipitation and maximum wind, with the signed error and a verdict at the tolerance given in the question.",
+ "truth_derivation": "Every forecast value is read from the cached Open-Meteo Single Runs answer for the named GFS run and grid point; every reference value is read from the cached ERA5 reanalysis answer for the same date. The error, the delta phrase and the verdict are computed from those two numbers with the tolerance stated in the prompt.",
+ "sources": [
+  {
+   "name": "Open-Meteo Single Runs API (archived NOAA GFS seamless forecasts)",
+   "url": "https://single-runs-api.open-meteo.com/v1/forecast"
+  },
+  {
+   "name": "Open-Meteo Historical Weather API (ERA5 reanalysis)",
+   "url": "https://archive-api.open-meteo.com/v1/archive"
+  }
+ ],
+ "license": "Open-Meteo free API data, CC BY 4.0 (non-commercial use per https://open-meteo.com/en/terms). GFS is NOAA model output; ERA5 is ECMWF/Copernicus reanalysis served by Open-Meteo.",
+ "seed": 20261216,
+ "error_kinds": {
+  "claimed_exact": 31,
+  "unit_mixup": 35,
+  "wrong_city": 55,
+  "wrong_day": 43
+ },
+ "scenarios": 72,
+ "max_rows_per_scenario": 3
+}

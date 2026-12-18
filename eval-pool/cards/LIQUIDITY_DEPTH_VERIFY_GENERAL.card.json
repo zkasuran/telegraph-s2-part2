@@ -1,0 +1,67 @@
+{
+ "intent": "LIQUIDITY_DEPTH_VERIFY_GENERAL",
+ "rows": 168,
+ "grounding": "public",
+ "describe": "Questions about bid-ask spread, resting order book depth and size-specific slippage on dated snapshots of real public order books from 11 keyless exchange APIs. Each prompt carries the snapshot excerpt that answers it, so every row stays true forever.",
+ "truth_derivation": "Every truth is computed with Decimal arithmetic from the cached exchange order book snapshot named in the prompt: spread as best ask minus best bid and as bps of mid, depth as the sum of sizes and notional over the shown levels inside the stated band, slippage as the volume-weighted fill price of the stated market size walking the shown levels, measured in bps against the best quote on the traded side. The snapshot timestamp comes from the venue payload, or from the retrieval time recorded in cache/ for Binance and Bitfinex.",
+ "sources": [
+  {
+   "name": "Binance public order book API",
+   "url": "https://api.binance.com/api/v3/depth"
+  },
+  {
+   "name": "Bitfinex public order book API",
+   "url": "https://api-pub.bitfinex.com/v2/book/"
+  },
+  {
+   "name": "Bitstamp public order book API",
+   "url": "https://www.bitstamp.net/api/v2/order_book/"
+  },
+  {
+   "name": "Bybit public order book API",
+   "url": "https://api.bybit.com/v5/market/orderbook"
+  },
+  {
+   "name": "Crypto.com public order book API",
+   "url": "https://api.crypto.com/exchange/v1/public/get-book"
+  },
+  {
+   "name": "Deribit public order book API",
+   "url": "https://www.deribit.com/api/v2/public/get_order_book"
+  },
+  {
+   "name": "Gate.io public order book API",
+   "url": "https://api.gateio.ws/api/v4/spot/order_book"
+  },
+  {
+   "name": "Gemini public order book API",
+   "url": "https://api.gemini.com/v1/book/"
+  },
+  {
+   "name": "HTX public order book API",
+   "url": "https://api.huobi.pro/market/depth"
+  },
+  {
+   "name": "Kraken public order book API",
+   "url": "https://api.kraken.com/0/public/Depth"
+  },
+  {
+   "name": "OKX public order book API",
+   "url": "https://www.okx.com/api/v5/market/books"
+  }
+ ],
+ "license": "Public market data facts (prices, sizes, timestamps) from keyless exchange REST endpoints; plain numeric facts are free to reuse. Venue API terms are listed in SOURCES.md.",
+ "seed": 20261216,
+ "error_kinds": {
+  "mid_reference": 18,
+  "top_level_only": 22,
+  "unit_confusion": 20,
+  "unit_scale": 42,
+  "wrong_instrument": 28,
+  "wrong_side": 29,
+  "zero_slippage": 9
+ },
+ "scenario_count": 83,
+ "max_rows_per_scenario": 3,
+ "scenario_definition": "one cached snapshot: venue, instrument, snapshot timestamp"
+}

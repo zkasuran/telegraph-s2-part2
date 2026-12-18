@@ -1,0 +1,32 @@
+{
+ "intent": "URL_SAFE_GENERAL",
+ "rows": 166,
+ "grounding": "public",
+ "describe": "Questions asking whether a URL or domain is listed as malicious across public threat feeds, DNS blocklists and phishing databases, with the sources that flag it and the listing status, count or date as the reference answer.",
+ "truth_derivation": "Every membership fact is an exact string match of the queried hostname against the cached blocklist. The two GitHub lists are pinned to an immutable commit; the CERT Polska prompt carries a dated snapshot excerpt. Sizes count the real blocklist entries of the cached lists: unique lower-case entries, comments and blank lines dropped, loopback and local names excluded from the hosts file, trailing root dot normalised. The worse answer perturbs one fact: a clean/listed flip, a wrong feed, an apex-for-subdomain swap, a wrong count or a wrong date.",
+ "sources": [
+  {
+   "name": "CERT Polska Warning List",
+   "url": "https://hole.cert.pl/domains/domains.txt"
+  },
+  {
+   "name": "Phishing.Database ACTIVE domains (MIT)",
+   "url": "https://raw.githubusercontent.com/mitchellkrogza/Phishing.Database/bafa969a5db5980e2b920b3fa07f4a7344554761/phishing-domains-ACTIVE.txt"
+  },
+  {
+   "name": "StevenBlack unified hosts blocklist (MIT)",
+   "url": "https://raw.githubusercontent.com/StevenBlack/hosts/5484bc215fada09b193ee1e77cfbc2ceb6022566/hosts"
+  }
+ ],
+ "license": "CERT Polska Warning List (plain factual domain identifiers); Phishing.Database MIT; StevenBlack hosts MIT.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_clean": 60,
+  "false_listed": 22,
+  "wrong_count": 6,
+  "wrong_date": 7,
+  "wrong_entity": 10,
+  "wrong_source": 61
+ },
+ "scenarios": 162
+}

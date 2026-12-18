@@ -1,0 +1,32 @@
+{
+ "intent": "TOKEN_TOTAL_SUPPLY_VERIFY_GENERAL",
+ "rows": 198,
+ "grounding": "public",
+ "describe": "On-chain verification of token total minted supply, dead-address burnt balances and burn-net circulating supply for 22 ERC-20 tokens at three fixed Ethereum blocks (19000000, 20000000, 21000000), with the exact on-chain figure as the reference answer.",
+ "truth_derivation": "Each value is read from the cached public archive eth_call answer (totalSupply, balanceOf of the dead and zero addresses) at the named past block, converted from base units with the decimals from the cached token API. Burn-net circulating supply is computed as total minus dead minus zero. The worse answer swaps in base units, another block, another token, ignores burns, or reads the wrong burn address.",
+ "sources": [
+  {
+   "name": "Public Ethereum archive JSON-RPC (drpc), eth_call and eth_getBlockByNumber",
+   "url": "https://eth.drpc.org"
+  },
+  {
+   "name": "Blockscout token API (name, symbol, decimals)",
+   "url": "https://eth.blockscout.com/api/v2/tokens/"
+  },
+  {
+   "name": "Blockscout token pages",
+   "url": "https://eth.blockscout.com/token/"
+  }
+ ],
+ "license": "Public on-chain data (facts) via a keyless public archive RPC and Blockscout's open token API.",
+ "seed": 20261216,
+ "error_kinds": {
+  "ignored_burns": 39,
+  "other_token": 40,
+  "raw_units": 40,
+  "wrong_block": 40,
+  "wrong_burn_address": 39
+ },
+ "scenarios": 66,
+ "scenario_definition": "one (contract, block) pair; three rows each"
+}

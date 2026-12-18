@@ -1,0 +1,21 @@
+{
+ "intent": "SENTIMENT_ANALYSIS_GENERAL",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Questions asking what sentiment or emotional tone a finance tweet expresses, answered with the dataset's published label and the exact words that carry the tone.",
+ "truth_derivation": "Each truth is the published sentiment label (Bearish/Bullish/Neutral) of the exact cached tweet, mapped to negative/positive/neutral, plus the tweet's own sentiment-bearing words quoted verbatim. The worse answer flips the polarity, misjudges whether sentiment is present, or quotes evidence absent from the tweet.",
+ "sources": [
+  {
+   "name": "Twitter Financial News sentiment dataset (zeroshot)",
+   "url": "https://huggingface.co/datasets/zeroshot/twitter-financial-news-sentiment"
+  }
+ ],
+ "license": "Twitter Financial News sentiment dataset, MIT license",
+ "seed": 20261216,
+ "error_kinds": {
+  "level_miss": 55,
+  "polarity_flip": 55,
+  "wrong_evidence": 55
+ },
+ "scenarios": 165
+}

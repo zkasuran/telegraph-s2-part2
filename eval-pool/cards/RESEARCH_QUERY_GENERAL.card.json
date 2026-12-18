@@ -1,0 +1,25 @@
+{
+ "intent": "RESEARCH_QUERY_GENERAL",
+ "rows": 161,
+ "grounding": "public",
+ "describe": "Cited answers to single evidence questions across nutrition, sleep, supplements, vaccines, mental health, pain, infection, cardiology, oncology, screening, surgery, paediatrics, dental and public health, each grounded in one retrieved PubMed abstract.",
+ "truth_derivation": "Every truth paraphrases the conclusion of the cached Europe PMC abstract for the named PMID and cites that PMID, first author, journal and year, with numbers exactly as the abstract prints them. The worse answer reverses the conclusion, borrows an effect size from another cached study, cites an unrelated PMID, or overstates the abstract.",
+ "sources": [
+  {
+   "name": "Europe PMC REST search API",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+  },
+  {
+   "name": "Europe PMC article records",
+   "url": "https://europepmc.org/article/MED/29897866"
+  }
+ ],
+ "license": "PubMed abstracts via Europe PMC; bibliographic data and factual conclusions are public domain facts. Europe PMC content is provided under the licenses of the original publishers; only short factual conclusions and identifiers are used.",
+ "seed": 20261216,
+ "error_kinds": {
+  "foreign_effect": 29,
+  "misattributed": 53,
+  "overstated": 25,
+  "reversed": 54
+ }
+}

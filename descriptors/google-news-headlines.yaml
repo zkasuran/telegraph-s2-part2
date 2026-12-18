@@ -1,0 +1,82 @@
+version: '1'
+kind: miner
+slug: google-news-headlines
+protocol: generic
+name: News search from Google News
+description: Finds the latest news on a topic, entity or event from Google News RSS and summarises the headlines with their
+  outlets and dates without adding claims of its own.
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /news
+  external_path: /news
+  method: GET
+  description: Searches news. Send the whole request as question. Returns answer, result_count, sources and a brief.
+  intents:
+  - NEWS_SEARCH_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    result_count:
+      type: integer
+    sources:
+      type: array
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - NEWS_SEARCH_GENERAL

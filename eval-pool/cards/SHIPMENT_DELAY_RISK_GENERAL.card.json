@@ -1,0 +1,21 @@
+{
+ "intent": "SHIPMENT_DELAY_RISK_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Forward-looking delay-risk questions for a named shipment, carrier, port, alliance or lane in a dated 2025-2026 window. The prompt carries a dated snapshot of the published schedule reliability, the average delay for late arrivals and the booking scenario; the reference answer is the late-arrival probability computed from the base rate and the scenario factors.",
+ "truth_derivation": "Every base rate is a schedule-reliability figure read from a cached Sea-Intelligence GLP press release (global monthly reliability and average delay days are parsed; carrier, alliance, port and region figures are confirmed present and attributed to the entity in the release). The reference risk score is computed as (100% - reliability) multiplied by documented congestion, customs and weather scenario factors, capped at 99%, so it is reproducible from the cached source and the stated formula.",
+ "sources": [
+  {
+   "name": "Sea-Intelligence Global Liner Performance press releases",
+   "url": "https://www.sea-intelligence.com/press-room"
+  }
+ ],
+ "license": "Sea-Intelligence press releases are public; the rows use plain facts (percentages, day counts, names, dates) with attribution. See https://www.sea-intelligence.com/press-room.",
+ "seed": 20261216,
+ "error_kinds": {
+  "certainty": 40,
+  "complement": 40,
+  "ignore_base": 40,
+  "wrong_cell": 40
+ }
+}

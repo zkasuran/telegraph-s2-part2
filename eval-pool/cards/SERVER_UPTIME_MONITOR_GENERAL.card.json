@@ -1,0 +1,27 @@
+{
+ "intent": "SERVER_UPTIME_MONITOR_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Questions about synthetic HTTP/HTTPS endpoint monitoring: uptime percentages from probe counts, downtime from failed ranges, TLS handshake percentiles and setup latency, multi-region status verdicts, paging-rule evaluation, incident duration and monthly error budgets, each answered from a dated snapshot in the prompt.",
+ "truth_derivation": "Every truth is computed by gen.py from the dated probe snapshot embedded in the prompt: Fraction and Decimal arithmetic for uptime percentages, downtime minutes and error budgets, integer nearest-rank selection for handshake percentiles, and time arithmetic for alert timestamps and incident durations. The scenario manifest is constructed with a seeded RNG and cached in cache/scenarios.json.",
+ "sources": [
+  {
+   "name": "RFC 2606 reserved example domains (fictional endpoint names)",
+   "url": "https://www.rfc-editor.org/rfc/rfc2606"
+  },
+  {
+   "name": "IANA reserved example domains",
+   "url": "https://www.iana.org/domains/reserved"
+  }
+ ],
+ "license": "Constructed scenarios; no third-party data. Endpoint names use reserved .example domains (RFC 2606).",
+ "seed": 20261216,
+ "error_kinds": {
+  "calc_slip": 32,
+  "stale_window": 32,
+  "unit_scale": 32,
+  "unsupported_claim": 31,
+  "wrong_region": 33
+ },
+ "scenarios": 80
+}

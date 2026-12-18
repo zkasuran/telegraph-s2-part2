@@ -1,0 +1,25 @@
+{
+ "intent": "WASH_TRADING_DETECTION_GENERAL",
+ "rows": 168,
+ "grounding": "constructed",
+ "describe": "Judgment rows for wash-trading detection: a token, a dated window and a transfer ledger, asking whether volume is artificial via circular transfers, self-dealing loops and round trips between affiliated wallets. Worse answers shift the share by a decimal, claim no circular flow, flip the verdict, quote the prior window or confuse gross volume with net inflow.",
+ "truth_derivation": "gen.py constructs a dated transfer ledger for each token and runs the detection method: it enumerates directed cycles among the affiliated cluster, marks self-trades and on-cycle transfers as circular volume, sums with integer arithmetic and derives the wash share with Decimal. Verdict, share, loop count, wash volume and net external inflow in every row are the computed results, never guessed.",
+ "sources": [
+  {
+   "name": "Wikipedia: Wash trade (definition and methodology reference)",
+   "url": "https://en.wikipedia.org/wiki/Wash_trade"
+  }
+ ],
+ "license": "Definitions follow the Wikipedia Wash trade article (CC BY-SA 4.0). Scenarios are constructed; truths are computed.",
+ "seed": 20261216,
+ "error_kinds": {
+  "gross_net": 34,
+  "missed_loops": 33,
+  "share_scale": 33,
+  "stale_window": 34,
+  "wrong_verdict": 34
+ },
+ "scenarios": 84,
+ "scenarios_used": 84,
+ "rows_target": 168
+}

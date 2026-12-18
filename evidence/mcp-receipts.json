@@ -1,0 +1,897 @@
+[
+ {
+  "at": "2026-12-18T03:27:33Z",
+  "slug": "pubmed-paper-search",
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "request": "Find recent peer-reviewed papers on GLP-1 receptor agonists and cardiovascular outcomes.",
+  "result": {
+   "answer": {
+    "answer": "PubMed (NCBI) lists 3,506 records matching \"GLP-1 receptor agonists cardiovascular outcomes\". The top 5 are: 1. \"Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists\" (Liu, 2024, Frontiers in endocrinology, PMID 39114288, DOI 10.3389/fendo.2024.1431292) 2. \"Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis\" (Neuen et al., 2024, Circulation, PMID 39210781, DOI 10.1161/CIRCULATIONAHA.124.071689) 3. \"GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art\" (Nauck et al., 2021, Molecular metabolism, PMID 33068776, DOI 10.1016/j.molmet.2020.101102) 4. \"Estimated Lifetime Cardiovascular, Kidney, and Mortality Benefits of Combination Treatment With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Nonsteroidal MRA Compared With Conventional Care in Patients With Type 2 Diabetes and Albuminuria\" (Neuen et al., 2024, Circulation, PMID 37952217, DOI 10.1161/CIRCULATIONAHA.123.067584) 5. \"GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential\" (Ma et al., 2021, International journal of biological sciences, PMID 34131405, DOI 10.7150/ijbs.59965). Source: PubMed, pubmed.ncbi.nlm.nih.gov.",
+    "paper_titles": [
+     "Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists",
+     "Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis",
+     "GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art",
+     "Estimated Lifetime Cardiovascular, Kidney, and Mortality Benefits of Combination Treatment With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Nonsteroidal MRA Compared With Conventional Care in Patients With Type 2 Diabetes and Albuminuria",
+     "GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential"
+    ],
+    "dois": [
+     "10.3389/fendo.2024.1431292",
+     "10.1161/CIRCULATIONAHA.124.071689",
+     "10.1016/j.molmet.2020.101102",
+     "10.1161/CIRCULATIONAHA.123.067584",
+     "10.7150/ijbs.59965"
+    ],
+    "total_matches": 3506,
+    "brief": "3,506"
+   },
+   "intent": "ACADEMIC_SEARCH_GENERAL",
+   "miner": "PubMed paper search (id 6363)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "paper_titles": "ok",
+    "dois": "ok",
+    "total_matches": "ok",
+    "brief": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "pubmed-paper-search",
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x0ac0c03c256fa5dc7c87c9986a2f533b0805a40d95354645c635903f743539ed",
+     "signal_hash": "0x2a1dd3c521d047c51dd2b6b81ff4e62ebce3dce6e81907400baa4a31d83fd957",
+     "raw_result": {
+      "ai_generated": false,
+      "answer": "PubMed (NCBI) lists 3,506 records matching \"GLP-1 receptor agonists cardiovascular outcomes\". The top 5 are: 1. \"Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists\" (Liu, 2024, Frontiers in endocrinology, PMID 39114288, DOI 10.3389/fendo.2024.1431292) 2. \"Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis\" (Neuen et al., 2024, Circulation, PMID 39210781, DOI 10.1161/CIRCULATIONAHA.124.071689) 3. \"GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art\" (Nauck et al., 2021, Molecular metabolism, PMID 33068776, DOI 10.1016/j.molmet.2020.101102) 4. \"Estimated Lifetime Cardiovascular, Kidney, and Mortality Benefits of Combination Treatment With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Nonsteroidal MRA Compared With Conventional Care in Patients With Type 2 Diabetes and Albuminuria\" (Neuen et al., 2024, Circulation, PMID 37952217, DOI 10.1161/CIRCULATIONAHA.123.067584) 5. \"GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential\" (Ma et al., 2021, International journal of biological sciences, PMID 34131405, DOI 10.7150/ijbs.59965). Source: PubMed, pubmed.ncbi.nlm.nih.gov.",
+      "as_of": "2026-12-18T03:27:44.714Z",
+      "brief": "3,506 PubMed matches; top: Mechanisms of action and therapeutic applications of…",
+      "confidence": 0.8,
+      "dois": [
+       "10.3389/fendo.2024.1431292",
+       "10.1161/CIRCULATIONAHA.124.071689",
+       "10.1016/j.molmet.2020.101102",
+       "10.1161/CIRCULATIONAHA.123.067584",
+       "10.7150/ijbs.59965"
+      ],
+      "found": true,
+      "intent": "ACADEMIC_SEARCH",
+      "paper_titles": [
+       "Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists",
+       "Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis",
+       "GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art",
+       "Estimated Lifetime Cardiovascular, Kidney, and Mortality Benefits of Combination Treatment With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Nonsteroidal MRA Compared With Conventional Care in Patients With Type 2 Diabetes and Albuminuria",
+       "GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential"
+      ],
+      "reason": "PubMed (NCBI) lists 3,506 records matching \"GLP-1 receptor agonists cardiovascular outcomes\". The top 5 are: 1. \"Mechanisms of action and therapeutic applications of GLP-1 and dual GIP/GLP-1 receptor agonists\" (Liu, 2024, Frontiers in endocrinology, PMID 39114288, DOI 10.3389/fendo.2024.1431292) 2. \"Cardiovascular, Kidney, and Safety Outcomes With GLP-1 Receptor Agonists Alone and in Combination With SGLT2 Inhibitors in Type 2 Diabetes: A Systematic Review and Meta-Analysis\" (Neuen et al., 2024, Circulation, PMID 39210781, DOI 10.1161/CIRCULATIONAHA.124.071689) 3. \"GLP-1 receptor agonists in the treatment of type 2 diabetes - state-of-the-art\" (Nauck et al., 2021, Molecular metabolism, PMID 33068776, DOI 10.1016/j.molmet.2020.101102) 4. \"Estimated Lifetime Cardiovascular, Kidney, and Mortality Benefits of Combination Treatment With SGLT2 Inhibitors, GLP-1 Receptor Agonists, and Nonsteroidal MRA Compared With Conventional Care in Patients With Type 2 Diabetes and Albuminuria\" (Neuen et al., 2024, Circulation, PMID 37952217, DOI 10.1161/CIRCULATIONAHA.123.067584) 5. \"GLP-1 receptor agonists (GLP-1RAs): cardiovascular actions and therapeutic potential\" (Ma et al., 2021, International journal of biological sciences, PMID 34131405, DOI 10.7150/ijbs.59965). Source: PubMed, pubmed.ncbi.nlm.nih.gov.",
+      "sources": [
+       "https://pubmed.ncbi.nlm.nih.gov/39114288/",
+       "https://pubmed.ncbi.nlm.nih.gov/39210781/",
+       "https://pubmed.ncbi.nlm.nih.gov/33068776/",
+       "https://pubmed.ncbi.nlm.nih.gov/37952217/",
+       "https://pubmed.ncbi.nlm.nih.gov/34131405/"
+      ],
+      "status": "ok",
+      "summary": "PubMed (NCBI) lists 3,506 records matching \"GLP-1 receptor agonists cardiovascular outcomes\".",
+      "total_matches": 3506,
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x2a1dd3c521d047c51dd2b6b81ff4e62ebce3dce6e81907400baa4a31d83fd957",
+   "receipt": {
+    "receipt_hash": "0x0ac0c03c256fa5dc7c87c9986a2f533b0805a40d95354645c635903f743539ed",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6363",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564466
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:27:51Z",
+  "slug": "arxiv-preprint-search",
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "request": "Find the top 3 papers on state space models for long sequence modeling.",
+  "result": {
+   "answer": {
+    "answer": "arXiv lists 1,018 preprints matching \"state space models long sequence modeling\". The top 5 are: 1. \"RotRNN: Modelling Long Sequences with Rotations\" (Biegun et al., 2024-07-09, arXiv:2407.07239 [cs.LG], DOI 10.48550/arXiv.2407.07239) 2. \"MS-SSM: A Multi-Scale State Space Model for Efficient Sequence Modeling\" (Karami et al., 2025-12-29, arXiv:2512.23824 [cs.LG], DOI 10.48550/arXiv.2512.23824) 3. \"FR-Mamba: Time-Series Physical Field Reconstruction Based on State Space Model\" (Long et al., 2025-05-21, arXiv:2505.16083 [cs.LG], DOI 10.48550/arXiv.2505.16083) 4. \"Simplifying and Understanding State Space Models with Diagonal Linear RNNs\" (Gupta et al., 2022-12-01, arXiv:2212.00768 [cs.LG], DOI 10.48550/arXiv.2212.00768) 5. \"Diffusion-based Symbolic Music Generation with Structured State Space Models\" (Yuan et al., 2025-07-27, arXiv:2507.20128 [cs.SD], DOI 10.48550/arXiv.2507.20128). Source: arXiv, arxiv.org. These are preprints that are not all peer reviewed.",
+    "paper_titles": [
+     "RotRNN: Modelling Long Sequences with Rotations",
+     "MS-SSM: A Multi-Scale State Space Model for Efficient Sequence Modeling",
+     "FR-Mamba: Time-Series Physical Field Reconstruction Based on State Space Model",
+     "Simplifying and Understanding State Space Models with Diagonal Linear RNNs",
+     "Diffusion-based Symbolic Music Generation with Structured State Space Models"
+    ],
+    "dois": [
+     "10.48550/arXiv.2407.07239",
+     "10.48550/arXiv.2512.23824",
+     "10.48550/arXiv.2505.16083",
+     "10.48550/arXiv.2212.00768",
+     "10.48550/arXiv.2507.20128"
+    ],
+    "total_matches": 1018,
+    "brief": "RotRNN: Modelling Long Sequences with Rotations"
+   },
+   "intent": "ACADEMIC_SEARCH_GENERAL",
+   "miner": "arXiv preprint search (id 6364)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "paper_titles": "ok",
+    "dois": "ok",
+    "total_matches": "ok",
+    "brief": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "arxiv-preprint-search",
+     "intent": "ACADEMIC_SEARCH_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x5ed5e58a751ac8aee625b05685be7aa3f17237a973f30fd962d206a34801921f",
+     "signal_hash": "0x2792532c41a0f2c0e85e886cc9866fec1c8bb986d08f7fca067dacb262c0939a",
+     "raw_result": {
+      "ai_generated": false,
+      "answer": "arXiv lists 1,018 preprints matching \"state space models long sequence modeling\". The top 5 are: 1. \"RotRNN: Modelling Long Sequences with Rotations\" (Biegun et al., 2024-07-09, arXiv:2407.07239 [cs.LG], DOI 10.48550/arXiv.2407.07239) 2. \"MS-SSM: A Multi-Scale State Space Model for Efficient Sequence Modeling\" (Karami et al., 2025-12-29, arXiv:2512.23824 [cs.LG], DOI 10.48550/arXiv.2512.23824) 3. \"FR-Mamba: Time-Series Physical Field Reconstruction Based on State Space Model\" (Long et al., 2025-05-21, arXiv:2505.16083 [cs.LG], DOI 10.48550/arXiv.2505.16083) 4. \"Simplifying and Understanding State Space Models with Diagonal Linear RNNs\" (Gupta et al., 2022-12-01, arXiv:2212.00768 [cs.LG], DOI 10.48550/arXiv.2212.00768) 5. \"Diffusion-based Symbolic Music Generation with Structured State Space Models\" (Yuan et al., 2025-07-27, arXiv:2507.20128 [cs.SD], DOI 10.48550/arXiv.2507.20128). Source: arXiv, arxiv.org. These are preprints that are not all peer reviewed.",
+      "as_of": "2026-12-18T03:28:03.353Z",
+      "brief": "1,018 arXiv matches; top: RotRNN: Modelling Long Sequences with Rotations",
+      "confidence": 0.8,
+      "dois": [
+       "10.48550/arXiv.2407.07239",
+       "10.48550/arXiv.2512.23824",
+       "10.48550/arXiv.2505.16083",
+       "10.48550/arXiv.2212.00768",
+       "10.48550/arXiv.2507.20128"
+      ],
+      "found": true,
+      "intent": "ACADEMIC_SEARCH",
+      "paper_titles": [
+       "RotRNN: Modelling Long Sequences with Rotations",
+       "MS-SSM: A Multi-Scale State Space Model for Efficient Sequence Modeling",
+       "FR-Mamba: Time-Series Physical Field Reconstruction Based on State Space Model",
+       "Simplifying and Understanding State Space Models with Diagonal Linear RNNs",
+       "Diffusion-based Symbolic Music Generation with Structured State Space Models"
+      ],
+      "reason": "arXiv lists 1,018 preprints matching \"state space models long sequence modeling\". The top 5 are: 1. \"RotRNN: Modelling Long Sequences with Rotations\" (Biegun et al., 2024-07-09, arXiv:2407.07239 [cs.LG], DOI 10.48550/arXiv.2407.07239) 2. \"MS-SSM: A Multi-Scale State Space Model for Efficient Sequence Modeling\" (Karami et al., 2025-12-29, arXiv:2512.23824 [cs.LG], DOI 10.48550/arXiv.2512.23824) 3. \"FR-Mamba: Time-Series Physical Field Reconstruction Based on State Space Model\" (Long et al., 2025-05-21, arXiv:2505.16083 [cs.LG], DOI 10.48550/arXiv.2505.16083) 4. \"Simplifying and Understanding State Space Models with Diagonal Linear RNNs\" (Gupta et al., 2022-12-01, arXiv:2212.00768 [cs.LG], DOI 10.48550/arXiv.2212.00768) 5. \"Diffusion-based Symbolic Music Generation with Structured State Space Models\" (Yuan et al., 2025-07-27, arXiv:2507.20128 [cs.SD], DOI 10.48550/arXiv.2507.20128). Source: arXiv, arxiv.org. These are preprints that are not all peer reviewed.",
+      "sources": [
+       "https://arxiv.org/abs/2407.07239",
+       "https://arxiv.org/abs/2512.23824",
+       "https://arxiv.org/abs/2505.16083",
+       "https://arxiv.org/abs/2212.00768",
+       "https://arxiv.org/abs/2507.20128"
+      ],
+      "status": "ok",
+      "summary": "arXiv lists 1,018 preprints matching \"state space models long sequence modeling\".",
+      "total_matches": 1018,
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x2792532c41a0f2c0e85e886cc9866fec1c8bb986d08f7fca067dacb262c0939a",
+   "receipt": {
+    "receipt_hash": "0x5ed5e58a751ac8aee625b05685be7aa3f17237a973f30fd962d206a34801921f",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6364",
+    "intent": "ACADEMIC_SEARCH_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564484
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:28:10Z",
+  "slug": "clinical-trials-research",
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "request": "Which phase 3 trials of tirzepatide in heart failure are currently recruiting, and who sponsors them?",
+  "result": {
+   "answer": {
+    "answer": "There are no currently recruiting Phase 3 trials of tirzepatide in heart failure. The sole registered study identified, NCT07223242, is a Phase 2/3 trial sponsored by the University of Texas Southwestern Medical Center that evaluates moderate-intensity continuous training and resistance training in adults with HFpEF and diabetic cardiomyopathies, but it does not include tirzepatide among its interventions.",
+    "source_count": 1,
+    "sources": [
+     "https://clinicaltrials.gov/study/NCT07223242"
+    ],
+    "brief": null
+   },
+   "intent": "RESEARCH_QUERY_GENERAL",
+   "miner": "Clinical trial research answers (id 6365)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "source_count": "ok",
+    "sources": "ok",
+    "brief": "missing"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "clinical-trials-research",
+     "intent": "RESEARCH_QUERY_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x30adbbb4af2ffb6955c089ca45d58ff8c99b81d9665fa22ff8dbcd1c51219962",
+     "signal_hash": "0x2228a9b8a4cd0fed47687b7dd59630b2c59eb591f8a4907d1b61936ae76ce43c",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "There are no currently recruiting Phase 3 trials of tirzepatide in heart failure. The sole registered study identified, NCT07223242, is a Phase 2/3 trial sponsored by the University of Texas Southwestern Medical Center that evaluates moderate-intensity continuous training and resistance training in adults with HFpEF and diabetic cardiomyopathies, but it does not include tirzepatide among its interventions.",
+      "as_of": "2026-12-18T03:28:23.108Z",
+      "brief": "No recruiting Phase 3 tirzepatide heart failure trials exist; NCT07223242 tests…",
+      "confidence": 0.97,
+      "found": true,
+      "intent": "RESEARCH_QUERY",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "The only registered study matching the search criteria is NCT07223242, which is a Phase 2/3 trial currently recruiting. However, this study investigates tailored exercise training for Heart Failure with Preserved Ejection Fraction (HFpEF) and does not involve tirzepatide as an intervention.",
+      "source_count": 1,
+      "sources": [
+       "https://clinicaltrials.gov/study/NCT07223242"
+      ],
+      "status": "ok",
+      "summary": "The only registered study matching the search criteria is NCT07223242, which is a Phase 2/3 trial currently recruiting.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x2228a9b8a4cd0fed47687b7dd59630b2c59eb591f8a4907d1b61936ae76ce43c",
+   "receipt": {
+    "receipt_hash": "0x30adbbb4af2ffb6955c089ca45d58ff8c99b81d9665fa22ff8dbcd1c51219962",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6365",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564504
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:28:29Z",
+  "slug": "fda-drug-research",
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "request": "What are the boxed warnings and the most reported adverse events for ciprofloxacin?",
+  "result": {
+   "answer": {
+    "answer": "Ophthalmic ciprofloxacin lacks a boxed warning, though the label's Warnings section cites serious and occasionally fatal hypersensitivity (anaphylactic) reactions linked to systemic quinolones. The most frequent clinical adverse event is local burning or discomfort, with white crystalline precipitates seen in ~17% of corneal ulcer patients. Voluntary FAERS data most commonly report drug hypersensitivity (6,301), pain (6,220), fatigue (6,154), nausea (5,960), diarrhoea (5,945), and arthralgia (5,654).",
+    "source_count": 2,
+    "sources": [
+     "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"ciprofloxacin\"",
+     "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name:%22ciprofloxacin%22&count=patient.reaction.reactionmeddrapt.exact&limit=6"
+    ],
+    "brief": "No boxed warning; key risks are anaphylaxis and local burning; top FAERS events are drug hypersensitivity, pain, fatigue, nausea, diarrhoea, and arthralgia."
+   },
+   "intent": "RESEARCH_QUERY_GENERAL",
+   "miner": "FDA drug information answers (id 6366)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "source_count": "ok",
+    "sources": "ok",
+    "brief": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "fda-drug-research",
+     "intent": "RESEARCH_QUERY_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x02de1db47939782de935de5dcfb3c600933ebd16d0d0c558010b9abef3662ed9",
+     "signal_hash": "0x057f460ab70dcb7dfb4e08c4b628b95d80fef72db0e24a13232cc6f8dd31b3af",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "Ophthalmic ciprofloxacin lacks a boxed warning, though the label's Warnings section cites serious and occasionally fatal hypersensitivity (anaphylactic) reactions linked to systemic quinolones. The most frequent clinical adverse event is local burning or discomfort, with white crystalline precipitates seen in ~17% of corneal ulcer patients. Voluntary FAERS data most commonly report drug hypersensitivity (6,301), pain (6,220), fatigue (6,154), nausea (5,960), diarrhoea (5,945), and arthralgia (5,654).",
+      "as_of": "2026-12-18T03:28:40.779Z",
+      "brief": "No boxed warning; key risks are anaphylaxis and local burning; top FAERS events…",
+      "confidence": 0.95,
+      "found": true,
+      "intent": "RESEARCH_QUERY",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "The FDA label for ophthalmic ciprofloxacin does not contain a boxed warning, but its Warnings section highlights serious and occasionally fatal hypersensitivity (anaphylactic) reactions associated with systemic quinolone therapy. The most frequently reported drug-related adverse reaction in clinical studies is local burning or discomfort, while white crystalline precipitates occurred in approximately 17% of patients with corneal ulcers. Voluntary FAERS reports most often cite drug hypersensitivity (6,301), pain (6,220), fatigue (6,154), nausea (5,960), diarrhoea (5,945), and arthralgia (5,654).",
+      "source_count": 2,
+      "sources": [
+       "https://api.fda.gov/drug/label.json?search=openfda.generic_name:\"ciprofloxacin\"",
+       "https://api.fda.gov/drug/event.json?search=patient.drug.openfda.generic_name:%22ciprofloxacin%22&count=patient.reaction.reactionmeddrapt.exact&limit=6"
+      ],
+      "status": "ok",
+      "summary": "The FDA label for ophthalmic ciprofloxacin does not contain a boxed warning, but its Warnings section highlights serious and occasionally fatal hypersensitivity (anaphylactic) reactions associated with systemic quinolone therapy.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x057f460ab70dcb7dfb4e08c4b628b95d80fef72db0e24a13232cc6f8dd31b3af",
+   "receipt": {
+    "receipt_hash": "0x02de1db47939782de935de5dcfb3c600933ebd16d0d0c558010b9abef3662ed9",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6366",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564528
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:28:53Z",
+  "slug": "who-health-statistics-research",
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "request": "What was the maternal mortality ratio in Bangladesh in 2020 according to WHO?",
+  "result": {
+   "answer": {
+    "answer": "The maternal mortality ratio in Bangladesh in 2020 was 152 deaths per 100,000 live births, with a confidence interval of 115-203, according to WHO Global Health Observatory indicator MDG_0000000026.",
+    "source_count": 2,
+    "sources": [
+     "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/MDG_0000000026",
+     "https://ghoapi.azureedge.net/api/MDG_0000000026?$filter=SpatialDim%20eq%20'BGD'%20and%20TimeDim%20eq%202020&$orderby=TimeDim desc&$top=12"
+    ],
+    "brief": "152"
+   },
+   "intent": "RESEARCH_QUERY_GENERAL",
+   "miner": "WHO health statistics answers (id 6373)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "source_count": "ok",
+    "sources": "ok",
+    "brief": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "who-health-statistics-research",
+     "intent": "RESEARCH_QUERY_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0xd8ff9ef5c4e5d75b04329366e637e16654d06451e700f6078ccb6772293ac2db",
+     "signal_hash": "0xdab2842850248ae62e23e8162d295948ea6398f30c3285c0dfda49aaebaeca90",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "The maternal mortality ratio in Bangladesh in 2020 was 152 deaths per 100,000 live births, with a confidence interval of 115-203, according to WHO Global Health Observatory indicator MDG_0000000026.",
+      "as_of": "2026-12-18T03:29:04.517Z",
+      "brief": "Bangladesh's 2020 maternal mortality ratio was 152 per 100,000 live births.",
+      "confidence": 0.97,
+      "found": true,
+      "intent": "RESEARCH_QUERY",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "According to the WHO Global Health Observatory indicator MDG_0000000026, the maternal mortality ratio in Bangladesh for the year 2020 was estimated at 152 deaths per 100,000 live births. This figure represents the all-sex aggregate data and is accompanied by a confidence interval ranging from 115 to 203 deaths per 100,000 live births. The metric quantifies the number of maternal deaths during a given time period per 100,000 live births during the same time-period, serving as a key indicator for assessing progress towards Sustainable Development Goal target 3.1.",
+      "source_count": 2,
+      "sources": [
+       "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/MDG_0000000026",
+       "https://ghoapi.azureedge.net/api/MDG_0000000026?$filter=SpatialDim%20eq%20'BGD'%20and%20TimeDim%20eq%202020&$orderby=TimeDim desc&$top=12"
+      ],
+      "status": "ok",
+      "summary": "According to the WHO Global Health Observatory indicator MDG_0000000026, the maternal mortality ratio in Bangladesh for the year 2020 was estimated at 152 deaths per 100,000 live births.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0xdab2842850248ae62e23e8162d295948ea6398f30c3285c0dfda49aaebaeca90",
+   "receipt": {
+    "receipt_hash": "0xd8ff9ef5c4e5d75b04329366e637e16654d06451e700f6078ccb6772293ac2db",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6373",
+    "intent": "RESEARCH_QUERY_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564545
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:29:11Z",
+  "slug": "wikipedia-fact-check",
+  "intent": "FACT_CHECK_GENERAL",
+  "request": "Is it true that Napoleon Bonaparte was unusually short for his time?",
+  "result": {
+   "answer": {
+    "claim": "Napoleon Bonaparte was unusually short for his time.",
+    "verdict": "False",
+    "reasoning": "The provided facts do not address Napoleon's physical height, so established historical knowledge is used. Napoleon's recorded height was 5'2\" in pre-revolutionary French units, equivalent to roughly 5'7\" (170 cm) today. This was slightly above the average male height in France at the time. The perception of him being 'short' stems from anti-Napoleonic British propaganda and caricatures, such as those by James Gillray, rather than actual physical inferiority.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Bonaparte_Before_the_Sphinx",
+     "https://en.wikipedia.org/wiki/Cultural_depictions_of_Napoleon",
+     "https://en.wikipedia.org/wiki/Mechanical_Turk"
+    ]
+   },
+   "intent": "FACT_CHECK_GENERAL",
+   "miner": "Fact check against Wikipedia (id 6367)",
+   "result_shape": "intent",
+   "field_status": {
+    "claim": "ok",
+    "verdict": "ok",
+    "reasoning": "ok",
+    "sources": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "wikipedia-fact-check",
+     "intent": "FACT_CHECK_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x437af5daccea12026da76607ee23cfca3c0988d8af85a12a0a11458593a915a5",
+     "signal_hash": "0x13fb96473683dcadb619b31ad6fa759b127f724c956bd3401fd22b01f4776443",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "The claim is False. Napoleon was not unusually short; he stood approximately 5 feet 2 inches in French units, which equates to about 5 feet 7 inches (170 cm) in modern British/US measurements, a height above the average for French men of his era. The myth of his shortness originated from British wartime propaganda and caricatures that exaggerated his stature to diminish his image.",
+      "as_of": "2026-12-18T03:29:21.549Z",
+      "claim": "Napoleon Bonaparte was unusually short for his time.",
+      "confidence": 0.97,
+      "found": true,
+      "intent": "FACT_CHECK",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "The claim is False. Napoleon was not unusually short; he stood approximately 5 feet 2 inches in French units, which equates to about 5 feet 7 inches (170 cm) in modern British/US measurements, a height above the average for French men of his era. The myth of his shortness originated from British wartime propaganda and caricatures that exaggerated his stature to diminish his image.",
+      "reasoning": "The provided facts do not address Napoleon's physical height, so established historical knowledge is used. Napoleon's recorded height was 5'2\" in pre-revolutionary French units, equivalent to roughly 5'7\" (170 cm) today. This was slightly above the average male height in France at the time. The perception of him being 'short' stems from anti-Napoleonic British propaganda and caricatures, such as those by James Gillray, rather than actual physical inferiority.",
+      "sources": [
+       "https://en.wikipedia.org/wiki/Bonaparte_Before_the_Sphinx",
+       "https://en.wikipedia.org/wiki/Cultural_depictions_of_Napoleon",
+       "https://en.wikipedia.org/wiki/Mechanical_Turk"
+      ],
+      "status": "ok",
+      "summary": "The claim is False.",
+      "verdict": "False"
+     }
+    }
+   ],
+   "signal_hash": "0x13fb96473683dcadb619b31ad6fa759b127f724c956bd3401fd22b01f4776443",
+   "receipt": {
+    "receipt_hash": "0x437af5daccea12026da76607ee23cfca3c0988d8af85a12a0a11458593a915a5",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6367",
+    "intent": "FACT_CHECK_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564566
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:29:32Z",
+  "slug": "pubmed-fact-check",
+  "intent": "FACT_CHECK_GENERAL",
+  "request": "Is it true that antibiotics are effective against the common cold?",
+  "result": {
+   "answer": {
+    "claim": "Antibiotics are effective against the common cold.",
+    "verdict": "False",
+    "reasoning": "The claim is False. Antibiotics target bacteria, whereas the common cold is caused by viruses (e.g., rhinoviruses), rendering antibiotics ineffective [2]. Clinical guidelines explicitly recommend against antibiotic use for nonbacterial nasal/sinus disease to reduce unnecessary prescriptions [3]. Systematic reviews and clinical practice confirm that viral respiratory infections, including acute bronchitis often associated with cold symptoms, do not benefit from antimicrobial therapy [4].",
+    "sources": [
+     "https://pubmed.ncbi.nlm.nih.gov/35060618/",
+     "https://pubmed.ncbi.nlm.nih.gov/11819910/",
+     "https://pubmed.ncbi.nlm.nih.gov/14726904/",
+     "https://pubmed.ncbi.nlm.nih.gov/21121518/"
+    ]
+   },
+   "intent": "FACT_CHECK_GENERAL",
+   "miner": "Fact check against the medical literature (id 6368)",
+   "result_shape": "intent",
+   "field_status": {
+    "claim": "ok",
+    "verdict": "ok",
+    "reasoning": "ok",
+    "sources": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "pubmed-fact-check",
+     "intent": "FACT_CHECK_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x7c760bea6b14786a493d0df071c8f1df90aa52a02da82abfff69e1e711bc5053",
+     "signal_hash": "0x85a1118e11710609ea1612a304de8209ef673ec91e6e4a365a4da310cd8f1b35",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "The claim is False. Antibiotics target bacteria, whereas the common cold is caused by viruses (e.g., rhinoviruses), rendering antibiotics ineffective [2]. Clinical guidelines explicitly recommend against antibiotic use for nonbacterial nasal/sinus disease to reduce unnecessary prescriptions [3]. Systematic reviews and clinical practice confirm that viral respiratory infections, including acute bronchitis often associated with cold symptoms, do not benefit from antimicrobial therapy [4].",
+      "as_of": "2026-12-18T03:29:41.551Z",
+      "claim": "Antibiotics are effective against the common cold.",
+      "confidence": 0.97,
+      "found": true,
+      "intent": "FACT_CHECK",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "The claim is False. Antibiotics target bacteria, whereas the common cold is caused by viruses (e.g., rhinoviruses), rendering antibiotics ineffective [2]. Clinical guidelines explicitly recommend against antibiotic use for nonbacterial nasal/sinus disease to reduce unnecessary prescriptions [3]. Systematic reviews and clinical practice confirm that viral respiratory infections, including acute bronchitis often associated with cold symptoms, do not benefit from antimicrobial therapy [4].",
+      "reasoning": "The claim is False. Antibiotics target bacteria, whereas the common cold is caused by viruses (e.g., rhinoviruses), rendering antibiotics ineffective [2]. Clinical guidelines explicitly recommend against antibiotic use for nonbacterial nasal/sinus disease to reduce unnecessary prescriptions [3]. Systematic reviews and clinical practice confirm that viral respiratory infections, including acute bronchitis often associated with cold symptoms, do not benefit from antimicrobial therapy [4].",
+      "sources": [
+       "https://pubmed.ncbi.nlm.nih.gov/35060618/",
+       "https://pubmed.ncbi.nlm.nih.gov/11819910/",
+       "https://pubmed.ncbi.nlm.nih.gov/14726904/",
+       "https://pubmed.ncbi.nlm.nih.gov/21121518/"
+      ],
+      "status": "ok",
+      "summary": "The claim is False.",
+      "verdict": "False"
+     }
+    }
+   ],
+   "signal_hash": "0x85a1118e11710609ea1612a304de8209ef673ec91e6e4a365a4da310cd8f1b35",
+   "receipt": {
+    "receipt_hash": "0x7c760bea6b14786a493d0df071c8f1df90aa52a02da82abfff69e1e711bc5053",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6368",
+    "intent": "FACT_CHECK_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564586
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:29:51Z",
+  "slug": "wikipedia-question-answering",
+  "intent": "QUESTION_ANSWERING_GENERAL",
+  "request": "Who proposed the theory of continental drift and in which year did he publish it?",
+  "result": {
+   "answer": {
+    "ai_generated": true,
+    "answer": "Alfred Wegener proposed the theory of continental drift, initially developing the concept in 1912 and publishing it in book form in 1915. While earlier speculations existed, such as Abraham Ortelius's in 1596, Wikipedia states that Wegener independently and more fully developed the modern view in 1912, expanding it into his 1915 publication 'Die Entstehung der Kontinente und Ozeane'.",
+    "as_of": "2026-12-18T03:30:00.868Z",
+    "brief": "Alfred Wegener proposed continental drift in 1912, publishing it in 1915.",
+    "confidence": 0.97,
+    "found": true,
+    "intent": "QUESTION_ANSWERING",
+    "model": "Qwen/Qwen3.8-Flash",
+    "reason": "Alfred Wegener proposed the theory of continental drift, first developing the concept in 1912 and publishing it in book form in 1915. According to Wikipedia extract [1], while Abraham Ortelius speculated on drifting continents in 1596, Wegener independently and more fully developed the modern view in 1912, expanding it into his 1915 publication 'Die Entstehung der Kontinente und Ozeane'.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Continental_drift",
+     "https://en.wikipedia.org/wiki/Plate_tectonics",
+     "https://en.wikipedia.org/wiki/Lemuria"
+    ],
+    "status": "ok",
+    "summary": "Alfred Wegener proposed the theory of continental drift, first developing the concept in 1912 and publishing it in book form in 1915.",
+    "verdict": "found"
+   },
+   "intent": "QUESTION_ANSWERING_GENERAL",
+   "miner": "Question answering from Wikipedia (id 6369)",
+   "result_shape": "raw",
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "wikipedia-question-answering",
+     "intent": "QUESTION_ANSWERING_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0xa03d25be3c18a0cb0b7848f4caa4603b44ca9cd7ba962b03ab2346c19e4758f8",
+     "signal_hash": "0x084ea7512e7f572b8c64f20dbc4ad6f8ef1257f3618f45764c06de3ea470f579",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "Alfred Wegener proposed the theory of continental drift, initially developing the concept in 1912 and publishing it in book form in 1915. While earlier speculations existed, such as Abraham Ortelius's in 1596, Wikipedia states that Wegener independently and more fully developed the modern view in 1912, expanding it into his 1915 publication 'Die Entstehung der Kontinente und Ozeane'.",
+      "as_of": "2026-12-18T03:30:00.868Z",
+      "brief": "Alfred Wegener proposed continental drift in 1912, publishing it in 1915.",
+      "confidence": 0.97,
+      "found": true,
+      "intent": "QUESTION_ANSWERING",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "Alfred Wegener proposed the theory of continental drift, first developing the concept in 1912 and publishing it in book form in 1915. According to Wikipedia extract [1], while Abraham Ortelius speculated on drifting continents in 1596, Wegener independently and more fully developed the modern view in 1912, expanding it into his 1915 publication 'Die Entstehung der Kontinente und Ozeane'.",
+      "sources": [
+       "https://en.wikipedia.org/wiki/Continental_drift",
+       "https://en.wikipedia.org/wiki/Plate_tectonics",
+       "https://en.wikipedia.org/wiki/Lemuria"
+      ],
+      "status": "ok",
+      "summary": "Alfred Wegener proposed the theory of continental drift, first developing the concept in 1912 and publishing it in book form in 1915.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x084ea7512e7f572b8c64f20dbc4ad6f8ef1257f3618f45764c06de3ea470f579",
+   "receipt": {
+    "receipt_hash": "0xa03d25be3c18a0cb0b7848f4caa4603b44ca9cd7ba962b03ab2346c19e4758f8",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6369",
+    "intent": "QUESTION_ANSWERING_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564600
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:30:06Z",
+  "slug": "european-company-registers",
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "request": "What is the registration number and status of Orkla ASA in Norway?",
+  "result": {
+   "answer": {
+    "legal_name": "ORKLA ASA",
+    "registration_id": "910747711",
+    "active": true,
+    "jurisdiction": "NO",
+    "registered_address": "Drammensveien 149A, 0277 OSLO, Norge",
+    "incorporated": "1918-02-27"
+   },
+   "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+   "miner": "Company register lookup (id 6370)",
+   "result_shape": "intent",
+   "field_status": {
+    "legal_name": "ok",
+    "registration_id": "ok",
+    "active": "ok",
+    "jurisdiction": "ok",
+    "registered_address": "ok",
+    "incorporated": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "european-company-registers",
+     "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x0495870963caa9c584c13c7f8a0d63444123cace667f9042c8b25fe948d1098a",
+     "signal_hash": "0x1205c60ef98f3133608616447f094a58b6bdb3d9cfef31ff49367a3b7c7a8709",
+     "raw_result": {
+      "active": true,
+      "ai_generated": false,
+      "answer": "ORKLA ASA (Norway): active.\nRegistration number 910747711, registered address Drammensveien 149A, 0277 OSLO, Norge. Incorporated 1918-02-27. Legal form: Allmennaksjeselskap.\nSource: the Norwegian Central Coordinating Register for Legal Entities (Brønnøysund Register Centre, data.brreg.no).",
+      "as_of": "2026-12-18T03:30:16.597Z",
+      "confidence": 0.95,
+      "found": true,
+      "incorporated": "1918-02-27",
+      "intent": "CORPORATE_REGISTRY_LOOKUP",
+      "jurisdiction": "NO",
+      "legal_name": "ORKLA ASA",
+      "reason": "ORKLA ASA (Norway): active.\nRegistration number 910747711, registered address Drammensveien 149A, 0277 OSLO, Norge. Incorporated 1918-02-27. Legal form: Allmennaksjeselskap.\nSource: the Norwegian Central Coordinating Register for Legal Entities (Brønnøysund Register Centre, data.brreg.no).",
+      "registered_address": "Drammensveien 149A, 0277 OSLO, Norge",
+      "registration_id": "910747711",
+      "sources": [
+       "https://data.brreg.no"
+      ],
+      "status": "ok",
+      "summary": "ORKLA ASA (Norway): active.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x1205c60ef98f3133608616447f094a58b6bdb3d9cfef31ff49367a3b7c7a8709",
+   "receipt": {
+    "receipt_hash": "0x0495870963caa9c584c13c7f8a0d63444123cace667f9042c8b25fe948d1098a",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6370",
+    "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564619
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:30:24Z",
+  "slug": "wikidata-company-profile",
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "request": "Give me the company profile for adyen.com: headquarters, industry and employees.",
+  "result": {
+   "answer": {
+    "company": "Adyen N.V.",
+    "domain": "adyen.com",
+    "employee_count": null,
+    "industry": null,
+    "headquarters": "Amsterdam, Netherlands"
+   },
+   "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+   "miner": "Company identity from SEC EDGAR, GLEIF and Wikidata (id 6371)",
+   "result_shape": "intent",
+   "field_status": {
+    "company": "ok",
+    "domain": "ok",
+    "employee_count": "missing",
+    "industry": "missing",
+    "headquarters": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "wikidata-company-profile",
+     "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x9a7e3ea65824afd76b5297cd9db6cd7b73f8cb1b57cc478186c0b9569ffb5f64",
+     "signal_hash": "0x06d750220bfdf3cbf276ed424ca4c74c05d91dfb4bc8fcb1157c75bdb311ee16",
+     "raw_result": {
+      "ai_generated": false,
+      "answer": "Adyen N.V. is the legal entity behind adyen.com (LEI 724500973ODKK3IFQ447). Its SEC filing (CIK 0001788707) is a US depositary receipt registration, so SEC holds no headquarters of the company. Its headquarters is in Amsterdam, Netherlands according to Wikidata, and its registered address in the GLEIF index is Simon Carmiggeltstraat 6, Amsterdam, 1011DJ, NL. Wikidata lists no employee count for it. Source: GLEIF Global LEI Index, Wikidata, SEC EDGAR https://data.sec.gov/submissions/CIK0001788707.json.",
+      "as_of": "2026-12-18T03:30:29.574Z",
+      "cik": "0001788707",
+      "company": "Adyen N.V.",
+      "confidence": 0.85,
+      "domain": "adyen.com",
+      "found": true,
+      "headquarters": "Amsterdam, Netherlands",
+      "intent": "B2B_IDENTITY_ENRICHMENT",
+      "jurisdiction": "NL",
+      "legal_name": "Adyen N.V.",
+      "lei": "724500973ODKK3IFQ447",
+      "reason": "Adyen N.V. is the legal entity behind adyen.com (LEI 724500973ODKK3IFQ447). Its SEC filing (CIK 0001788707) is a US depositary receipt registration, so SEC holds no headquarters of the company. Its headquarters is in Amsterdam, Netherlands according to Wikidata, and its registered address in the GLEIF index is Simon Carmiggeltstraat 6, Amsterdam, 1011DJ, NL. Wikidata lists no employee count for it. Source: GLEIF Global LEI Index, Wikidata, SEC EDGAR https://data.sec.gov/submissions/CIK0001788707.json.",
+      "sources": [
+       "https://data.sec.gov/submissions/CIK0001788707.json",
+       "https://api.gleif.org/api/v1/lei-records/724500973ODKK3IFQ447"
+      ],
+      "status": "ok",
+      "summary": "Adyen N.V. is the legal entity behind adyen.com (LEI 724500973ODKK3IFQ447).",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x06d750220bfdf3cbf276ed424ca4c74c05d91dfb4bc8fcb1157c75bdb311ee16",
+   "receipt": {
+    "receipt_hash": "0x9a7e3ea65824afd76b5297cd9db6cd7b73f8cb1b57cc478186c0b9569ffb5f64",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6371",
+    "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564631
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:30:37Z",
+  "slug": "google-news-headlines",
+  "intent": "NEWS_SEARCH_GENERAL",
+  "request": "What is the latest news on the James Webb Space Telescope?",
+  "result": {
+   "answer": {
+    "answer": "James Webb Space Telescope headlines from late November to mid-December 2026 focus primarily on the enigmatic 'Little Red Dots' and deep-space discoveries. Space (2026-12-16) reports that NASA's Roman Space Telescope might resolve the mystery of Little Red Dots that JWST failed to fully explain. However, WIRED (2026-12-05) and Live Science (2026-11-27) state that JWST identified the universe’s oldest 'Little Red Dot' candidate, existing just 450 million years after the Big Bang, while scientists remain uncertain about its composition. EarthSky (2026-12-17) details how Webb’s Orion Nebula survey revealed young worlds and potential moons. Furthermore, Sci.News (2026-12-02) notes that Webb data suggests interstellar comet 3I/ATLAS possesses a dark nucleus.",
+    "result_count": 8,
+    "sources": [
+     "https://news.google.com/rss/articles/CBMigAJBVV95cUxNekpvczV0aFdiUkh0b3ZPOUlPQkFJUGpFN2JTNFI4YlJNNDFqUG5UdndkTkZPN1Q1cE1TYkZ3eVBLM1FIRGNoMjdLcGZndi1nVEwzSm1fcEFuU2djYUNzaXpWdnRpckM3QkM1LU0yRzc4eERNcGkycUhtdzkyT1FDNWIwTGNvMWFtbC1hNzc2cmJrcFN0WG9QWnoyOHMybmZmNUlkamF6bkJaR1VnTzFpQVZ3NU81NVNSeTdhZjhlQzVpUUFXTzAtN0JyRnk5SjRnY2lwTUlhbUJwRmJ1OXp6MGRNUGZJcm9yTzNDeHlYb3FVc2ZtRzN2ZW4xMVVYcC14?oc=5",
+     "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTG5aUFkzQjBXSGFuX1hhMTBrdDZtWXJRSlVEN0ZQUzZHM05mQjNnNDNkYkxTNUlRTTEwd0tWTkJONjA2UWpZdTExX2xQMk91ZVhldVAyaDlDMVFNempRQWRsSWRFRWF6WTNYM1Y1WU5QODhVVlNFdFhQTHM4MEhWNHU5NGxTSFoybXlXb1hPU0EtZ2FIdnBXR1huZFZDb1ZpSHJyMmR6UQ?oc=5",
+     "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWlRQXJ1d0pJblNIQVk2Q3Z1dGNLTDNSZTYwTHJmRHBZNE9HRlg1X1lTMHNoclJKVmY3eVRiemg5TWF1UDhrSEIzUThDQkZZaHlVUlloNnBGRnF1TDBrM0NORmsxRm90NUx2OXpVcFRRbmFUWjNBcmVkVlFId25RUUhJZ2VxU3h2YXBpOUR1TG9JQzhZdGtF?oc=5",
+     "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVUGNVbTJUUEFuMWFZMVdvNW15Y0Zzc0hrWVhuM2IzTmE5dEUybThseElhYm1TaFR4NXJwMW4zY2ZNdmhaYUI4QmxLRWJMTXNzd1FxQmJYWlNkT3doRVh0Q2RKaERjLUw4b0xNak40LW9mR2x3amxjTTRNRnc?oc=5",
+     "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aRjIwZld2TVc3Rm5MYjJ1dEFRUGlDcC1yX0FHTTVPZDdmVm5UZV9kMGtNOHp3SmJTVVdseFFEY2hLMEV1V0ZPRGkyOHpGdm1OTzRMSjc4T3FRYW5HZnhMQ3U0Q3AwcTh5M0s0bTNPVQ?oc=5",
+     "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWm1Ybm1kem1veWd0NG9McUtrVVVYMEpkeG0xOTZrSGVUU3pnQWZMOG9LOG9oNnVmLU5JOW9aUVpNbm9UZHNYNm43WUxBOW1Jem9Ob1E1OWxLbGQyNXd4cm14ZmFEcm9rTTYzaGFwNldxTFV0dHJOYmxIX2hHMjVlS1RiWVROVFl2c0N3R01iZFpWNV9IRXRpSUlucUkzMGpReGFHaTkxTXc2ekxIcW9yUFA2emJoVGFa?oc=5",
+     "https://news.google.com/rss/articles/CBMiigFBVV95cUxQTzZMeVh2NXBxbEdjUzdWR0VaekR2MncwZEUwd2k5S2tnTjUtcVNZRzg0RnJOdUZaX3Nud3NVS0ZGTzFwazJWRmVtYmZtbXVrOFNpZ01DcUlRWnkwdTNxazlNLWxwRTZvcDM3akN4alItVlBYanJQRzV3UERZaVBXNlNHXzRnTGx4a1E?oc=5",
+     "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNaDBCYk9tYi1iUldzNDZxU1RWODRZalN3SzFzNUd2MGdDNU0wXzhET0Z4M2NjSDRpMV9wWlc5Y3Z3cDdwWEcxNGRabVloaDZzdUViNGt0b2JfUG5RbHdTcXdjTnp2ajhtX2k2U1BUaEhuQVNkaXBTYkRtMktZbnp0TGdnTVRQOEF0RVFSSlliWG5zMldaQzdVZHFrQjZxZXFhejZPR1hsVER3LXlidGhkQVRxekZkYklnaVl6cmZVZDd2VUZjeUcxMUVrTXVvRFcybTFBb1E3aVVZZm5qZkt6UV9lY2Z2QWtCMUE?oc=5"
+    ],
+    "brief": "JWST finds oldest Little Red Dot; Roman may solve mystery; Webb reveals Orion m…"
+   },
+   "intent": "NEWS_SEARCH_GENERAL",
+   "miner": "News search from Google News (id 6372)",
+   "result_shape": "intent",
+   "field_status": {
+    "answer": "ok",
+    "result_count": "ok",
+    "sources": "ok",
+    "brief": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "google-news-headlines",
+     "intent": "NEWS_SEARCH_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0xfd86a5b175cb486f023de748531aad39753e233d63444d4bd5a44affb3216314",
+     "signal_hash": "0x60a5d1959fb24386aa1567e4c36f134bfb7f96edf2e82d0a31736942779ac94d",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "James Webb Space Telescope headlines from late November to mid-December 2026 focus primarily on the enigmatic 'Little Red Dots' and deep-space discoveries. Space (2026-12-16) reports that NASA's Roman Space Telescope might resolve the mystery of Little Red Dots that JWST failed to fully explain. However, WIRED (2026-12-05) and Live Science (2026-11-27) state that JWST identified the universe’s oldest 'Little Red Dot' candidate, existing just 450 million years after the Big Bang, while scientists remain uncertain about its composition. EarthSky (2026-12-17) details how Webb’s Orion Nebula survey revealed young worlds and potential moons. Furthermore, Sci.News (2026-12-02) notes that Webb data suggests interstellar comet 3I/ATLAS possesses a dark nucleus.",
+      "as_of": "2026-12-18T03:30:51.142Z",
+      "brief": "JWST finds oldest Little Red Dot; Roman may solve mystery; Webb reveals Orion m…",
+      "confidence": 0.95,
+      "found": true,
+      "intent": "NEWS_SEARCH",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "Recent James Webb Space Telescope (JWST) findings center on the 'Little Red Dots' mystery and early universe observations. On December 16, Space reported that NASA's Roman Space Telescope may solve what JWST could not regarding these objects. Conversely, WIRED (Dec 5) and Live Science (Nov 27) noted JWST discovered the oldest candidate yet, just 450 million years post-Big Bang, though its nature remains unknown. EarthSky (Dec 17) highlighted new data revealing young worlds and possible moons in the Orion Nebula. Additionally, Sci.News (Dec 2) indicated JWST data suggests interstellar comet 3I/ATLAS has a dark nucleus.",
+      "result_count": 8,
+      "sources": [
+       "https://news.google.com/rss/articles/CBMigAJBVV95cUxNekpvczV0aFdiUkh0b3ZPOUlPQkFJUGpFN2JTNFI4YlJNNDFqUG5UdndkTkZPN1Q1cE1TYkZ3eVBLM1FIRGNoMjdLcGZndi1nVEwzSm1fcEFuU2djYUNzaXpWdnRpckM3QkM1LU0yRzc4eERNcGkycUhtdzkyT1FDNWIwTGNvMWFtbC1hNzc2cmJrcFN0WG9QWnoyOHMybmZmNUlkamF6bkJaR1VnTzFpQVZ3NU81NVNSeTdhZjhlQzVpUUFXTzAtN0JyRnk5SjRnY2lwTUlhbUJwRmJ1OXp6MGRNUGZJcm9yTzNDeHlYb3FVc2ZtRzN2ZW4xMVVYcC14?oc=5",
+       "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTG5aUFkzQjBXSGFuX1hhMTBrdDZtWXJRSlVEN0ZQUzZHM05mQjNnNDNkYkxTNUlRTTEwd0tWTkJONjA2UWpZdTExX2xQMk91ZVhldVAyaDlDMVFNempRQWRsSWRFRWF6WTNYM1Y1WU5QODhVVlNFdFhQTHM4MEhWNHU5NGxTSFoybXlXb1hPU0EtZ2FIdnBXR1huZFZDb1ZpSHJyMmR6UQ?oc=5",
+       "https://news.google.com/rss/articles/CBMilwFBVV95cUxNdWlRQXJ1d0pJblNIQVk2Q3Z1dGNLTDNSZTYwTHJmRHBZNE9HRlg1X1lTMHNoclJKVmY3eVRiemg5TWF1UDhrSEIzUThDQkZZaHlVUlloNnBGRnF1TDBrM0NORmsxRm90NUx2OXpVcFRRbmFUWjNBcmVkVlFId25RUUhJZ2VxU3h2YXBpOUR1TG9JQzhZdGtF?oc=5",
+       "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVUGNVbTJUUEFuMWFZMVdvNW15Y0Zzc0hrWVhuM2IzTmE5dEUybThseElhYm1TaFR4NXJwMW4zY2ZNdmhaYUI4QmxLRWJMTXNzd1FxQmJYWlNkT3doRVh0Q2RKaERjLUw4b0xNak40LW9mR2x3amxjTTRNRnc?oc=5",
+       "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aRjIwZld2TVc3Rm5MYjJ1dEFRUGlDcC1yX0FHTTVPZDdmVm5UZV9kMGtNOHp3SmJTVVdseFFEY2hLMEV1V0ZPRGkyOHpGdm1OTzRMSjc4T3FRYW5HZnhMQ3U0Q3AwcTh5M0s0bTNPVQ?oc=5",
+       "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOWm1Ybm1kem1veWd0NG9McUtrVVVYMEpkeG0xOTZrSGVUU3pnQWZMOG9LOG9oNnVmLU5JOW9aUVpNbm9UZHNYNm43WUxBOW1Jem9Ob1E1OWxLbGQyNXd4cm14ZmFEcm9rTTYzaGFwNldxTFV0dHJOYmxIX2hHMjVlS1RiWVROVFl2c0N3R01iZFpWNV9IRXRpSUlucUkzMGpReGFHaTkxTXc2ekxIcW9yUFA2emJoVGFa?oc=5",
+       "https://news.google.com/rss/articles/CBMiigFBVV95cUxQTzZMeVh2NXBxbEdjUzdWR0VaekR2MncwZEUwd2k5S2tnTjUtcVNZRzg0RnJOdUZaX3Nud3NVS0ZGTzFwazJWRmVtYmZtbXVrOFNpZ01DcUlRWnkwdTNxazlNLWxwRTZvcDM3akN4alItVlBYanJQRzV3UERZaVBXNlNHXzRnTGx4a1E?oc=5",
+       "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNaDBCYk9tYi1iUldzNDZxU1RWODRZalN3SzFzNUd2MGdDNU0wXzhET0Z4M2NjSDRpMV9wWlc5Y3Z3cDdwWEcxNGRabVloaDZzdUViNGt0b2JfUG5RbHdTcXdjTnp2ajhtX2k2U1BUaEhuQVNkaXBTYkRtMktZbnp0TGdnTVRQOEF0RVFSSlliWG5zMldaQzdVZHFrQjZxZXFhejZPR1hsVER3LXlidGhkQVRxekZkYklnaVl6cmZVZDd2VUZjeUcxMUVrTXVvRFcybTFBb1E3aVVZZm5qZkt6UV9lY2Z2QWtCMUE?oc=5"
+      ],
+      "status": "ok",
+      "summary": "Recent James Webb Space Telescope (JWST) findings center on the 'Little Red Dots' mystery and early universe observations.",
+      "verdict": "found"
+     }
+    }
+   ],
+   "signal_hash": "0x60a5d1959fb24386aa1567e4c36f134bfb7f96edf2e82d0a31736942779ac94d",
+   "receipt": {
+    "receipt_hash": "0xfd86a5b175cb486f023de748531aad39753e233d63444d4bd5a44affb3216314",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6372",
+    "intent": "NEWS_SEARCH_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564660
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T03:31:06Z",
+  "slug": "code-review-static-scan",
+  "intent": "CODE_REVIEW_GENERAL",
+  "request": "Review this Python function for bugs:\n\ndef paginate(items, page, size):\n    start = page * size\n    return items[start:start + size]\n\ndef average(xs):\n    return sum(xs) / len(xs)",
+  "result": {
+   "answer": {
+    "verdict": "Request changes",
+    "findings": [
+     "paginate: No validation for negative page/size indices, leading to unintended slicing behavior (e.g., page=-1 slices from end).",
+     "paginate: No type checking; non-integer arguments cause TypeError.",
+     "average: Division by zero when xs is empty."
+    ],
+    "summary": "Both functions fail under edge cases: paginate produces incorrect results for negative indices, and average crashes on empty lists. Input validation and zero-checks are required before merging."
+   },
+   "intent": "CODE_REVIEW_GENERAL",
+   "miner": "Code review with a static scan (id 6374)",
+   "result_shape": "intent",
+   "field_status": {
+    "verdict": "ok",
+    "findings": "ok",
+    "summary": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "code-review-static-scan",
+     "intent": "CODE_REVIEW_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x6d29ff9b656d26484d5ca67f7ab3e4af184a79d96202ecf2f1f6b0cadf9ef677",
+     "signal_hash": "0x742226795d3f404ce5a22c724ecf9cf479db86ac3198a80ba3a9dfd2d7d86a92",
+     "raw_result": {
+      "ai_generated": true,
+      "answer": "The code contains two critical defects: `paginate` lacks validation for negative or out-of-bounds page/size parameters, and `average` raises a ZeroDivisionError on empty input. In `paginate`, passing `page=-1` with `size=10` yields `start=-10`, causing Python to slice from the end of the list rather than returning an empty result or raising an error, which is logically incorrect for pagination. Additionally, non-integer inputs for `page` or `size` will raise TypeError. In `average`, calling `average([])` triggers a division by zero because `len(xs)` is 0. The static scan hint correctly identifies the missing divisor guard in line 8. Both functions require explicit input validation to ensure correctness and security.",
+      "as_of": "2026-12-18T03:31:19.045Z",
+      "confidence": 0.97,
+      "findings": [
+       "paginate: No validation for negative page/size indices, leading to unintended slicing behavior (e.g., page=-1 slices from end).",
+       "paginate: No type checking; non-integer arguments cause TypeError.",
+       "average: Division by zero when xs is empty."
+      ],
+      "found": true,
+      "intent": "CODE_REVIEW",
+      "model": "Qwen/Qwen3.8-Flash",
+      "reason": "The code contains two critical defects: `paginate` lacks validation for negative or out-of-bounds page/size parameters, and `average` raises a ZeroDivisionError on empty input. In `paginate`, passing `page=-1` with `size=10` yields `start=-10`, causing Python to slice from the end of the list rather than returning an empty result or raising an error, which is logically incorrect for pagination. Additionally, non-integer inputs for `page` or `size` will raise TypeError. In `average`, calling `average([])` triggers a division by zero because `len(xs)` is 0. The static scan hint correctly identifies the missing divisor guard in line 8. Both functions require explicit input validation to ensure correctness and security.",
+      "sources": [],
+      "status": "ok",
+      "summary": "Both functions fail under edge cases: paginate produces incorrect results for negative indices, and average crashes on empty lists. Input validation and zero-checks are required before merging.",
+      "verdict": "Request changes"
+     }
+    }
+   ],
+   "signal_hash": "0x742226795d3f404ce5a22c724ecf9cf479db86ac3198a80ba3a9dfd2d7d86a92",
+   "receipt": {
+    "receipt_hash": "0x6d29ff9b656d26484d5ca67f7ab3e4af184a79d96202ecf2f1f6b0cadf9ef677",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6374",
+    "intent": "CODE_REVIEW_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 215,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797564680
+   }
+  }
+ }
+]

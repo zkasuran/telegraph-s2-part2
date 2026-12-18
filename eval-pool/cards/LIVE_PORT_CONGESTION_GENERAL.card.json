@@ -1,0 +1,25 @@
+{
+ "intent": "LIVE_PORT_CONGESTION_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Congestion questions about 18 major seaports in June to November 2026: weekly vessel calls, container share, busiest day, change versus the trailing week and tanker or dry bulk calls, each answered from a dated snapshot in the prompt.",
+ "truth_derivation": "Every number is computed from the cached IMF PortWatch daily rows for the port and dates in the question: sums and daily averages over the seven day window and the trailing week, the container or vessel type share, the peak day and the percent change and ratio versus the trailing week. The prompt carries the same 14 days as a dated snapshot.",
+ "sources": [
+  {
+   "name": "IMF PortWatch daily port activity, Daily_Ports_Data FeatureServer",
+   "url": "https://services9.arcgis.com/weJ1QsnbMYJlCHdG/arcgis/rest/services/Daily_Ports_Data/FeatureServer/0"
+  },
+  {
+   "name": "IMF PortWatch platform",
+   "url": "https://portwatch.imf.org/"
+  }
+ ],
+ "license": "IMF PortWatch statistical data, free reuse with attribution to the IMF (https://www.imf.org/en/about/copyright-and-terms); rows use plain facts: counts, dates and port names.",
+ "seed": 20261216,
+ "error_kinds": {
+  "calls_mix": 40,
+  "different_window": 40,
+  "ratio_inverted": 40,
+  "wrong_port": 40
+ }
+}

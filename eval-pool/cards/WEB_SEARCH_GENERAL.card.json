@@ -1,0 +1,29 @@
+{
+ "intent": "WEB_SEARCH_GENERAL",
+ "rows": 180,
+ "grounding": "public",
+ "describe": "Questions that need externally sourced facts pinned to a past date: the magnitude or depth of a dated USGS earthquake, the daily high temperature of a city in July 2024, and the daily views of an English Wikipedia article in May 2024.",
+ "truth_derivation": "Every value is read from the cached public answer for the exact subject and date in the question: USGS magnitude or focal depth for a dated quake, Open-Meteo daily maximum temperature for a city-day, Wikimedia daily views for an article-day. The worse answer swaps in a neighbouring day, another subject, a wrong unit or a similar event.",
+ "sources": [
+  {
+   "name": "USGS earthquake catalogue (FDSN event API)",
+   "url": "https://earthquake.usgs.gov/fdsnws/event/1/"
+  },
+  {
+   "name": "Open-Meteo historical weather archive API",
+   "url": "https://archive-api.open-meteo.com/v1/archive"
+  },
+  {
+   "name": "Wikimedia pageviews REST API",
+   "url": "https://wikimedia.org/api/rest_v1/metrics/pageviews/"
+  }
+ ],
+ "license": "USGS public domain; Open-Meteo CC BY 4.0; Wikimedia pageviews CC0",
+ "seed": 20261216,
+ "error_kinds": {
+  "neighbour_day": 55,
+  "other_subject": 40,
+  "similar_event": 30,
+  "wrong_unit": 55
+ }
+}

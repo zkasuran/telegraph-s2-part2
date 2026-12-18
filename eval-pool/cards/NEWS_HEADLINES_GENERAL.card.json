@@ -1,0 +1,32 @@
+{
+ "intent": "NEWS_HEADLINES_GENERAL",
+ "rows": 156,
+ "grounding": "public",
+ "describe": "Requests for a headline list on a topic, region or country, answered from a dated Global Voices feed excerpt carried in the prompt. Twelve fixed week windows from 2024 and 2025, 84 scenarios, the exact tagged headline list as the reference answer.",
+ "truth_derivation": "Every truth is computed from the cached Global Voices API answers: the headlines of one fixed week window whose category list carries the requested topic, region or country tag. The count and the exact titles are read from the cache, never guessed.",
+ "sources": [
+  {
+   "name": "Global Voices posts API (WordPress REST)",
+   "url": "https://globalvoices.org/wp-json/wp/v2/posts"
+  },
+  {
+   "name": "Global Voices categories API",
+   "url": "https://globalvoices.org/wp-json/wp/v2/categories"
+  },
+  {
+   "name": "Global Voices about page (CC BY 3.0 license notice)",
+   "url": "https://globalvoices.org/about/"
+  }
+ ],
+ "license": "Global Voices text content is licensed Creative Commons Attribution 3.0 (CC BY 3.0), stated on globalvoices.org/about/",
+ "seed": 20261216,
+ "error_kinds": {
+  "filter_miss": 36,
+  "invented": 45,
+  "miscount": 39,
+  "stale_mix": 36
+ },
+ "scenario_count": 84,
+ "scenario_definition": "one (week window, filter category) pair; the full-feed scenario uses filter None; gen.py counts them in a dict and caps each at 3 rows",
+ "max_rows_per_scenario": 2
+}

@@ -1,0 +1,28 @@
+{
+ "intent": "STORM_ALERT_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Questions about storm, wind and severe-weather disruption alerts for named US counties and areas, anchored to dated NWS alert issuances from 13 to 15 December 2026, with the alert's own fields as the reference answer.",
+ "truth_derivation": "Every fact is read from the cached NWS alerts archive answer for a fixed December 2026 window: event, severity, urgency, certainty, onset, ends, expires, sent, areaDesc, senderName and the maxWindGust or maxHailSize parameter. A scenario is one alert message id; each carries at most two rows. The worse answer swaps one fact: status, time, event, area, office, severity, unit or impact value.",
+ "sources": [
+  {
+   "name": "US National Weather Service alerts archive API",
+   "url": "https://api.weather.gov/alerts"
+  }
+ ],
+ "license": "US National Weather Service data, public domain (US Government work), https://www.weather.gov/disclaimer",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_area": 26,
+  "wrong_event": 27,
+  "wrong_office": 25,
+  "wrong_severity": 27,
+  "wrong_status": 26,
+  "wrong_time": 27,
+  "wrong_unit": 6,
+  "wrong_value": 6
+ },
+ "scenarios": 94,
+ "max_rows_per_scenario": 2,
+ "scenario_key": "NWS alert message id (properties.id)"
+}

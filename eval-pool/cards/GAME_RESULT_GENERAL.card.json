@@ -1,0 +1,33 @@
+{
+ "intent": "GAME_RESULT_GENERAL",
+ "rows": 158,
+ "grounding": "public",
+ "describe": "Questions about the final outcome of specific completed sports fixtures and championships: dated MLB and NHL games plus named football, American-football, basketball and hockey finals and series, with the winner and final score as the reference answer.",
+ "truth_derivation": "Every result is read from a cached public source: MLB Stats API schedule and NHL api-web score give the final runs or goals of a dated fixture, and Wikidata entity data gives the winner, per-side score, penalty shootout and series win tally of named finals and championships. MLB rows use the local official date (officialDate) for the prompt, the truth and the cited URL, and a date with more than one game between the two teams is refused. Every MLB and NHL row is re-checked against the schedule cached for its own date (winner, both scores and the margin) before the outputs are written. The worse answer swaps the sides, borrows another meeting's score, shifts a total, credits the wrong team or alters a series tally.",
+ "sources": [
+  {
+   "name": "MLB Stats API schedule",
+   "url": "https://statsapi.mlb.com/api/v1/schedule"
+  },
+  {
+   "name": "NHL api-web score",
+   "url": "https://api-web.nhle.com/v1/score"
+  },
+  {
+   "name": "Wikidata entity data",
+   "url": "https://www.wikidata.org/wiki/Special:EntityData"
+  }
+ ],
+ "license": "MLB and NHL results are plain factual scores; Wikidata is CC0 (https://creativecommons.org/publicdomain/zero/1.0/).",
+ "seed": 20261216,
+ "error_kinds": {
+  "close_margin": 34,
+  "other_meeting": 28,
+  "swap_sides": 45,
+  "wrong_opponent": 7,
+  "wrong_shootout": 1,
+  "wrong_tally": 4,
+  "wrong_winner": 39
+ },
+ "scenarios": 79
+}

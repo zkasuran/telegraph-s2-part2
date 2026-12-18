@@ -1,0 +1,44 @@
+{
+ "intent": "LOAN_INTEREST_RATE_QUOTE_GENERAL",
+ "rows": 156,
+ "grounding": "public",
+ "describe": "Questions about published U.S. aggregate loan-rate quotes: Freddie Mac weekly mortgage averages (30-year, 15-year and 5/1 ARM), the Federal Reserve H.15 bank prime loan rate (daily and monthly) and the G.19 24-month personal loan rate, as lookups, unit conversions, period changes and quote-versus-average judgments on dated observations from 2019 to 2024.",
+ "truth_derivation": "Every rate is read from the cached FRED fredgraph.csv answer for the series and observation date in the question; spreads, changes, basis-point conversions and quote comparisons are computed from those cached values with Decimal arithmetic. The worse answer swaps in a neighbouring or year-old observation, another series, a wrong scale or an unsupported direction.",
+ "sources": [
+  {
+   "name": "FRED series DPRIME (daily bank prime loan rate)",
+   "url": "https://fred.stlouisfed.org/series/DPRIME"
+  },
+  {
+   "name": "FRED series MORTGAGE15US (15-year fixed-rate mortgage)",
+   "url": "https://fred.stlouisfed.org/series/MORTGAGE15US"
+  },
+  {
+   "name": "FRED series MORTGAGE30US (30-year fixed-rate mortgage)",
+   "url": "https://fred.stlouisfed.org/series/MORTGAGE30US"
+  },
+  {
+   "name": "FRED series MORTGAGE5US (5/1 hybrid adjustable-rate mortgage)",
+   "url": "https://fred.stlouisfed.org/series/MORTGAGE5US"
+  },
+  {
+   "name": "FRED series MPRIME (monthly average bank prime loan rate)",
+   "url": "https://fred.stlouisfed.org/series/MPRIME"
+  },
+  {
+   "name": "FRED series TERMCBPER24NS (24-month personal loan rate at commercial banks)",
+   "url": "https://fred.stlouisfed.org/series/TERMCBPER24NS"
+  }
+ ],
+ "license": "FRED terms of use (https://fred.stlouisfed.org/legal/): the Federal Reserve H.15 and G.19 series are public domain; the Freddie Mac PMMS series carry a citation-required license and only their plain numeric facts are reused here, with citation.",
+ "seed": 20261216,
+ "error_kinds": {
+  "scale": 33,
+  "stale": 30,
+  "unsupported": 34,
+  "wrong_period": 34,
+  "wrong_series": 25
+ },
+ "scenarios": 66,
+ "max_rows_per_scenario": 3
+}

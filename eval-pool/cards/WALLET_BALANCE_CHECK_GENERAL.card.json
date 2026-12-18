@@ -1,0 +1,29 @@
+{
+ "intent": "WALLET_BALANCE_CHECK_GENERAL",
+ "rows": 165,
+ "grounding": "public",
+ "describe": "Balance-check questions for one address or ENS name on Ethereum or Base at a named fixed block, with the on-chain balance as the reference answer.",
+ "truth_derivation": "Every balance is read from a public EVM JSON-RPC endpoint at a fixed past block (eth_getBalance for native coin, eth_call balanceOf for ERC-20). ENS names are resolved on-chain at the same block. The raw base-unit amount is converted with Decimal arithmetic. The worse answer swaps in the stale-block balance, a wrong scale, another address, another asset or the raw base-unit count.",
+ "sources": [
+  {
+   "name": "dRPC public Ethereum JSON-RPC",
+   "url": "https://eth.drpc.org"
+  },
+  {
+   "name": "dRPC public Base JSON-RPC",
+   "url": "https://base.drpc.org"
+  }
+ ],
+ "license": "Public on-chain data read via keyless JSON-RPC; plain facts (balances, addresses, block numbers).",
+ "seed": 20261216,
+ "error_kinds": {
+  "scale": 34,
+  "stale_block": 29,
+  "wei_unit": 35,
+  "wrong_asset": 33,
+  "wrong_entity": 34
+ },
+ "scenarios": 130,
+ "max_rows_per_scenario": 2,
+ "requests": 194
+}

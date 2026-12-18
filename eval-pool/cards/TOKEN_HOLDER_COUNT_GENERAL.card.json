@@ -1,0 +1,44 @@
+{
+ "intent": "TOKEN_HOLDER_COUNT_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions asking how many distinct addresses hold a named ERC-20 token on a named chain, answered with the holder headcount recorded in a dated public Blockscout snapshot.",
+ "truth_derivation": "Every holder count is read from the cached Blockscout v2 token response (field holders_count) for the named chain and contract, retrieved on 2026-12-16 and carried in the prompt as a dated snapshot. The worse answer quotes another token's count, a count on the wrong scale, the token supply, the right count credited to the wrong explorer, or redefines holders as every address that ever received the token.",
+ "sources": [
+  {
+   "name": "Blockscout Celo token API",
+   "url": "https://celo.blockscout.com/api/v2/tokens"
+  },
+  {
+   "name": "Blockscout Ethereum token API",
+   "url": "https://eth.blockscout.com/api/v2/tokens"
+  },
+  {
+   "name": "Blockscout Filecoin EVM token API",
+   "url": "https://filecoin.blockscout.com/api/v2/tokens"
+  },
+  {
+   "name": "Blockscout Optimism token API",
+   "url": "https://optimism.blockscout.com/api/v2/tokens"
+  },
+  {
+   "name": "Blockscout Scroll token API",
+   "url": "https://scroll.blockscout.com/api/v2/tokens"
+  },
+  {
+   "name": "Blockscout zkSync Era token API",
+   "url": "https://zksync.blockscout.com/api/v2/tokens"
+  }
+ ],
+ "license": "Public on-chain facts (holder headcounts, names, addresses, supply) served by the open-source Blockscout explorer; the token fields are plain blockchain facts.",
+ "seed": 20261216,
+ "error_kinds": {
+  "wrong_definition": 33,
+  "wrong_field": 30,
+  "wrong_scale": 33,
+  "wrong_source": 32,
+  "wrong_token": 32
+ },
+ "scenarios": 76,
+ "max_rows_per_scenario": 3
+}

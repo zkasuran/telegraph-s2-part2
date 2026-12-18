@@ -1,0 +1,39 @@
+{
+ "intent": "CROSS_CHAIN_STATE_VERIFY_GENERAL",
+ "rows": 156,
+ "grounding": "public",
+ "describe": "Questions asking whether a state root, block header hash, parent-hash link, transactions root or withdrawals root claimed by one chain's bridge or light client verifies against another chain's canonical state, with the computed verdict as the reference answer.",
+ "truth_derivation": "Every header field is read from the cached publicnode eth_getBlockByNumber answer for the named chain and block. The generator runs the verification: keccak256 of the RLP header for the block hash, parent-hash equality for linkage, and a rebuilt Merkle-Patricia trie for the transactions and withdrawals roots. Each computed value is asserted equal to the cached header field before a row is emitted. The worse answer swaps in a wrong-chain, neighbouring-block or wrong-field value, corrupts a hex digit, or asserts a match the computation refutes.",
+ "sources": [
+  {
+   "name": "Ethereum public JSON-RPC (publicnode)",
+   "url": "https://ethereum-rpc.publicnode.com"
+  },
+  {
+   "name": "Base public JSON-RPC (publicnode)",
+   "url": "https://base-rpc.publicnode.com"
+  },
+  {
+   "name": "Optimism public JSON-RPC (publicnode)",
+   "url": "https://optimism-rpc.publicnode.com"
+  },
+  {
+   "name": "Arbitrum One public JSON-RPC (publicnode)",
+   "url": "https://arbitrum-one-rpc.publicnode.com"
+  },
+  {
+   "name": "Polygon PoS public JSON-RPC (publicnode)",
+   "url": "https://polygon-bor-rpc.publicnode.com"
+  }
+ ],
+ "license": "Public EVM JSON-RPC header data (publicnode). Header fields are plain on-chain facts; no copyrighted text is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "adjacent_block": 34,
+  "corrupt_digit": 33,
+  "false_match": 31,
+  "wrong_chain": 26,
+  "wrong_field": 32
+ },
+ "scenarios": 156
+}

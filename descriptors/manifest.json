@@ -1,0 +1,134 @@
+[
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "slug": "pubmed-paper-search",
+  "route": "pubmed",
+  "sha256": "299dbaf31f9c413959c6bd0d15b8da6eee38cf827d93a600dcc3a0604cea73ea",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ACADEMIC_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "ACADEMIC_SEARCH_GENERAL",
+  "slug": "arxiv-preprint-search",
+  "route": "arxiv",
+  "sha256": "1c6dec53939e5331420a7c092d62e30fa5f8192b9885b7f6625e3142cc2d6b28",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "ACADEMIC_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "clinical-trials-research",
+  "route": "trials",
+  "sha256": "14214d9de545c513663ec5fcef68fc73b3b7dcb38ce00cb5612984d7d5078652",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "fda-drug-research",
+  "route": "fda",
+  "sha256": "73ff11fbb183d4bea210508c7fc0618321db2786493dade1e8df7d060ec31a68",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "FACT_CHECK_GENERAL",
+  "slug": "wikipedia-fact-check",
+  "route": "factcheck-wiki",
+  "sha256": "bdbab692a921d9222c81e673561050ca73ec7b33798fc0518e9018346966b102",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FACT_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "FACT_CHECK_GENERAL",
+  "slug": "pubmed-fact-check",
+  "route": "factcheck-pubmed",
+  "sha256": "a8e9ae909a7218ea4b8ad7a729c6857fd16a709fe496c0aec8589b0d49501eda",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "FACT_CHECK_GENERAL"
+  ]
+ },
+ {
+  "intent": "QUESTION_ANSWERING_GENERAL",
+  "slug": "wikipedia-question-answering",
+  "route": "qa-wiki",
+  "sha256": "85067057f1b2cada9985252d657ecb0b8ad648a9b3ac65c4801afa131014bb7a",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "QUESTION_ANSWERING_GENERAL"
+  ]
+ },
+ {
+  "intent": "CORPORATE_REGISTRY_LOOKUP_GENERAL",
+  "slug": "european-company-registers",
+  "route": "registry",
+  "sha256": "256ec2190e74293cf020e7999a0fca8f87f6bb2b62ed6e0266f5cb8abc1960fe",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CORPORATE_REGISTRY_LOOKUP_GENERAL"
+  ]
+ },
+ {
+  "intent": "B2B_IDENTITY_ENRICHMENT_GENERAL",
+  "slug": "wikidata-company-profile",
+  "route": "company",
+  "sha256": "e37384140eb332d9e831a88612bac255c14ef783656223513a92bf240f903348",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "B2B_IDENTITY_ENRICHMENT_GENERAL"
+  ]
+ },
+ {
+  "intent": "NEWS_SEARCH_GENERAL",
+  "slug": "google-news-headlines",
+  "route": "news",
+  "sha256": "34ee26af7421640fb596923d946a3b60220509afd63c748b08bcb856bb9498a4",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "NEWS_SEARCH_GENERAL"
+  ]
+ },
+ {
+  "intent": "RESEARCH_QUERY_GENERAL",
+  "slug": "who-health-statistics-research",
+  "route": "who",
+  "sha256": "06461101e3fa32babd29c305b98ea134e50890f09077f759630cbd93efd463e7",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "RESEARCH_QUERY_GENERAL"
+  ]
+ },
+ {
+  "intent": "CODE_REVIEW_GENERAL",
+  "slug": "code-review-static-scan",
+  "route": "review",
+  "sha256": "71294224e9c28a48f547ca891b3104e4550313bd7167801dea101d42471a76be",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "CODE_REVIEW_GENERAL"
+  ]
+ }
+]

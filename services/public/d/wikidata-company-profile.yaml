@@ -1,0 +1,115 @@
+version: '1'
+kind: miner
+slug: wikidata-company-profile
+protocol: generic
+name: Company identity from SEC EDGAR, GLEIF and Wikidata
+description: 'Fills out a partial business record (a web domain, brand, ticker or company name) with its registered identity:
+  legal entity name, federal EIN, state of incorporation, SIC industry and business address from the SEC EDGAR company record,
+  and for companies that do not file with the SEC the legal name, jurisdiction, registration number, status and registered
+  address from the GLEIF Global LEI Index, found by name inside the country the request gives. A foreign company that reaches
+  the SEC only through a depositary receipt programme is described from GLEIF and Wikidata, never with the depositary bank''s
+  address. Headcount and chief executive come from Wikidata. Monthly employment of the Class I railroads and Amtrak comes
+  from the Surface Transportation Board''s report under 49 CFR Part 1246, as average employees at mid-month in the job groups
+  100 to 600, from January 2015. A request that carries its own register extracts is answered from the record it names.'
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /company
+  external_path: /company
+  method: GET
+  description: Enriches a business identity. Send the whole request as question, with company when known. Returns company,
+    legal_name, ein, jurisdiction, industry, sic, headquarters, cik, lei, employee_count and ceo, and states the source.
+  intents:
+  - B2B_IDENTITY_ENRICHMENT_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: company
+        type: string
+        intents:
+        - '*'
+        description: Company name, web domain or ticker.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    company:
+      type: string
+      description: Company name, web domain or ticker.
+output_schema:
+  type: object
+  properties:
+    company:
+      type: string
+    legal_name:
+      type: string
+    ein:
+      type: string
+    jurisdiction:
+      type: string
+    industry:
+      type: string
+    sic:
+      type: string
+    headquarters:
+      type: string
+    cik:
+      type: string
+    lei:
+      type: string
+    employee_count:
+      type: number
+    ceo:
+      type: string
+    domain:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - B2B_IDENTITY_ENRICHMENT_GENERAL

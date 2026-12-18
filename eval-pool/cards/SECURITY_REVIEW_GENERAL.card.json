@@ -1,0 +1,35 @@
+{
+ "intent": "SECURITY_REVIEW_GENERAL",
+ "rows": 198,
+ "grounding": "public",
+ "describe": "Security reviews of pinned dependency manifests across seven ecosystems: CVE advisories with a fixed release, the worst finding among the advisories with a CVSS v3.1 base score and the minimum upgrade that clears every CVE advisory with a published fix, each answer grounded in the cached OSV snapshot.",
+ "truth_derivation": "Every advisory ID, CVE alias, CVSS vector, affected range and fixed version is read from the cached OSV query answer for the exact package and pinned version in the prompt (snapshot 2026-12-16). The minimum upgrade and every advisory count cover every advisory of that answer with a CVE alias and a published fixed release, whether or not it carries a CVSS v3 vector; records aliasing the same CVE are merged into one entry that keeps the highest published score and the latest fixed version, and a record aliasing two CVEs counts under both. Version strings that differ only by trailing zeros compare as one version. The most-severe and severity-band statements cover only the advisories with a CVSS v3.1 base score and say so in the truth. The CVSS v3.1 base score is computed from the vector with the standard formula and Roundup; the computation reproduces the published NVD base scores of three cached CVE records exactly. The minimum safe upgrade is the latest fixed event across all CVE advisories with a fix, and the audit prints that maximum next to every minimum-upgrade truth. The worse answer swaps in another advisory's score, a version that is still affected, another package's CVE, a downplayed severity band or an undercount of advisories.",
+ "sources": [
+  {
+   "name": "OSV advisory database (OSV.dev)",
+   "url": "https://osv.dev/"
+  },
+  {
+   "name": "OSV query API",
+   "url": "https://api.osv.dev/v1/query"
+  },
+  {
+   "name": "NVD CVE API 2.0 (CVSS computation validation)",
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0"
+  }
+ ],
+ "license": "Advisory records from the GitHub Advisory Database, the Python Packaging Advisory Database and the Go Vulnerability Database, all CC BY 4.0, served by OSV. NVD records are public domain (a US government work).",
+ "seed": 20261216,
+ "error_kinds": {
+  "downplayed": 39,
+  "stale_fix": 40,
+  "undercount": 26,
+  "wrong_cve": 57,
+  "wrong_score": 36
+ },
+ "scenarios": 66,
+ "max_rows_per_scenario": 3,
+ "scenario_definition": "one (ecosystem, package, pinned version) manifest; gen.py counts rows per scenario key in scen_counts",
+ "nvd_cvss_checks": 5,
+ "snapshot": "2026-12-16"
+}

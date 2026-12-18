@@ -1,0 +1,37 @@
+{
+ "intent": "VALIDATOR_PERFORMANCE_VERIFY_GENERAL",
+ "rows": 183,
+ "grounding": "public",
+ "describe": "Questions about the block-signing uptime, jail and tombstone status and staking-reward commission of 66 named Cosmos Hub validators, answered from a dated on-chain snapshot so the rows stay true forever.",
+ "truth_derivation": "Every value is read from the cached Cosmos Hub LCD answers: signing_infos gives missed_blocks_counter, jailed_until and tombstoned; the staking validator list gives commission rates; slashing params give the 10000-block window, the 0.05 minimum signed share, the 600s downtime jail and the 0.0001 downtime and 0.05 double-sign slash fractions. Uptime is (window - missed) / window. Each prompt carries the dated snapshot (block 34358135, 2026-12-16 14:54 UTC) it is answered from. The worse answer swaps in another validator's value, slips a scale, names the wrong period, claims an unsupported slashing, keeps a stale jail status or mixes up fraction and percent.",
+ "sources": [
+  {
+   "name": "Cosmos Hub LCD signing_infos (cosmos.directory proxy)",
+   "url": "https://rest.cosmos.directory/cosmoshub/cosmos/slashing/v1beta1/signing_infos?pagination.limit=1000"
+  },
+  {
+   "name": "Cosmos Hub LCD staking validators (cosmos.directory proxy)",
+   "url": "https://rest.cosmos.directory/cosmoshub/cosmos/staking/v1beta1/validators?pagination.limit=500"
+  },
+  {
+   "name": "Cosmos Hub LCD slashing params (cosmos.directory proxy)",
+   "url": "https://rest.cosmos.directory/cosmoshub/cosmos/slashing/v1beta1/params"
+  },
+  {
+   "name": "Cosmos Hub LCD latest block header (cosmos.directory proxy)",
+   "url": "https://rest.cosmos.directory/cosmoshub/cosmos/base/tendermint/v1beta1/blocks/latest"
+  }
+ ],
+ "license": "Cosmos Hub on-chain state is public factual data; gaia is Apache-2.0. The cosmos.directory REST proxy serves it without a key.",
+ "seed": 20261216,
+ "error_kinds": {
+  "scale": 27,
+  "stale": 15,
+  "unsupported": 25,
+  "wrong_entity": 62,
+  "wrong_period": 36,
+  "wrong_unit": 18
+ },
+ "scenarios": 64,
+ "scenario_rule": "one validator operator address is one scenario; at most three rows (uptime, jail status, commission) per scenario"
+}

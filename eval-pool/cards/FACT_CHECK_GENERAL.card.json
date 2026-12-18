@@ -1,0 +1,25 @@
+{
+ "intent": "FACT_CHECK_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Claim-verification questions: 110 numeric claims about four World Development Indicators for 30 countries in 2012 to 2022 and 60 categorical claims about capitals and official currencies from Wikidata, each answered with a verdict and the published evidence.",
+ "truth_derivation": "Every verdict is read from the cached source: the World Bank API answer for the country, indicator and year in the claim, or the Wikidata capital and currency statements for the country. A true claim quotes the published value, a false claim swaps in a neighbouring year, another country or a wrong scale. The worse answer flips the verdict, cites a wrong figure or takes evidence from the wrong year.",
+ "sources": [
+  {
+   "name": "World Bank World Development Indicators API",
+   "url": "https://api.worldbank.org/v2/"
+  },
+  {
+   "name": "Wikidata SPARQL endpoint and entity pages",
+   "url": "https://query.wikidata.org/sparql"
+  }
+ ],
+ "license": "World Bank open data, CC BY 4.0. Wikidata, CC0.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_called_true": 37,
+  "true_called_false": 31,
+  "wrong_figure": 63,
+  "wrong_year": 39
+ }
+}

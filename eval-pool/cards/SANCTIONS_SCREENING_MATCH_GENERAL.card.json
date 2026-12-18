@@ -1,0 +1,25 @@
+{
+ "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Screening a person, company, vessel, aircraft or digital currency address against the OFAC SDN list, including aliases and former names, with a match or clean no-match verdict, the entry id and the programme as the reference answer.",
+ "truth_derivation": "Every match, entry id, programme, alias and wallet is read from the cached OFAC sdn.csv and alt.csv extract published 2026-12-14. No-match rows are clean negatives: a plausible person or company name proven absent by token-set comparison against every listed primary name and alias, or a different party sharing only a surname with a listed entry, with a different given name and a different date of birth. The worse answer accepts a near name, misses an alias, cites the wrong programme or cites the wrong entry.",
+ "sources": [
+  {
+   "name": "OFAC Specially Designated Nationals list (sdn.csv)",
+   "url": "https://www.treasury.gov/ofac/downloads/sdn.csv"
+  },
+  {
+   "name": "OFAC SDN aliases (alt.csv)",
+   "url": "https://www.treasury.gov/ofac/downloads/alt.csv"
+  }
+ ],
+ "license": "OFAC SDN list and aliases, US Government public domain",
+ "seed": 20261216,
+ "error_kinds": {
+  "alias_missed": 36,
+  "near_name_accepted": 26,
+  "wrong_entry": 63,
+  "wrong_programme": 35
+ }
+}

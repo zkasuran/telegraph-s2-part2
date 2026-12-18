@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 40,
+      "includeFiles": "lib/p2/data/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/:route*",
+      "destination": "/api/index?route=:route*"
+    }
+  ]
+}

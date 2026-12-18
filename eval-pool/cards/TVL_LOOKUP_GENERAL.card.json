@@ -1,0 +1,29 @@
+{
+ "intent": "TVL_LOOKUP_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Questions asking for the total value locked in a named DeFi protocol or chain on a fixed past date, including per-chain breakdowns, two-entity comparisons and dated changes, with the DefiLlama daily value as the reference answer.",
+ "truth_derivation": "Every value is the published DefiLlama daily snapshot for the named protocol or chain on the date in the question, read from the cached series (raw chain answers, filtered protocol extracts). The worse answer swaps in another entity, a stale date, a wrong scale, the cross-chain total instead of the named chain, or the wrong winner of a comparison.",
+ "sources": [
+  {
+   "name": "DefiLlama chain TVL history API",
+   "url": "https://api.llama.fi/v2/historicalChainTvl"
+  },
+  {
+   "name": "DefiLlama protocol TVL history API",
+   "url": "https://api.llama.fi/protocol/"
+  }
+ ],
+ "license": "DefiLlama public API, free to use with attribution; the rows carry plain facts (values, names, dates)",
+ "seed": 20261216,
+ "error_kinds": {
+  "scale": 42,
+  "stale_date": 42,
+  "wrong_entity": 42,
+  "wrong_scope": 21,
+  "wrong_winner": 23
+ },
+ "scenario_count": 170,
+ "max_rows_per_scenario": 1,
+ "cache_date": "2026-12-16"
+}

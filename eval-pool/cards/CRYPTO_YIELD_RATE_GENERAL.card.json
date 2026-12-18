@@ -1,0 +1,32 @@
+{
+ "intent": "CRYPTO_YIELD_RATE_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Questions about annualized yields, staking reward rates and lending pool APYs recorded by DeFiLlama for 68 named pools on dated snapshots between 2026-09-05 and 2026-12-10, with the recorded figure as the reference answer.",
+ "truth_derivation": "Every rate is read from the cached DeFiLlama daily history for the pool and date in the question. Comparison, change and simple-interest truths are computed from those cached rates with Decimal arithmetic. The worse answer swaps in another pool's rate, an older day, a wrong scale, a 30-day mean, the base-only rate or a reversed direction.",
+ "sources": [
+  {
+   "name": "DeFiLlama yields API, pool list",
+   "url": "https://yields.llama.fi/pools"
+  },
+  {
+   "name": "DeFiLlama yields API, daily pool history",
+   "url": "https://yields.llama.fi/chart/"
+  }
+ ],
+ "license": "DeFiLlama free public API. The figures are plain facts (rates, dates, identifiers); attribution DeFiLlama.",
+ "seed": 20261216,
+ "error_kinds": {
+  "base_only": 11,
+  "direction": 32,
+  "mean30": 31,
+  "scale": 33,
+  "stale_day": 31,
+  "wrong_pool": 32
+ },
+ "scenarios": 68,
+ "window": [
+  "2026-09-05",
+  "2026-12-10"
+ ]
+}

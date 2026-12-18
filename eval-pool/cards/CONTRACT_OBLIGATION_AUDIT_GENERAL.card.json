@@ -1,0 +1,22 @@
+{
+ "intent": "CONTRACT_OBLIGATION_AUDIT_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Contract-obligation audit questions on constructed agreements: extract deliverables, parties and deadlines, payment milestones and totals, net-N due dates, days overdue, late interest, service credits, optional vs binding obligations and carve-outs. Each prompt quotes the clause text and carries a dated snapshot.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed scenario: decimal arithmetic (ROUND_HALF_UP to the cent) for totals, milestone amounts, late interest, service credits and balances, and calendar date arithmetic for net-N due dates, deemed acceptance dates and days overdue against the dated snapshot in the prompt.",
+ "sources": [
+  {
+   "name": "Common Paper standard agreements (structural reference for clause patterns)",
+   "url": "https://github.com/CommonPaper"
+  }
+ ],
+ "license": "Constructed scenarios; clause patterns follow Common Paper standard agreements, CC BY 4.0. All parties, amounts and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "arithmetic_error": 36,
+  "deadline_misread": 36,
+  "missed_carveout": 36,
+  "optional_as_required": 36,
+  "wrong_party": 36
+ }
+}

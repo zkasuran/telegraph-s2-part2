@@ -1,0 +1,27 @@
+{
+ "intent": "TASK_EXECUTION_QUALITY_GENERAL",
+ "rows": 160,
+ "grounding": "constructed",
+ "describe": "Judgment rows for task execution quality: a task spec, an agent's submitted Python solution and a three-line rubric, graded from a real test run. 26 Exercism exercises, a reference solution plus five mutations each; worse answers are rebuilt from each row's own failing check, values and code.",
+ "truth_derivation": "gen.py executes every submitted solution against the selected Exercism canonical checks in a python3 subprocess (10 s timeout, no network) and grades three rubric lines from the real run: core cases, edge cases and the interface contract. Verdicts, counts and failing checks are the executed results.",
+ "sources": [
+  {
+   "name": "Exercism problem-specifications (task instructions and canonical test data)",
+   "url": "https://github.com/exercism/problem-specifications"
+  },
+  {
+   "name": "Exercism problem-specifications raw files",
+   "url": "https://raw.githubusercontent.com/exercism/problem-specifications/main/exercises/"
+  }
+ ],
+ "license": "Exercism problem-specifications, MIT License",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_pass": 53,
+  "skipped_rubric_line": 54,
+  "style_credit": 53
+ },
+ "scenarios": 156,
+ "row_scenarios": 130,
+ "exercises": 26
+}

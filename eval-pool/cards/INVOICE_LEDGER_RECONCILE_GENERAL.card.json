@@ -1,0 +1,26 @@
+{
+ "intent": "INVOICE_LEDGER_RECONCILE_GENERAL",
+ "rows": 180,
+ "grounding": "constructed",
+ "describe": "Three-way-match reconciliation questions on constructed purchasing packets: match invoice lines to the purchase order and goods receipt on quantity, price, tax and total, value quantity shortfalls and overbilling, test price variances against a stated tolerance, recompute tax on the correct base, detect duplicate invoices and verify grand totals. Each prompt quotes the documents and a dated snapshot.",
+ "truth_derivation": "Every truth is computed by gen.py from the cached constructed scenario with decimal arithmetic (ROUND_HALF_UP to the cent): line extensions, taxable bases, tax, grand totals, quantity shortfall and overbilling values at the PO price, price variances against the stated tolerance and duplicate-invoice exposure. The full dated PO, goods receipt and invoice tables are quoted in each prompt.",
+ "sources": [
+  {
+   "name": "OASIS UBL 2.1 (structural reference for invoice and line-item layout)",
+   "url": "https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.html"
+  },
+  {
+   "name": "Peppol BIS Billing 3.0 (structural reference for three-way-match document set)",
+   "url": "https://docs.peppol.eu/poacc/billing/3.0/"
+  }
+ ],
+ "license": "Constructed scenarios; document layout follows OASIS UBL 2.1 and Peppol BIS Billing 3.0. All parties, amounts, rates and dates are fictional.",
+ "seed": 20261216,
+ "error_kinds": {
+  "arithmetic_error": 30,
+  "duplicate_missed": 30,
+  "qty_shortfall_missed": 30,
+  "tax_wrong_base": 45,
+  "tolerance_false_flag": 45
+ }
+}

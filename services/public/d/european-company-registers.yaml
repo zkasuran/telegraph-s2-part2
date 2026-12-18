@@ -1,0 +1,106 @@
+version: '1'
+kind: miner
+slug: european-company-registers
+protocol: generic
+name: Company register lookup
+description: Looks up a company in the Norwegian Brønnøysund register, the French SIRENE directory, the Finnish Trade Register
+  or the Czech ARES register. Other jurisdictions are read from the GLEIF Global LEI Index. It returns the legal name, registration
+  number, active status, registered address and incorporation date.
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /registry
+  external_path: /registry
+  method: GET
+  description: Looks up a company. Send the whole request as question, with company and jurisdiction when known. Returns legal_name,
+    registration_id, active, jurisdiction, registered_address and incorporated.
+  intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: company
+        type: string
+        intents:
+        - '*'
+        description: Company name or registry identifier.
+      - name: jurisdiction
+        type: string
+        intents:
+        - '*'
+        description: Country or jurisdiction of registration.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    company:
+      type: string
+      description: Company name or registry identifier.
+    jurisdiction:
+      type: string
+      description: Country or jurisdiction of registration.
+output_schema:
+  type: object
+  properties:
+    legal_name:
+      type: string
+    registration_id:
+      type: string
+    active:
+      type: boolean
+    jurisdiction:
+      type: string
+    registered_address:
+      type: string
+    incorporated:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CORPORATE_REGISTRY_LOOKUP_GENERAL

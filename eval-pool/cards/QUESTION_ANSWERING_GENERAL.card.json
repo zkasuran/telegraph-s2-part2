@@ -1,0 +1,20 @@
+{
+ "intent": "QUESTION_ANSWERING_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Passage-bounded factual questions from the SQuAD 2.0 dev set: the question comes first, the Wikipedia passage after it, and the reference answer states the answer span with its supporting sentence, or states that the passage does not answer the question.",
+ "truth_derivation": "Every answer is the verified answer span of a SQuAD 2.0 dev question, quoted with the exact sentence of the cached Wikipedia passage that contains it. Unanswerable items follow the dataset's is_impossible flag. The worse answer swaps in another verified span of the same paragraph, a span of the wrong type, or the dataset's plausible answer to an unanswerable question.",
+ "sources": [
+  {
+   "name": "SQuAD 2.0 dev set (Stanford Question Answering Dataset)",
+   "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v2.0.json"
+  }
+ ],
+ "license": "SQuAD 2.0, CC BY-SA 4.0; passages are Wikipedia excerpts, CC BY-SA",
+ "seed": 20261216,
+ "error_kinds": {
+  "unanswerable_confident": 60,
+  "wrong_span": 60,
+  "wrong_type": 50
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "intent": "WEATHER_FORECAST_GENERAL",
+ "rows": 180,
+ "grounding": "public",
+ "describe": "Questions asking for future weather over a stated 24-hour window for a named city, answered from the forecast as issued by one archived model run and carried in the prompt as a dated hourly snapshot.",
+ "truth_derivation": "Every value is computed from the cached Open-Meteo single-run answer for the named model run: the max and min temperature, the summed precipitation, the max sustained wind and the max gust over the stated 24-hour window. The worse answer swaps one value for the neighbouring window, a wrong unit, the wrong variable or a wrong scale.",
+ "sources": [
+  {
+   "name": "Open-Meteo Single Runs API",
+   "url": "https://single-runs-api.open-meteo.com/v1/forecast"
+  },
+  {
+   "name": "Open-Meteo Single Runs documentation",
+   "url": "https://open-meteo.com/en/docs/single-runs-api"
+  }
+ ],
+ "license": "Open-Meteo data CC BY 4.0; model output from DWD, NCEP, ECCC and UK Met Office via Open-Meteo.",
+ "seed": 20261216,
+ "error_kinds": {
+  "off_scale": 45,
+  "wrong_unit": 45,
+  "wrong_variable": 45,
+  "wrong_window": 45
+ },
+ "scenarios": 90,
+ "scenario_key": "(city, model run)",
+ "max_rows_per_scenario": 3
+}

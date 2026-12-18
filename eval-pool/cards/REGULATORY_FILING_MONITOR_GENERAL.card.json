@@ -1,0 +1,32 @@
+{
+ "intent": "REGULATORY_FILING_MONITOR_GENERAL",
+ "rows": 170,
+ "grounding": "public",
+ "describe": "Filing-monitor questions about SEC EDGAR records for 87 issuers: whether a Form 10-K, 10-Q, 8-K or 20-F for a named period was filed and when, its EDGAR acceptance timestamp, the form and period behind an accession number, how many 8-Ks a year holds, which Items an 8-K reports, the figure a filing reports and which filing is the latest in a dated excerpt.",
+ "truth_derivation": "Every fact is read from the cached SEC EDGAR records: the issuer's submissions index gives the form, filing date, report date, acceptance timestamp, accession number and 8-K Item numbers, and the XBRL company concept answer gives the figure a named 10-K or 10-Q reports for its own period. A question about the latest filing carries the dated EDGAR excerpt it asks about. The worse answer takes a neighbouring year's filing, presents an amendment as the original filing, gives the report date as the filing date or names a form the issuer never filed.",
+ "sources": [
+  {
+   "name": "SEC EDGAR submissions API",
+   "url": "https://data.sec.gov/submissions/"
+  },
+  {
+   "name": "SEC XBRL company concept API",
+   "url": "https://data.sec.gov/api/xbrl/companyconcept/"
+  }
+ ],
+ "license": "SEC EDGAR data is public information of the US Securities and Exchange Commission (a US government source); https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+ "seed": 20261216,
+ "error_kinds": {
+  "amendment_as_original": 32,
+  "filing_date_as_report_date": 46,
+  "form_never_filed": 46,
+  "wrong_fiscal_year": 46
+ },
+ "snapshot": {
+  "issuers": 87,
+  "issuers_with_xbrl_figures": 42,
+  "filings_kept": 10620,
+  "acceptance_min": "2002-07-16T20:27:21.000Z",
+  "acceptance_max": "2026-12-15T21:15:13.000Z"
+ }
+}

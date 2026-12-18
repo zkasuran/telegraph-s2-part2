@@ -1,0 +1,13 @@
+{
+ "intent": "GRID_POWER_PRICE_GENERAL",
+ "rows": 167,
+ "seed": 20261216,
+ "days_ny": 10,
+ "days_miso": 24,
+ "describe": "Each question asks for a published day-ahead electricity price from NYISO (zonal LBMP, hour beginning Eastern) or MISO (hub ex-post LMP, hour ending EST), or a figure derived from the same file (highest and lowest zone, daily high and low, 24-hour and on-peak average). The better answer restates the file's figures with their components and the hour convention. The worse answer keeps the wording with one realistic error: a neighbouring hour, another zone or hub, the congestion sign flipped, the hour-ending value read as hour-beginning, the energy component given as the price, or an average given for the hour.",
+ "sources": [
+  "http://mis.nyiso.com/public/csv/damlbmp/",
+  "https://docs.misoenergy.org/marketreports/"
+ ],
+ "license": "public market data published by the operators"
+}

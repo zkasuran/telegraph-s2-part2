@@ -1,0 +1,27 @@
+{
+ "intent": "NEWS_SEARCH_GENERAL",
+ "rows": 166,
+ "grounding": "public",
+ "describe": "News-coverage questions over fixed past windows in 2023 to 2025 across technology, business, finance, science, health, climate, security, politics, space, sport and culture. The reference answer lists the top matching articles with title, domain and date.",
+ "truth_derivation": "Every article title, domain and date is read from the cached API answer for the topic and window in the question. Hacker News rows rank the matching stories by points; Wikipedia rows take the cited article and the plain-text item summary from the Portal:Current events page of that date. The worse answer swaps in an out-of-period article, a wrong domain, a fabricated headline or a date a year off.",
+ "sources": [
+  {
+   "name": "Hacker News search API (Algolia)",
+   "url": "https://hn.algolia.com/api/v1/search"
+  },
+  {
+   "name": "Wikipedia Portal:Current events",
+   "url": "https://en.wikipedia.org/wiki/Portal:Current_events"
+  }
+ ],
+ "license": "Hacker News titles and metadata are plain facts from the free Algolia HN Search API. Wikipedia Portal:Current events text is CC BY-SA 4.0; item summaries are short factual renderings with attribution.",
+ "seed": 20261216,
+ "error_kinds": {
+  "fake_headline": 42,
+  "outside_period": 54,
+  "wrong_domain": 57,
+  "year_off": 13
+ },
+ "distinct_topics": 83,
+ "max_rows_per_topic": 2
+}

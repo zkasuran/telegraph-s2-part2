@@ -1,0 +1,28 @@
+{
+ "intent": "DNS_RECORD_LOOKUP_GENERAL",
+ "rows": 185,
+ "grounding": "public",
+ "describe": "Questions that resolve and validate A, AAAA, CNAME, MX and TXT records for 61 public domains through the Cloudflare and Google DoH resolvers, with the cached record values, priorities and policy tags as the reference answers.",
+ "truth_derivation": "Every value is read from the DoH answer cached on 2026-12-16 for the exact name and record type in the question; SPF and DMARC readings are parsed from the cached TXT strings, and cross-resolver rows compare the cached Cloudflare and Google answers. The worse answer swaps in another domain's records, another record type, a superseded value or detail, or a claim the snapshot contradicts.",
+ "sources": [
+  {
+   "name": "Cloudflare DNS-over-HTTPS (1.1.1.1)",
+   "url": "https://cloudflare-dns.com/dns-query"
+  },
+  {
+   "name": "Google Public DNS-over-HTTPS (8.8.8.8)",
+   "url": "https://dns.google/resolve"
+  }
+ ],
+ "license": "DNS record data are plain facts (addresses, names, priorities, TTLs, policy strings) queried from the public keyless DoH endpoints of Cloudflare and Google; no copyrighted text is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "false_claim": 39,
+  "stale_value": 38,
+  "wrong_detail": 44,
+  "wrong_entity": 39,
+  "wrong_type": 25
+ },
+ "scenarios": 174,
+ "snapshot_date": "2026-12-16"
+}

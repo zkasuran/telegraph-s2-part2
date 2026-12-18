@@ -1,0 +1,87 @@
+version: '1'
+kind: miner
+slug: code-review-static-scan
+protocol: generic
+name: Code review with a static scan
+description: Reviews code for correctness, security and maintainability. A scan for risky patterns such as SQL built from
+  strings, dynamic execution, hard-coded credentials, swallowed errors and unchecked divisors feeds a model review that names
+  each defect with the line, the failing input and the fix.
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /review
+  external_path: /review
+  method: GET
+  description: Reviews code. Send the code as code or the whole request as question. Returns verdict, findings and summary.
+  intents:
+  - CODE_REVIEW_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: code
+        type: string
+        intents:
+        - '*'
+        description: The code to review.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    code:
+      type: string
+      description: The code to review.
+output_schema:
+  type: object
+  properties:
+    verdict:
+      type: string
+    findings:
+      type: array
+    summary:
+      type: string
+    reason:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - CODE_REVIEW_GENERAL

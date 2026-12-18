@@ -1,0 +1,25 @@
+{
+ "intent": "LIVE_SHELF_PRICE_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions about the recorded shelf price of named retail products at named merchants on named dates, each answered by a dated snapshot of real Open Food Facts open prices records carried in the prompt.",
+ "truth_derivation": "Every shelf price, currency, date, store and product name is read from the cached Open Food Facts open prices record for the product, merchant and date in the question. The worse answer swaps in another store's price, another date's price, another currency, or the per-unit price read as the shelf price.",
+ "sources": [
+  {
+   "name": "Open Food Facts open prices API",
+   "url": "https://prices.openfoodfacts.org/api/v1/prices"
+  },
+  {
+   "name": "Open Food Facts open prices API docs",
+   "url": "https://prices.openfoodfacts.org/api/docs"
+  }
+ ],
+ "license": "Open Food Facts open prices database, ODbL 1.0; individual contents CC BY-SA 3.0. Rows use only plain facts (prices, dates, store and product names, barcodes).",
+ "seed": 20261216,
+ "error_kinds": {
+  "other_currency": 40,
+  "other_date": 39,
+  "other_store": 41,
+  "unit_price": 40
+ }
+}

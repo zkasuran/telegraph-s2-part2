@@ -1,0 +1,25 @@
+{
+ "intent": "DELIVERY_WINDOW_VERIFY_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions that show a dated dispatch export excerpt and ask what appointment window is committed for one stop and whether a proposed ETA meets it, with the window and the meet check as the reference answer.",
+ "truth_derivation": "Every window open, close and service time is read from the cached Solomon VRPTW instance for the stop in the question (ready time, due date, service time), converted to wall-clock hours by a fixed route start. The truth applies the route rule stated in the prompt: met when the ETA is at or before the close, service starts at the later of ETA and open.",
+ "sources": [
+  {
+   "name": "Solomon VRPTW instances, PyVRP mirror (raw files)",
+   "url": "https://raw.githubusercontent.com/PyVRP/Instances/main/VRPTW/Solomon/"
+  },
+  {
+   "name": "Solomon VRPTW instances, PyVRP mirror (folder)",
+   "url": "https://github.com/PyVRP/Instances/tree/main/VRPTW/Solomon"
+  }
+ ],
+ "license": "Solomon VRPTW benchmark instances via the PyVRP Instances mirror, MIT license",
+ "seed": 20261216,
+ "error_kinds": {
+  "double_service": 40,
+  "neighbour": 40,
+  "swapped": 40,
+  "tz_slip": 40
+ }
+}

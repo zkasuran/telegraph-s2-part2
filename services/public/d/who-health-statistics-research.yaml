@@ -1,0 +1,84 @@
+version: '1'
+kind: miner
+slug: who-health-statistics-research
+protocol: generic
+name: WHO health statistics answers
+description: 'Answers health statistics questions from the World Health Organization Global Health Observatory: life expectancy,
+  mortality, immunisation, disease burden and health system indicators by country and year, with sex breakdowns and confidence
+  intervals. Other research questions get a short answer from established knowledge.'
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /who
+  external_path: /who
+  method: GET
+  description: Answers a research question. Send the whole request as question. Returns answer, source_count, sources and
+    a brief.
+  intents:
+  - RESEARCH_QUERY_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+output_schema:
+  type: object
+  properties:
+    answer:
+      type: string
+    source_count:
+      type: integer
+    sources:
+      type: array
+    brief:
+      type: string
+    verdict:
+      type: string
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - RESEARCH_QUERY_GENERAL

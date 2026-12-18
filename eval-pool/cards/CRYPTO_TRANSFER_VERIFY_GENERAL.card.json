@@ -1,0 +1,29 @@
+{
+ "intent": "CRYPTO_TRANSFER_VERIFY_GENERAL",
+ "rows": 178,
+ "grounding": "public",
+ "describe": "Verification of on-chain transfers: execution status, sender and recipient, native value, gas burn and fee split on Ethereum at 14 fixed past blocks, plus confirmation depth, fee, parties, outputs and block identity on Bitcoin at 6 fixed past blocks. Snapshot heads are fixed so every answer stays true.",
+ "truth_derivation": "Every fact is read from the cached Blockscout block transaction list or the cached mempool.space transaction answer: status, sender, recipient, value, gas used, base fee, burn, fee, nonce, type, position, block time. Confirmation counts are computed as snapshot head minus inclusion block plus one, with both heights fixed in the prompt. Bitcoin fee rate is fee divided by virtual size (weight plus 3, integer divided by 4), rounded to two decimals.",
+ "sources": [
+  {
+   "name": "Blockscout Ethereum API v2",
+   "url": "https://eth.blockscout.com/api/v2/"
+  },
+  {
+   "name": "mempool.space Bitcoin API",
+   "url": "https://mempool.space/api/"
+  }
+ ],
+ "license": "Public on-chain facts (addresses, amounts, gas figures, block data) served by the free keyless Blockscout and mempool.space APIs. Plain facts are reusable and no copyrighted text is copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "fee_component": 19,
+  "off_by_one_confirmations": 19,
+  "stale_head": 12,
+  "unit_scale": 29,
+  "wrong_attribute": 28,
+  "wrong_party": 24,
+  "wrong_status": 18,
+  "wrong_value": 29
+ }
+}

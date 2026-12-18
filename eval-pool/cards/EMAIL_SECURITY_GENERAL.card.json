@@ -1,0 +1,38 @@
+{
+ "intent": "EMAIL_SECURITY_GENERAL",
+ "rows": 166,
+ "grounding": "public",
+ "describe": "Judgment questions about mail authentication and spoofing for well-known domains: interpret a dated SPF, DKIM or DMARC snapshot, or the combined SPF and DMARC posture.",
+ "truth_derivation": "Every SPF, DKIM and DMARC record value is read from the cached dns.google DoH TXT answer captured 2026-12-16. Tag and qualifier meanings are cited from cached RFC 7208, RFC 6376 and RFC 7489. DKIM RSA key sizes are computed by parsing the base64 public key in the cached record. The worse answer swaps a qualifier or policy, attributes a value to the wrong domain, drops a pct or sp qualifier, misreads a key size, or overclaims enforcement.",
+ "sources": [
+  {
+   "name": "Google Public DNS over HTTPS (dns.google/resolve)",
+   "url": "https://dns.google/resolve"
+  },
+  {
+   "name": "RFC 7208 (SPF)",
+   "url": "https://www.rfc-editor.org/rfc/rfc7208.txt"
+  },
+  {
+   "name": "RFC 6376 (DKIM)",
+   "url": "https://www.rfc-editor.org/rfc/rfc6376.txt"
+  },
+  {
+   "name": "RFC 7489 (DMARC)",
+   "url": "https://www.rfc-editor.org/rfc/rfc7489.txt"
+  }
+ ],
+ "license": "DNS record values are factual data returned by Google Public DNS (no key); RFC text is cited for tag semantics only, no long passages copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "key_misread": 12,
+  "missed_qualifier": 31,
+  "overclaim": 31,
+  "policy_swap": 31,
+  "qualifier_swap": 31,
+  "wrong_entity": 30
+ },
+ "scenarios": 72,
+ "scenario_key": "domain",
+ "max_rows_per_scenario": 3
+}

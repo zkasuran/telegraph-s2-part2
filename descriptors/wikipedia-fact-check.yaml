@@ -1,0 +1,91 @@
+version: '1'
+kind: miner
+slug: wikipedia-fact-check
+protocol: generic
+name: Fact check against Wikipedia
+description: Checks a claim against the introductions of the matching English Wikipedia articles and established knowledge,
+  then gives a verdict from True to False with the reasoning and the sources.
+base_url: https://telegraph-answers-p2.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 5
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://telegraph-answers-p2.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-miners
+endpoints:
+- path: /factcheck-wiki
+  external_path: /factcheck-wiki
+  method: GET
+  description: Checks a claim. Send the whole request as question or as the claim parameter. Returns claim, verdict, reasoning
+    and sources.
+  intents:
+  - FACT_CHECK_GENERAL
+  params:
+    query:
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the
+          other parameters are filled.
+      - name: query
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: prompt
+        type: string
+        intents:
+        - '*'
+        description: 'Alias of question: the complete request, verbatim.'
+      - name: claim
+        type: string
+        intents:
+        - '*'
+        description: The claim to check.
+input_schema:
+  type: object
+  properties:
+    question:
+      type: string
+      description: The user's complete request in plain language, copied verbatim. Put the whole text here even when the other
+        parameters are filled.
+    query:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    prompt:
+      type: string
+      description: 'Alias of question: the complete request, verbatim.'
+    claim:
+      type: string
+      description: The claim to check.
+output_schema:
+  type: object
+  properties:
+    claim:
+      type: string
+    verdict:
+      type: string
+    reasoning:
+      type: string
+    sources:
+      type: array
+    reason:
+      type: string
+    summary:
+      type: string
+    confidence:
+      type: number
+    answer:
+      type: string
+semantics:
+  signal_mapping:
+    label_field: verdict
+    reason_field: reason
+    confidence_field: confidence
+  supported_intents:
+  - FACT_CHECK_GENERAL

@@ -1,0 +1,27 @@
+{
+ "intent": "SPORTS_SCORE_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Score queries for named MLB and NHL fixtures at a fixed mid-game moment, each prompt carrying a dated snapshot of the real feed so the answer cannot move.",
+ "truth_derivation": "Every score is computed from the cached public feed for the fixture and moment in the question: MLB runs summed over innings 1..k, NHL goals counted per team up to the period end or the listed goal. The worse answer swaps in an adjacent moment's score, the reversed home/away score, a neighbouring fixture's score or a one-run/goal miscount.",
+ "sources": [
+  {
+   "name": "MLB Stats API schedule with linescore",
+   "url": "https://statsapi.mlb.com/api/v1/schedule"
+  },
+  {
+   "name": "NHL public game feed (score page with goal list)",
+   "url": "https://api-web.nhle.com/v1/score"
+  }
+ ],
+ "license": "Plain game facts (scores, team names, dates, venues) from the public MLB Stats API and the public NHL feed; no passages of copyrighted text are copied.",
+ "seed": 20261216,
+ "error_kinds": {
+  "off_by_one": 59,
+  "swapped_sides": 33,
+  "wrong_game": 40,
+  "wrong_period": 28
+ },
+ "scenarios": 80,
+ "scenario_rule": "one scenario is one fixture at one moment, counted as the distinct (sport, game id, moment key) pair; at most 2 rows per scenario here"
+}

@@ -1,0 +1,34 @@
+{
+ "intent": "SKU_IN_STOCK_GENERAL",
+ "rows": 156,
+ "grounding": "public",
+ "describe": "Questions about whether a named SKU, product or variant is purchasable and in what quantity or at which store, answered from a dated snapshot of a public product feed carried inside the prompt.",
+ "truth_derivation": "Every answer is read from the dated feed snapshot embedded in the prompt: the stock count and availability status of the SKU in the cached DummyJSON answer, the quantityAvailable and availableForSale of the variant in the cached mock.shop answer, the available flag of the variant in the cached Hydrogen demo feed, or the per-store availability line of the documented Google Merchant Center example feed. The worse answer swaps in a neighbouring line, another variant, or the opposite availability.",
+ "sources": [
+  {
+   "name": "DummyJSON demo product API",
+   "url": "https://dummyjson.com/products"
+  },
+  {
+   "name": "mock.shop demo Storefront GraphQL API (Shopify)",
+   "url": "https://mock.shop/api"
+  },
+  {
+   "name": "Hydrogen demo store product feed",
+   "url": "https://hydrogen-preview.myshopify.com/products.json"
+  },
+  {
+   "name": "Google Merchant Center Help: example local inventory feed",
+   "url": "https://support.google.com/merchants/answer/14684743"
+  }
+ ],
+ "license": "DummyJSON is MIT licensed. mock.shop and hydrogen-preview.myshopify.com are public Shopify demo storefronts with sample catalogs, used here as plain factual fields. The Google Merchant Center example feed values are plain facts from public documentation.",
+ "seed": 20261216,
+ "error_kinds": {
+  "low_stock_called_oos": 22,
+  "oos_called_in_stock": 37,
+  "variant_mixup": 46,
+  "wrong_quantity": 43,
+  "wrong_store": 8
+ }
+}

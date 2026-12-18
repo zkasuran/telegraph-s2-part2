@@ -1,0 +1,25 @@
+{
+ "intent": "AIR_QUALITY_INDEX_GENERAL",
+ "rows": 160,
+ "grounding": "public",
+ "describe": "Questions about PM2.5, PM10, ground-level ozone and composite US and European AQI for 20 cities on dated days in June and December 2025, with the exact cached or computed value as the reference answer.",
+ "truth_derivation": "Every value is read from the cached Open-Meteo hourly JSON for the city and date in the question, or computed from it: daily maximum (largest of 24 hourly values), daily mean (arithmetic mean of 24 values, one decimal), hours strictly above US AQI 100, the US EPA category of the daily maximum using the official breakpoints, and the defining pollutant (the per-pollutant sub-index equal to the composite at the peak hour).",
+ "sources": [
+  {
+   "name": "Open-Meteo Air Quality API (CAMS analysis)",
+   "url": "https://air-quality-api.open-meteo.com/v1/air-quality"
+  }
+ ],
+ "license": "Open-Meteo open data, CC BY 4.0, https://open-meteo.com/en/terms",
+ "seed": 20261216,
+ "error_kinds": {
+  "scale": 31,
+  "wrong_day": 31,
+  "wrong_hour": 30,
+  "wrong_index": 29,
+  "wrong_pollutant": 31,
+  "wrong_threshold": 8
+ },
+ "scenarios": 160,
+ "max_rows_per_scenario": 1
+}
