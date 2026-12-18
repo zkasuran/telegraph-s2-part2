@@ -3,7 +3,7 @@
 //   node test/eval_fresh.mjs [--seed N] [--n N] [--show N]
 import { readIndex, buildSearch } from "../lib/index.mjs";
 import { screen } from "../lib/answer.mjs";
-import { tokenize, fold } from "../lib/text.mjs";
+import { tokenize, fold, coreTokens } from "../lib/text.mjs";
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((a, x, i, arr) => (x.startsWith("--") ? [...a, [x.slice(2), arr[i + 1] ?? true]] : a), []));
 const N = Number(args.n || 300);
@@ -48,6 +48,16 @@ for (const e of sample(prim.filter((x) => tokenize(x.n).some((t) => t.length >= 
   const [tok, i] = pick(idx);
   const q = t.slice(); q[i] = typo(tok);
   if (fold(q.join(" ")) !== fold(e.n)) add("one-letter typo", q.join(" "), true, { note: e.n });
+}
+// a listed entity name with its first or last word left out, kept only when the words left are rare enough to name it
+for (const e of sample(prim.filter((x) => x.t === "e" && tokenize(x.n).length >= 4), N * 2)) {
+  const t = tokenize(e.n);
+  for (const [lab, q] of [["entity first word dropped", t.slice(1)], ["entity last word dropped", t.slice(0, -1)]]) {
+    const core = coreTokens(q);
+    const w = core.reduce((s, x) => s + S.weight(x), 0);
+    const rare = core.filter((x) => S.weight(x) >= 0.5).length;
+    if (w >= 1.6 && rare >= 2 && core.length >= 2 && q.length >= 3 && !(cases.filter((c) => c.cat === lab).length >= 120)) add(lab, q.join(" "), true, { note: e.n });
+  }
 }
 // two changes at once
 for (const e of sample(prim.filter((x) => x.t === "p" && x.n.includes(",") && tokenize(x.n).some((t) => t.length >= 6)), N)) {

@@ -6,7 +6,7 @@ const SPECIAL_RE = /[ßæœøđðþłıəħŧŋʿʾ]/g;
 // Legal forms and company suffixes: removed from the comparison core on both sides.
 export const LEGAL = new Set((
   "llc ltd limited inc incorporated corp corporation co company plc lp llp gmbh ag sa sarl sas srl spa nv bv oy ab as asa aps ou oue jsc pjsc ojsc cjsc zao oao ooo pao ao ltda pty pvt pte bhd " +
-  "kk kg eg ev ug mbh zoo fze fzco fzc dmcc lda sl sau sac eirl cv bvba nvsa ptd sdn llp lllp pllc pc na nt sc"
+  "kk kg eg ev ug mbh zoo fze fzco fzc dmcc lda sl sau sac eirl cv bvba nvsa ptd sdn llp lllp pllc pc na nt sc liability"
 ).split(" "));
 // Words that carry no identity ("of", articles, Arabic and Romance particles).
 export const STOP = new Set("the of and for de del della di du des la le les el lo los las da das do dos van von der den het een bin ibn ben bint binti ul jr sr".split(" "));
@@ -34,6 +34,20 @@ const MULTI_LEGAL = [
   /\bsociete anonyme\b/g, /\bsociedad anonima\b/g, /\bsociedade anonima\b/g, /\bsp z o o\b/g,
 ];
 
+// Vessel type prefixes: "M/T Long Xing 627", "MV Silver Cloud", "the tanker Akademik Primakov". The listed name is the name without them.
+const VESSEL_SEQ = new Set(["m t", "m v", "m s", "s s", "s v", "f v", "t v", "t s", "m y", "m s v", "m f v"]);
+const VESSEL_WORDS = new Set("the vessel tanker ship boat cargo freighter bulker yacht tug trawler motor steam mt mv ms ss sv fv tv ts my msv mfv".split(" "));
+export function stripVesselPrefix(tokens) {
+  let i = 0;
+  while (i < tokens.length - 1) {
+    if (i + 3 < tokens.length && VESSEL_SEQ.has(tokens.slice(i, i + 3).join(" "))) i += 3;
+    else if (i + 2 < tokens.length && VESSEL_SEQ.has(tokens.slice(i, i + 2).join(" "))) i += 2;
+    else if (VESSEL_WORDS.has(tokens[i])) i += 1;
+    else break;
+  }
+  return i ? tokens.slice(i) : tokens;
+}
+
 const CYR = {
   "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "yo", "ж": "zh", "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o", "п": "p", "р": "r", "с": "s", "т": "t",
   "у": "u", "ф": "f", "х": "kh", "ц": "ts", "ч": "ch", "ш": "sh", "щ": "shch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu", "я": "ya", "є": "ye", "і": "i", "ї": "yi", "ґ": "g", "ў": "u", "ө": "o", "ү": "u", "қ": "k",
@@ -56,6 +70,8 @@ export function translit(s) {
 // Fold to lower case ASCII-like letters and digits separated by single spaces.
 export function fold(s) {
   s = String(s ?? "").normalize("NFKD").replace(/\p{M}+/gu, "").toLowerCase().replace(SPECIAL_RE, (c) => SPECIAL[c]);
+  // Arabic and Persian letters that one language writes with the other's form: kaf, yeh, teh marbuta, tatweel
+  if (/[\u0600-\u06ff]/.test(s)) s = s.replace(/[\u064a\u0649\u06d2]/g, "\u06cc").replace(/\u0643/g, "\u06a9").replace(/\u0629/g, "\u0647").replace(/\u0640/g, "");
   s = s.replace(/(\p{L})['’]s\b/gu, "$1");
   s = s.replace(/[’‘`´ʼʻ'ʹ]/g, "");
   s = s.replace(/&/g, " and ");

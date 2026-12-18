@@ -1,0 +1,130 @@
+version: '1'
+kind: miner
+slug: official-sanctions-check
+protocol: generic
+name: Official sanctions lists check (OFAC, UN, UK, Canada, EU), compact answer
+description: 'Screens a person, company, vessel, aircraft or crypto wallet against sanctions lists read from their publishers: the US Treasury
+  OFAC SDN list and OFAC non-SDN consolidated lists, the UN Security Council Consolidated List, the UK Sanctions List (FCDO), Canada''s SEMA and
+  JVCFOA list and the EU consolidated list (the last public file, published 2026-10-23, because the EU download now needs an EU Login). About
+  39,500 entries and 111,000 names, re-read every hour. Names are compared word by word after removing accents, punctuation and legal forms, so
+  "Vladimir Putin" matches "PUTIN, Vladimir Vladimirovich", "Bashar Al Asad" matches "AL-ASSAD, Bashar", "M/T Long Xing 627" matches the vessel
+  LONG XING 627 and a Cyrillic or Arabic-script name matches its Latin listing. Aliases, original-script names, spelling variants and a family
+  name with only the first given name are matched. A weak alias written exactly is a match for review; look-alike names are returned as possible
+  matches and not as matches. Wallet addresses, IMO numbers and ID numbers are matched exactly. The request can name lists ("on the OFAC SDN list")
+  and the answer then covers those lists. Name matching is not identity confirmation. The answer is the Intent''s own fields: name, matched, matches
+  (one line per listed entry with list, type, programs and id), lists (the lists checked), match_score (the best match score) and one sentence.'
+base_url: https://official-sanctions-screen.vercel.app
+auth:
+  type: none
+rate_limit_per_sec: 20
+cache_ttl_sec: 0
+circuit_threshold: 5
+circuit_cooldown_seconds: 30
+docs:
+  website: https://official-sanctions-screen.vercel.app/
+  repository: https://github.com/zkasuran/telegraph-s2-part2/tree/main/services/official-sanctions-screen
+endpoints:
+- path: /compact
+  external_path: /compact
+  method: GET
+  description: SANCTIONS_SCREENING_MATCH_GENERAL. Screens a name or wallet address against the OFAC SDN, OFAC non-SDN, UN, UK, Canada and EU lists
+    and returns whether it matched, one line per matching entry (list, type, programs, id), the lists checked and the best match score. Use it
+    for "Is Sberbank on the OFAC SDN list?", "Screen 'Ivan Petrov, DOB 1974, Cyprus' against OFAC and EU" and "Is this wallet sanctioned?".
+  intents:
+  - SANCTIONS_SCREENING_MATCH_GENERAL
+  params:
+    query:
+      required:
+      - name: name
+        type: string
+        intents:
+        - '*'
+        description: The person, company, vessel, aircraft or crypto wallet address to screen, exactly as given, in any script. A date of birth
+          or country written after it ("Ivan Petrov, DOB 1974, Cyprus") is read and used.
+      optional:
+      - name: question
+        type: string
+        intents:
+        - '*'
+        description: 'The user''s complete request in plain language, copied verbatim. Put the whole text here even when name is filled: it is
+          how a named list ("on the OFAC SDN list"), a date of birth or a country is picked up.'
+      - name: dob
+        type: string
+        intents:
+        - '*'
+        description: Date of birth or birth year of the person, when given (1974, 1974-05-12).
+      - name: country
+        type: string
+        intents:
+        - '*'
+        description: Country or nationality of the person or company, when given.
+input_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      minLength: 1
+      maxLength: 300
+      description: The person, company, vessel, aircraft or crypto wallet address to screen, exactly as given, in any script. A date of birth
+        or country written after it ("Ivan Petrov, DOB 1974, Cyprus") is read and used.
+    question:
+      type: string
+      description: 'The user''s complete request in plain language, copied verbatim. Put the whole text here even when name is filled: it is how
+        a named list ("on the OFAC SDN list"), a date of birth or a country is picked up.'
+    dob:
+      type: string
+      description: Date of birth or birth year, when given.
+    country:
+      type: string
+      description: Country or nationality, when given.
+  required:
+  - name
+output_schema:
+  type: object
+  properties:
+    name:
+      type: string
+      description: The name or address screened.
+    matched:
+      type: boolean
+      description: Whether the name matched an entry on a sanctions list.
+    matches:
+      type: array
+      items:
+        type: string
+      description: 'One line per matching entry: name (list; type; programs; id).'
+    lists:
+      type: array
+      items:
+        type: string
+      description: Lists checked, by name.
+    match_score:
+      type: number
+      description: Best name-match score, 0 to 1.
+    answer:
+      type: string
+      description: 'One sentence: Listed, Possible match or No match.'
+    possible_matches:
+      type: array
+      items:
+        type: string
+      description: Close names that are not matches.
+  required:
+  - name
+  - matched
+  - matches
+  - lists
+  - match_score
+semantics:
+  signal_mapping:
+    label_field: matched
+    reason_field: answer
+  supported_intents:
+  - SANCTIONS_SCREENING_MATCH_GENERAL
+limitations:
+- code: MAX_PARAM_LENGTH
+  message: name must be at most 300 characters
+  param: name
+  property: length
+  value_num: 300
+  operator: lte

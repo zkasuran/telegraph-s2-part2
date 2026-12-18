@@ -1,7 +1,7 @@
 // Turns candidates into the answer: verdict first, then the evidence, kept short.
 import { matchNames, lookupIds } from "./match.mjs";
-import { parseRequest } from "./parse.mjs";
-import { tokenize, coreTokens } from "./text.mjs";
+import { parseRequest, looksLikeSentence } from "./parse.mjs";
+import { tokenize, coreTokens, fold } from "./text.mjs";
 
 const STRONG = 0.9;
 const NEAR = 0.85;
@@ -53,7 +53,7 @@ function matchObject(S, c) {
   if (nat && L.code !== "EU") o.country = nat;
   if (e.imo && e.imo[0] && e.t === "v") o.imo = e.imo[0];
   if (c.dob) o.birth_year = c.dob === "match" ? "matches" : "differs";
-  if (c.partial) o.note = "partial name: every word given is in the listed name";
+  if (c.partial) o.note = c.shortened ? "shortened listed name: every word given is in it" : "partial name: every word given is in the listed name";
   return o;
 }
 
@@ -75,7 +75,10 @@ export function screen(S, input) {
   const entityRaw = req.entity;
   const ctx = { years: req.years, country: req.country, entityLike: req.entityLike };
   let cands = [];
-  if (req.address) cands = lookupIds(S, req.address);
+  if (req.address) {
+    cands = lookupIds(S, req.address);
+    if (req.nameRest) cands = cands.concat(matchNames(S, req.nameRest, ctx));
+  }
   else {
     cands = lookupIds(S, entityRaw);
     if (entityRaw) cands = cands.concat(matchNames(S, entityRaw, ctx));
@@ -83,6 +86,12 @@ export function screen(S, input) {
     if (req.first) cands = cands.concat(matchNames(S, req.first, { entityLike: ctx.entityLike }));
     // a listed name can carry its own parenthesis ("RUNNING BROOK, LLC (USA)"): the name as given is tried too
     if (req.whole && req.whole !== entityRaw && /[()]/.test(req.whole)) cands = cands.concat(matchNames(S, req.whole, { entityLike: ctx.entityLike }));
+  }
+  // an IMO number given with the name: a listed vessel of that name with another IMO number is a near name, not the same ship
+  const imoGiven = (/^IMO (\d{7})$/.exec(req.address || "") || [])[1] || "";
+  if (imoGiven) for (const c of cands) {
+    const imos = S.entries[c.entry].imo;
+    if (!c.by && imos && imos.length && !imos.includes(imoGiven)) { c.preScore = c.score; c.score = Math.min(c.score, 0.84); c.imoDiffers = imos[0]; }
   }
   // list scope
   const wanted = req.lists;
@@ -97,14 +106,24 @@ export function screen(S, input) {
   const elsewhere = byEntry(outside).filter((c) => c.score >= NEAR);
 
   const checked = S.lists.filter((L) => !wanted || wanted.has(L.code));
-  const query = entityRaw || String(input.name || input.question || "").trim();
+  let query = entityRaw || String(input.name || input.question || "").trim();
+  if (req.address && req.nameRest) query = (sc[0] && sc[0].by) ? req.address : req.nameRest;
+  // a plain name is shown as the caller wrote it ("S.A. DE C.V." keeps its last full stop)
+  if (!req.address && input.name && !looksLikeSentence(input.name) && fold(String(input.name)) === fold(query)) query = String(input.name).trim();
   const hits = [...strong, ...near];
   const matched = hits.length > 0;
   const best = hits[0] || sc[0] || null;
+  // the best fuzzy score is reported also when nothing reaches the review floor: the closest listed name, however far
+  let bestScore = best ? best.score : 0;
+  if (!best && !req.address && entityRaw) {
+    const loose = matchNames(S, entityRaw, ctx, { floor: 0.4, limit: 80 }).filter(inScope);
+    if (loose.length) bestScore = loose[0].score;
+  }
 
   // a common name is never settled by the name alone
   const qCore = coreTokens(tokenize(query));
   const commonName = matched && qCore.length <= 2 && strong.every((c) => S.entries[c.entry].t === "p" && !c.by) && qCore.every((t) => (S.df.get(t) || 0) >= 120);
+  const imoDiff = sc.some((c) => c.by) ? null : sc.find((c) => c.imoDiffers && (c.preScore || 0) >= NEAR);
   const ctxDiffers = hits.some((c) => c.dob === "mismatch") || sc.some((c) => c.dob === "mismatch" && (c.preScore || 0) >= STRONG);
   let label = "CLEAR";
   if (matched) label = strong.some((c) => c.score >= 0.95 && c.kind !== 5 && !commonName) || strong.some((c) => c.by) ? "BLOCK" : "REVIEW";
@@ -128,14 +147,15 @@ export function screen(S, input) {
     CLEAR: "Action: no sanctions-list hit on these lists; continue your other checks (a list screen is not a legal clearance).",
   };
   const action = label === "BLOCK" ? ACTION.BLOCK : label === "REVIEW" ? (matched ? ACTION.REVIEWHIT : ACTION.REVIEW) : ACTION.CLEAR;
-  const listLine = checked.map(pubString);
+  const listLine = checked.map((L) => L.name);
+  const listDates = checked.map(pubString);
   let answer, brief;
   const top = hits[0];
   if (matched) {
     const te = S.entries[top.entry];
     const tl = S.lists[te.l];
     const progs = (te.pr || []).map(shortProgram).filter(Boolean).slice(0, 3);
-    const via = top.by ? viaWord(0, top.by) : top.exact || top.score >= 0.995 ? "" : top.via === "translit" ? ` (transliterated, score ${top.score.toFixed(2)})` : ` (close spelling, score ${top.score.toFixed(2)})`;
+    const via = top.by ? viaWord(0, top.by) : top.exact || top.score >= 0.995 ? "" : top.via === "translit" ? ` (transliterated, score ${top.score.toFixed(2)})` : top.via === "arabic" ? ` (read from Arabic script, score ${top.score.toFixed(2)})` : ` (close spelling, score ${top.score.toFixed(2)})`;
     const nm = displayName(te);
     const alias = top.by || top.kind === 0 || S.vDisp[top.variant] === nm ? "" : ` via its ${viaWord(top.kind)} "${S.vDisp[top.variant]}"`;
     const head = label === "BLOCK" ? "Listed." : "Possible match, review before acting.";
@@ -150,7 +170,11 @@ export function screen(S, input) {
   } else {
     const scopeNote = wanted ? `the ${joinList(checked.map((L) => L.name))} list${checked.length > 1 ? "s" : ""} you named` : "any list checked";
     let extra = "";
-    if (elsewhere.length) {
+    let lead = `"${query}" was not found on ${scopeNote}.`;
+    if (imoDiff) {
+      const ie = S.entries[imoDiff.entry];
+      lead = `"${query}" is the name of a listed vessel, ${displayName(ie)} (${S.lists[ie.l].name} id ${ie.id}, IMO ${imoDiff.imoDiffers}), but the IMO number given (${imoGiven}) is different, so it is not confirmed to be the same ship.`;
+    } else if (elsewhere.length) {
       const oe = S.entries[elsewhere[0].entry];
       extra = ` It is listed elsewhere: ${displayName(oe)} on ${S.lists[oe.l].name}.`;
     } else if (possible.length) {
@@ -159,9 +183,10 @@ export function screen(S, input) {
         ? ` Partial overlap only: ${displayName(pe)} (${S.lists[pe.l].name}) contains every word given plus other names.`
         : ` Closest listed name: ${displayName(pe)} (${S.lists[pe.l].name}, score ${possible[0].score.toFixed(2)}), not a match.`;
     }
-    answer = `${label === "REVIEW" ? "No confirmed match, review advised." : "No match."} "${query}" was not found on ${scopeNote}.${extra} ${action} Lists checked: ${checked.map(pubShort).join("; ")}.`;
+    answer = `${label === "REVIEW" ? "No confirmed match, review advised." : "No match."} ${lead}${extra} ${action} Lists checked: ${checked.map(pubShort).join("; ")}.`;
     brief = wanted ? `No match on ${checked.map((L) => L.name).join(", ")}`.slice(0, 80) : `No match on ${checked.length} lists`;
-    if (label === "REVIEW" && possible.length) brief = (possible[0].partial ? "No match, partial name overlap to review" : "No match, near name to review").slice(0, 80);
+    if (imoDiff) brief = "Listed vessel name, but the IMO number differs";
+    else if (label === "REVIEW" && possible.length) brief = (possible[0].partial ? "No match, partial name overlap to review" : "No match, near name to review").slice(0, 80);
     if (elsewhere.length) brief = `Not on named lists, listed on ${S.lists[S.entries[elsewhere[0].entry].l].name}`.slice(0, 80);
   }
 
@@ -171,17 +196,39 @@ export function screen(S, input) {
     brief,
     label,
     matched,
-    match_score: Math.round((best ? best.score : 0) * 1000) / 1000,
+    match_score: Math.round(bestScore * 1000) / 1000,
     confidence,
     name: query,
     matches,
   };
   if (poss.length) out.possible_matches = poss;
   out.lists = listLine;
+  out.lists_checked = listDates;
   out.match_count = hits.length;
   if (req.missing && req.missing.length) out.not_checked = req.missing;
   if (elsewhere.length && wanted) out.also_listed = [...new Set(elsewhere.slice(0, 3).map((c) => S.lists[S.entries[c.entry].l].name))];
   out.screened_at = new Date().toISOString().slice(0, 19) + "Z";
   Object.defineProperty(out, "ms", { value: Date.now() - t0, enumerable: false });
   return out;
+}
+
+// The same answer cut down to the Intent's own fields and one short sentence.
+export function compact(out) {
+  const ms = (out.matches || []).map((m) => {
+    const prog = (m.programs || []).length ? `; ${m.programs.join(", ")}` : "";
+    const by = m.matched_by && m.matched_by !== "primary name" ? `; via ${m.matched_by}` : "";
+    return `${m.name} (${m.list}; ${m.type}${prog}; id ${m.id}${by})`;
+  });
+  const poss = out.possible_matches || [];
+  let answer;
+  if (out.matched) {
+    answer = `${out.label === "BLOCK" ? "Listed" : "Possible match"}: "${out.name}" matches ${ms[0]}${ms.length > 1 ? ` and ${ms.length - 1} more listed ${ms.length === 2 ? "entry" : "entries"}` : ""}.`;
+  } else if (poss.length) {
+    answer = `No match: "${out.name}" is not listed. The closest listed name is ${poss[0].name} (${poss[0].list}, score ${poss[0].score}), not a match.`;
+  } else {
+    answer = `No match: "${out.name}" is not on the ${joinList(out.lists)} lists.`;
+  }
+  const o = { name: out.name, matched: out.matched, matches: ms, lists: out.lists, match_score: out.matched || poss.length ? out.match_score : 0, answer };
+  if (poss.length) o.possible_matches = poss.map((p) => `${p.name} (${p.list}; score ${p.score})`);
+  return o;
 }

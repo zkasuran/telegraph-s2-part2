@@ -44,7 +44,8 @@ def main():
     for m in manifest:
         a = (ROOT / "descriptors" / f"{m['slug']}.yaml").read_bytes()
         own = ROOT / "services" / m["slug"] / "public" / "d" / f"{m['slug']}.yaml"
-        path = own if own.exists() else ROOT / "services" / "public" / "d" / f"{m['slug']}.yaml"
+        shared = sorted((ROOT / "services").glob(f"*/public/d/{m['slug']}.yaml"))  # two registrations can read one service folder
+        path = own if own.exists() else (shared[0] if shared else ROOT / "services" / "public" / "d" / f"{m['slug']}.yaml")
         check(f"{path.relative_to(ROOT)} equals descriptors/", a == path.read_bytes())
 
     # 3. the evaluation cards hold no row text and the node-state file matches its parts

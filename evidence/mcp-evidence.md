@@ -16,5 +16,7 @@ One real request per service through Telegraph MCP (`telegraph_ask_miner`, escro
 | 2026-12-18 03:30:24 | wikidata-company-profile | B2B_IDENTITY_ENRICHMENT_GENERAL | Give me the company profile for adyen.com: headquarters, industry and employees. | 0.01 USD | `0x9a7e3ea65824afd7...` | 215 |
 | 2026-12-18 03:30:37 | google-news-headlines | NEWS_SEARCH_GENERAL | What is the latest news on the James Webb Space Telescope? | 0.01 USD | `0xfd86a5b175cb486f...` | 215 |
 | 2026-12-18 03:31:06 | code-review-static-scan | CODE_REVIEW_GENERAL | Review this Python function for bugs: (code in the log) | 0.01 USD | `0x6d29ff9b656d2648...` | 215 |
+| 2026-12-18 15:59:41 | official-sanctions-screen | SANCTIONS_SCREENING_MATCH_GENERAL | Is the carrier Mahan Air on the OFAC SDN list? Screen it before we pay the freight invoice. | 0.01 USD | `0x0848f60bf72822f8...` | 219 |
+| 2026-12-18 16:04:38 | official-sanctions-check | SANCTIONS_SCREENING_MATCH_GENERAL | Is the Russian bank Sberbank on the OFAC SDN list? Screen it before we open the account. | 0.01 USD | `0x2bb1a76c83bf847d...` | 219 |
 
-12 of 13 services answered with a receipt. The full answers, receipts and signal hashes are in [mcp-receipts.json](mcp-receipts.json): each `receipt_hash` is the node's own receipt for the payment (0.01 USD each, 0.12 USD in total).
+14 of 14 services answered with a receipt. The full answers, receipts and signal hashes are in [mcp-receipts.json](mcp-receipts.json): each `receipt_hash` is the node's own receipt for the payment (0.01 USD each, 0.14 USD in total).

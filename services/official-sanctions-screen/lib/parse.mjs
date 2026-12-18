@@ -22,6 +22,16 @@ export function findAddress(text) {
   return m ? `IMO ${m[1]}` : "";
 }
 
+// The text without its wallet addresses and IMO numbers. What is left may be the name of the party: "Silver Cloud (IMO 9562233)".
+export function withoutAddresses(text) {
+  let t = String(text);
+  for (const re of ADDR_RES) t = t.replace(new RegExp(re.source, "g"), " ");
+  t = t.replace(/\bIMO\s*(?:number|no\.?|#)?\s*:?\s*\d{7}\b/gi, " ");
+  t = t.replace(/\b(?:wallet|address|imo)\s*(?:number|no\.?|#)?\s*[:=]\s*/gi, " ");
+  t = t.replace(/[(\[]\s*[)\]]/g, " ").replace(/\s{2,}/g, " ");
+  return t.replace(/^[\s,;:()\[\]-]+|[\s,;:()\[\]-]+$/g, "").trim();
+}
+
 // Trims quotes and closing punctuation, keeping the full stop of an abbreviation such as "Inc.".
 function stripOuter(s) {
   let t = s.replace(/^[\s"“”'‘’`(\[]+/, "").replace(/[\s"“”'‘’`\]]+$/, "");
@@ -173,6 +183,14 @@ export function parseRequest(input, S) {
     if (!entity) entity = properNounPhrase(text) || text.slice(0, 300);
   }
   entity = stripOuter(entity);
+  // a name next to the address or IMO number is screened as well ("Silver Cloud (IMO 9562233)", "Is the vessel Long Xing 627, IMO 9562233, sanctioned?")
+  let nameRest = "";
+  if (addr) {
+    const rest = withoutAddresses(sentence ? text : name || text);
+    const cand = sentence ? (quoted(rest)[0] || viaPatterns(rest)) : rest;
+    const f = fold(cand || "");
+    if (cand && /\p{L}{2}/u.test(cand) && f && !NOT_NAME.has(f) && !LISTWORDS.test(cand) && fold(cand) !== fold(addr)) nameRest = stripContext(stripOuter(cand));
+  }
   // context hidden inside the name: "Ivan Petrov, DOB 1974, Cyprus"
   const years = new Set([...extractYears(both), ...extractYears(dobParam ? `dob ${dobParam}` : "")]);
   let country = "";
@@ -204,5 +222,5 @@ export function parseRequest(input, S) {
   const entityLike = toks.some((t) => LEGAL.has(t) || (GENERIC.has(t) && ["bank", "airlines", "airways", "shipping", "holding", "holdings", "trading", "group", "company"].includes(t)));
   const first = segs.length > 1 ? segs[0] : "";
   const missing = otherLists(both.split(entity).join(" ").split(core).join(" "));
-  return { entity: core, whole, first: first && fold(first).split(" ").length >= 2 && first !== core ? first : "", original: both, years, country, lists, entityLike, address: addr, missing };
+  return { entity: core, nameRest, whole, first: first && fold(first).split(" ").length >= 2 && first !== core ? first : "", original: both, years, country, lists, entityLike, address: addr, missing };
 }

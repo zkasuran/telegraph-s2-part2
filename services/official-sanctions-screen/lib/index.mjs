@@ -114,6 +114,7 @@ export function buildSearch(raw) {
   const tri = new Map();
   const vocabTri = new Array(vocab.length);
   const skelMap = new Map();
+  const skelShort = new Map(); // three-letter words, for names written in Arabic script
   for (let i = 0; i < vocab.length; i++) {
     const t = vocab[i];
     if (/^\d+$/.test(t)) continue;
@@ -121,7 +122,8 @@ export function buildSearch(raw) {
     vocabTri[i] = g.size;
     for (const x of g) { let a = tri.get(x); if (!a) { a = []; tri.set(x, a); } a.push(i); }
     if (t.length >= 4) { const s = skeleton(t); let a = skelMap.get(s); if (!a) { a = []; skelMap.set(s, a); } a.push(i); }
+    else if (t.length === 3 && /^[a-z]+$/.test(t)) { const s = skeleton(t); let a = skelShort.get(s); if (!a) { a = []; skelShort.set(s, a); } a.push(i); }
   }
 
-  return { lists, entries, vEntry, vKind, vCore, vAll, vDisp, postings, df, weight, vocab, tri, vocabTri, skelMap, addrMap, imoMap, idMap, dobYears, ctry, countryWords, countryPhrases, built_at: raw.built_at };
+  return { lists, entries, vEntry, vKind, vCore, vAll, vDisp, postings, df, weight, vocab, tri, vocabTri, skelMap, skelShort, addrMap, imoMap, idMap, dobYears, ctry, countryWords, countryPhrases, built_at: raw.built_at };
 }

@@ -67,6 +67,7 @@ export function revive(p) {
   const tri = new Map();
   const vocabTri = new Array(vocab.length);
   const skelMap = new Map();
+  const skelShort = new Map();
   const triLists = new Map();
   for (let i = 0; i < vocab.length; i++) {
     const t = vocab[i];
@@ -75,12 +76,13 @@ export function revive(p) {
     vocabTri[i] = g.size;
     for (const x of g) { let a = triLists.get(x); if (!a) { a = []; triLists.set(x, a); } a.push(i); }
     if (t.length >= 4) { const s = skeleton(t); let a = skelMap.get(s); if (!a) { a = []; skelMap.set(s, a); } a.push(i); }
+    else if (t.length === 3 && /^[a-z]+$/.test(t)) { const s = skeleton(t); let a = skelShort.get(s); if (!a) { a = []; skelShort.set(s, a); } a.push(i); }
   }
   for (const [k, a] of triLists) tri.set(k, a);
   const countryWords = new Set(p.countryWords);
   const weight = makeWeight(entries.length, df, countryWords);
   return {
-    lists: p.lists, entries, vEntry: Int32Array.from(p.vEntry), vKind: Uint8Array.from(p.vKind), vCore, vAll, vDisp: dispProxy, postings, df, weight, vocab, tri, vocabTri, skelMap,
+    lists: p.lists, entries, vEntry: Int32Array.from(p.vEntry), vKind: Uint8Array.from(p.vKind), vCore, vAll, vDisp: dispProxy, postings, df, weight, vocab, tri, vocabTri, skelMap, skelShort,
     addrMap: new Map(p.addr), imoMap: new Map(p.imo), idMap: new Map(p.idn),
     dobYears: p.dob.map((a) => new Set(a || [])), ctry: p.ctry.map((a) => new Set(a || [])), countryWords, countryPhrases: new Set(p.countryPhrases), built_at: p.built_at,
   };

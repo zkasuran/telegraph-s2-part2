@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily refresh of the sanctions miner: re-reads the official lists, rebuilds the index, tests it and deploys only when a list changed.
+"""Hourly refresh of the sanctions miner: re-reads the official lists, rebuilds the index, tests it and deploys only when a list changed.
 
   refresh.py            refresh now
   refresh.py --force    rebuild and deploy even when no list changed
@@ -8,7 +8,7 @@
 Steps: download each list (a failed download keeps the last good file and says so), build data/index.next.json.gz, compare with the deployed build,
 stop when nothing changed, run the checks (list sizes, parse tests, known names, fresh-input run), copy the index into app/, deploy to Vercel,
 check the live service and put the previous deployment back if the live check fails. The EU list stays the last public file (see build_index.py)."""
-import argparse, hashlib, json, os, re, shutil, subprocess, sys, urllib.request
+import argparse, hashlib, json, os, re, shutil, subprocess, sys, urllib.error, urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -41,21 +41,37 @@ def get(url, timeout=40):
 def download_all():
     RAW.mkdir(parents=True, exist_ok=True)
     stale = []
+    etag_file = STATE / "etags.json"
+    tags = json.loads(etag_file.read_text()) if etag_file.exists() else {}
     for code, (fn, url) in bi.SOURCES.items():
         dst = RAW / fn
         tmp = dst.with_suffix(dst.suffix + ".part")
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": bi.UA})
-            with urllib.request.urlopen(req, timeout=240) as resp, open(tmp, "wb") as f:
+            headers = {"User-Agent": bi.UA}
+            t = tags.get(code) or {}
+            if dst.exists() and t.get("etag"):
+                headers["If-None-Match"] = t["etag"]
+            if dst.exists() and t.get("last_modified"):
+                headers["If-Modified-Since"] = t["last_modified"]
+            req = urllib.request.Request(url, headers=headers)
+            try:
+                resp = urllib.request.urlopen(req, timeout=240)
+            except urllib.error.HTTPError as e:
+                if e.code == 304:
+                    continue  # the publisher says the file has not changed
+                raise
+            with resp, open(tmp, "wb") as f:
                 f.write(resp.read())
             head = tmp.read_bytes()[:200].lstrip()
             if not head.startswith(b"<?xml") or tmp.stat().st_size < 100_000:
                 raise RuntimeError("not an XML list")
             tmp.replace(dst)
+            tags[code] = {"etag": resp.headers.get("ETag"), "last_modified": resp.headers.get("Last-Modified")}
         except Exception as e:  # noqa: BLE001
             tmp.unlink(missing_ok=True)
             stale.append(code)
             log(f"WARNING {code}: download failed ({str(e)[:90]}), keeping the last good file")
+    etag_file.write_text(json.dumps(tags, indent=1))
     return stale
 
 
@@ -101,7 +117,7 @@ def main():
     try:
         shutil.copyfile(nxt, data / "index.json.gz")
         run([str(Path(NODE)), "prepare_index.mjs"], cwd=APP, timeout=300)
-        run([str(Path(NODE)), "--test", "test/"], cwd=APP, timeout=600)
+        run([str(Path(NODE)), "--test", *sorted(str(f.relative_to(APP)) for f in (APP / "test").glob("*.test.mjs"))], cwd=APP, timeout=600)
         r = run([str(Path(NODE)), "test/regress.mjs"], cwd=APP, timeout=600, check=False)
         log("regression: " + " | ".join(r.stdout.strip().splitlines()[-2:]))
         if r.returncode:

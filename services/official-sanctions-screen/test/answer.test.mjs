@@ -1,4 +1,4 @@
-// The shape and the decisions of an answer. Run: node --test test/
+// The shape and the decisions of an answer. Run: node --test test/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readIndex, buildSearch } from "../lib/index.mjs";

@@ -1,5 +1,6 @@
 // Name matching against the sanctions index.
-import { tokenize, coreTokens, tokSim, trigrams, skeleton, translit, hasNonLatinLetters, fold, legalForms, stripTitles } from "./text.mjs";
+import { tokenize, coreTokens, tokSim, trigrams, skeleton, translit, hasNonLatinLetters, fold, legalForms, stripTitles, stripVesselPrefix, osa } from "./text.mjs";
+import { isRough, roughCandidates, roughTokens } from "./arabic.mjs";
 
 const FUZZY_CACHE = new Map();
 
@@ -8,6 +9,13 @@ function fuzzyTokens(S, q) {
   const hit = FUZZY_CACHE.get(q);
   if (hit) return hit;
   const out = new Map();
+  if (isRough(q)) {
+    // a word written in Arabic script: every listed word with the same consonants
+    for (const sk of roughCandidates(q)) for (const vi of [...(S.skelMap.get(sk) || []), ...(S.skelShort.get(sk) || [])]) out.set(S.vocab[vi], 0.88);
+    if (FUZZY_CACHE.size > 20000) FUZZY_CACHE.clear();
+    FUZZY_CACHE.set(q, out);
+    return out;
+  }
   if (S.postings.has(q)) out.set(q, 1);
   if (!/^\d+$/.test(q) && q.length >= 3) {
     const g = trigrams(q);
@@ -44,7 +52,7 @@ function sim(a, b) {
   const k = a + "|" + b;
   let v = tokSimMemo.get(k);
   if (v === undefined) {
-    v = tokSim(a, b);
+    v = isRough(a) ? (roughCandidates(a).includes(skeleton(b)) ? 0.88 : 0) : tokSim(a, b);
     if (tokSimMemo.size > 200000) tokSimMemo.clear();
     tokSimMemo.set(k, v);
   }
@@ -52,8 +60,21 @@ function sim(a, b) {
 }
 
 // Weighted alignment of query tokens against candidate tokens.
+const ROUGH_W = new Map();
+// How rare the word behind a rough token is: the median weight of the listed words it can stand for.
+function roughWeight(S, q) {
+  let w = ROUGH_W.get(q);
+  if (w === undefined) {
+    const ws = Array.from(fuzzyTokens(S, q).keys()).slice(0, 60).map((t) => S.weight(t)).sort((a, b) => a - b);
+    w = ws.length ? ws[Math.floor(ws.length / 2)] : 0.5;
+    if (ROUGH_W.size > 20000) ROUGH_W.clear();
+    ROUGH_W.set(q, w);
+  }
+  return w;
+}
+
 export function align(S, qTok, vTok) {
-  const qw = qTok.map((t) => S.weight(t));
+  const qw = qTok.map((t) => (isRough(t) ? roughWeight(S, t) : S.weight(t)));
   const vw = vTok.map((t) => S.weight(t));
   const pairs = [];
   for (let i = 0; i < qTok.length; i++) for (let j = 0; j < vTok.length; j++) {
@@ -83,8 +104,17 @@ export function align(S, qTok, vTok) {
   let minHigh = 1;
   for (let i = 0; i < qTok.length; i++) if (qw[i] >= 0.3) minHigh = Math.min(minHigh, simQ[i]);
   const allEqual = qTok.length === vTok.length && simQ.every((s) => s === 1);
+  // the same name with one letter wrong in one word: every other word is the listed word, the one word differs by a single edit
+  let oneTypo = false;
+  if (qTok.length >= 2 && qTok.length === vTok.length) {
+    let bad = -1, nbad = 0;
+    for (let i = 0; i < qTok.length; i++) if (simQ[i] < 0.97) { nbad++; bad = i; }
+    if (nbad === 1 && simQ[bad] > 0 && qTok[bad].length >= 4 && !isRough(qTok[bad])) oneTypo = osa(qTok[bad], vTok[usedQ[bad]]) === 1;
+  }
+  let exactW = 0;
+  for (let i = 0; i < qTok.length; i++) if (simQ[i] >= 0.97) exactW += qw[i];
   const extra = vTok.filter((_, j) => simV[j] === 0 && !(PATRO.test(vTok[j]) && vTok[j].length > 6)).length;
-  return { F, covQ, covV, minHigh, allEqual, r, extra, nq: qTok.length, nv: vTok.length, simQ };
+  return { F, covQ, covV, minHigh, allEqual, oneTypo, exactW, r, extra, uV, mV, qW: tq, nq: qTok.length, nv: vTok.length, simQ };
 }
 
 const LIST_ORDER = { OFAC_SDN: 0, UN: 1, UK: 2, EU: 3, OFAC_CONS: 4, CA: 5 };
@@ -103,10 +133,11 @@ function repairVariants(S, toks) {
   let sc = false;
   const split = [];
   for (const t of toks) {
-    if (t.length >= 8 && !S.postings.has(t) && /^[a-z]+$/.test(t)) {
+    if (t.length >= 7 && !S.postings.has(t) && /^[a-z]+$/.test(t)) {
       let best = null;
-      for (let k = 3; k <= t.length - 3; k++) {
+      for (let k = 2; k <= t.length - 3; k++) {
         const x = t.slice(0, k), y = t.slice(k);
+        if (k === 2 && x !== "al" && x !== "el") continue;
         if (S.postings.has(x) && S.postings.has(y)) { const sc2 = Math.min(x.length, y.length); if (!best || sc2 > best[2]) best = [x, y, sc2]; }
       }
       if (best) { split.push(best[0], best[1]); sc = true; continue; }
@@ -125,9 +156,23 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
   if (toks.length) variants.push({ tok: toks, via: "name" });
   const bare = stripTitles(toks);
   if (bare.length !== toks.length) variants.push({ tok: bare, via: "name" });
+  const hull = stripVesselPrefix(bare);
+  if (hull.length !== bare.length) variants.push({ tok: hull, via: "name" });
   if (hasNonLatinLetters(raw)) {
     const tr = tokenize(translit(raw));
     if (tr.length) variants.push({ tok: tr, via: "translit" });
+  }
+  const arabic = roughTokens(toks);
+  if (arabic) {
+    variants.push({ tok: arabic.tokens, via: "arabic", info: arabic.info });
+    // "Nasr Allah" and "Nasrallah", "Abd al-Rahman" and "Abdulrahman": a word with the article is also tried joined to the word before it
+    const merged = [];
+    let any = false;
+    for (const t of toks) {
+      if (merged.length && t.length >= 4 && t.startsWith("ال") && /[\u0600-\u06ff]/.test(merged[merged.length - 1])) { merged[merged.length - 1] += t; any = true; }
+      else merged.push(t);
+    }
+    if (any) { const mr = roughTokens(merged); if (mr) variants.push({ tok: mr.tokens, via: "arabic", info: mr.info }); }
   }
   for (const rv of repairVariants(S, toks)) variants.push({ tok: rv, via: "repair" });
   const best = new Map(); // entry -> candidate
@@ -152,19 +197,29 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
       const al = align(S, qCore, S.vCore[v]);
       let score = al.F;
       if (qv.via === "translit") score = Math.min(score, 0.96);
-      if (qv.via === "repair") score = Math.min(score, 0.84);
+      // consonants alone: a match for review when the words carry enough of them, a near name otherwise
+      if (qv.via === "arabic") score = Math.min(score, qv.info >= 7 ? 0.88 : 0.84);
+      // a repaired spelling that lines up word for word with a listed name is as good as the listed spelling; anything less stays a near name
+      if (qv.via === "repair") score = Math.min(score, al.allEqual ? 0.95 : 0.84);
       // a single query word only identifies a listing that is that one word (or a name with only generic extras)
       if (qCore.length === 1 && S.vCore[v].length > 1 && al.nv > 1 && score < 0.99) score = Math.min(score, 0.8);
       const qf = qForms, vf = legalForms(S.vAll[v]);
       if (qf.size && vf.size && ![...qf].some((x) => vf.has(x))) score = Math.min(score - 0.06, 0.88);
       if (al.minHigh < 0.84 && score > 0.84) score = 0.84;
+      // one wrong letter in a name that is otherwise the listed name: a near match for review
+      // (the words that are right must be rare ones: "Ming Chen" is not a near match of "Ting Chen")
+      if (al.oneTypo && al.exactW >= 0.8 && qv.via === "name" && score < 0.86 && score >= 0.6) score = 0.86;
       // an initial in place of a given name identifies nobody: review, never a certain match
       const initialUsed = qCore.some((x) => x.length === 1 && !S.vCore[v].includes(x));
       if (initialUsed && score > 0.88) { score = 0.88; }
       // every word of a two-word or longer query is in a longer listed name: not a match, but a person should look
-      let partial = false;
-      if (qCore.length >= 2 && al.covQ >= 0.95 && al.minHigh >= 0.92 && al.extra >= 1 && al.extra <= 2 && (kind === 0 || kind === 1 || kind === 4) && score < 0.72) {
+      let partial = false, shortened = false;
+      if (qv.via !== "repair" && qCore.length >= 2 && al.covQ >= 0.95 && al.minHigh >= 0.92 && al.extra >= 1 && al.extra <= 2 && (kind === 0 || kind === 1 || kind === 4) && score < 0.72) {
         score = 0.78 - 0.03 * al.extra; partial = true;
+      }
+      // a shortened listed name: every word given is in the listed name, the words given are rare ones and the listed name adds only a few more
+      if (qv.via !== "repair" && qCore.length >= 2 && al.covQ >= 0.97 && al.minHigh >= 0.95 && al.qW >= 1.3 && al.extra >= 1 && al.extra <= 3 && al.uV <= 2.2 && (kind === 0 || kind === 1 || kind === 4) && score < 0.86) {
+        score = 0.86; partial = true; shortened = true;
       }
       const full = tokenize(raw).join(" ") === S.vAll[v].join(" ") || (qv.tok.join(" ") === S.vAll[v].join(" "));
       if (full && kind !== 2 && kind !== 5) score = 1;
@@ -178,7 +233,7 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
       if (kind === 5) { score = Math.min(score, 0.93); note = "given and family name only"; }
       const cur = best.get(e);
       if (!cur || score > cur.score || (score === cur.score && kind < cur.kind)) {
-        best.set(e, { entry: e, score, kind, variant: v, via: qv.via, exact: full || al.allEqual, covQ: al.covQ, covV: al.covV, nq: al.nq, nv: al.nv, note, partial, extra: al.extra });
+        best.set(e, { entry: e, score, kind, variant: v, via: qv.via, oneTypo: al.oneTypo, exactW: al.exactW, exact: full || al.allEqual, covQ: al.covQ, covV: al.covV, nq: al.nq, nv: al.nv, note, partial, shortened, extra: al.extra });
       }
     }
   }
@@ -201,7 +256,7 @@ export function matchNames(S, text, ctx = {}, opts = {}) {
     c.type = e.t;
   }
   if (ctx.entityLike) for (const c of out) if (c.type === "p") c.score = Math.max(0, c.score - 0.08); else if (c.type === "v" || c.type === "a") c.score = Math.max(0, c.score - 0.12);
-  out = out.filter((c) => c.score >= 0.62);
+  out = out.filter((c) => c.score >= (opts.floor ?? 0.62));
   out.sort((a, b) => b.score - a.score || (a.kind === 0 ? 0 : 1) - (b.kind === 0 ? 0 : 1) || LIST_ORDER[S.lists[S.entries[a.entry].l].code] - LIST_ORDER[S.lists[S.entries[b.entry].l].code]);
   return out;
 }

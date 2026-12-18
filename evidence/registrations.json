@@ -13,9 +13,9 @@
   "tx": "0x03a1a9b4ff012548dc97b1088a2e7958c3035c9f292fa79b732e40682847b03f",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/pubmed-paper-search.yaml",
-  "scored_epoch": 218,
-  "rank": 7,
-  "score": 0.9906
+  "scored_epoch": 219,
+  "rank": 2,
+  "score": 0.9949
  },
  {
   "id": 6364,
@@ -31,9 +31,9 @@
   "tx": "0xa3499c3bb9182f545ba4022493b2933d35a8794c0baaa3ca30e12995ccdcb318",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/arxiv-preprint-search.yaml",
-  "scored_epoch": 218,
-  "rank": 22,
-  "score": 0.5742
+  "scored_epoch": 219,
+  "rank": 6,
+  "score": 0.9905
  },
  {
   "id": 6365,
@@ -49,9 +49,9 @@
   "tx": "0x0ebae2a1135a6a91842c7bf36a40baf1f01e9fe3be8dde30f3b2699912834dc2",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/clinical-trials-research.yaml",
-  "scored_epoch": 217,
-  "rank": 1,
-  "score": 0.997
+  "scored_epoch": 219,
+  "rank": 2,
+  "score": 0.9993
  },
  {
   "id": 6366,
@@ -67,9 +67,9 @@
   "tx": "0x74aea3a9a5056ab4f89a52531aed5ce342c26a3929e70adfee78b8195b953086",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/fda-drug-research.yaml",
-  "scored_epoch": 217,
-  "rank": 4,
-  "score": 0.9916
+  "scored_epoch": 219,
+  "rank": 1,
+  "score": 0.9994
  },
  {
   "id": 6367,
@@ -85,9 +85,9 @@
   "tx": "0x4aacee097eee0d3a09848ad72c7cc81ee1b102c6df6a0861fc9f9cd0a6e0a246",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/wikipedia-fact-check.yaml",
-  "scored_epoch": 217,
-  "rank": 2,
-  "score": 0.8583
+  "scored_epoch": 219,
+  "rank": 9,
+  "score": 0.0384
  },
  {
   "id": 6368,
@@ -103,9 +103,9 @@
   "tx": "0xe24e87b8eb106bd9865a1e82e5013181ff8fee7f6a25ef1dc3174c418604550f",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/pubmed-fact-check.yaml",
-  "scored_epoch": 217,
-  "rank": 1,
-  "score": 0.8974
+  "scored_epoch": 219,
+  "rank": 14,
+  "score": 0.0259
  },
  {
   "id": 6369,
@@ -121,9 +121,9 @@
   "tx": "0x34c4dab71a737ba3781002a07133ee96e1bec1b79c7747061a03edaf18b23f4a",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/wikipedia-question-answering.yaml",
-  "scored_epoch": 218,
-  "rank": 10,
-  "score": 0.0008
+  "scored_epoch": 219,
+  "rank": 1,
+  "score": 0.9933
  },
  {
   "id": 6370,
@@ -139,9 +139,9 @@
   "tx": "0xa9d35b292f814cf4532419efdf6c6c23bb667deea12b9a4d3d0f92d7c25ca13f",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/european-company-registers.yaml",
-  "scored_epoch": 217,
-  "rank": 6,
-  "score": 0.9993
+  "scored_epoch": 219,
+  "rank": 7,
+  "score": 0.9999
  },
  {
   "id": 6371,
@@ -157,9 +157,9 @@
   "tx": "0x4ca5baea8e5daf3206a2c5701d4c7182b4d143779dc5843ebcc0f59cdf4204e9",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/wikidata-company-profile.yaml",
-  "scored_epoch": 218,
-  "rank": 5,
-  "score": 0.9918
+  "scored_epoch": 219,
+  "rank": 11,
+  "score": 0.6612
  },
  {
   "id": 6372,
@@ -175,9 +175,9 @@
   "tx": "0x008693c1abdb5c5832115a160cb6ab79188dfb4d6592e37e5b728e604dd9fe51",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/google-news-headlines.yaml",
-  "scored_epoch": 218,
+  "scored_epoch": 219,
   "rank": 5,
-  "score": 0.0217
+  "score": 0.3046
  },
  {
   "id": 6373,
@@ -193,9 +193,9 @@
   "tx": "0xed2122334dad1dc684f5dd527214628cf0504ad1ee2a70cd9da576dd3c7f8d61",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/who-health-statistics-research.yaml",
-  "scored_epoch": 217,
-  "rank": 8,
-  "score": 0.9713
+  "scored_epoch": 219,
+  "rank": 18,
+  "score": 0.9759
  },
  {
   "id": 6374,
@@ -211,24 +211,42 @@
   "tx": "0xe4f8bb37dea9ab125c9edeba7b419743fe5f159454192c61c10699eb59c0b447",
   "update_txs": [],
   "url": "https://telegraph-answers-p2.vercel.app/d/code-review-static-scan.yaml",
-  "scored_epoch": 218,
-  "rank": 2,
+  "scored_epoch": 219,
+  "rank": 3,
   "score": 1
  },
  {
   "id": 6481,
   "slug": "official-sanctions-screen",
   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
-  "status": "pending",
-  "state": "queued",
-  "passed": null,
-  "graded": null,
-  "decided": null,
+  "status": "active",
+  "state": "approved",
+  "passed": 4,
+  "graded": 5,
+  "decided": "2026-12-18T15:58:09Z",
   "registered": "2026-12-18T11:20:00Z",
-  "yaml_hash": "7497e8993f228fa62ac6df2e0dd217f4e0b84b477af71fafd91b30f7d3db2aba",
+  "yaml_hash": "cc9d9e215742e5bd620aec632c8db2ed06e53cfa59cb46e186b18ec1fd327897",
   "tx": "0x1f6a554ed05fa0314775ab30d2ba6464bb3906edc4b9e9b0f858fa716ec1e7f8",
   "update_txs": [],
   "url": "https://official-sanctions-screen.vercel.app/d/official-sanctions-screen.yaml",
+  "scored_epoch": null,
+  "rank": null,
+  "score": null
+ },
+ {
+  "id": 6482,
+  "slug": "official-sanctions-check",
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "status": "active",
+  "state": "approved",
+  "passed": 5,
+  "graded": 5,
+  "decided": "2026-12-18T15:59:30Z",
+  "registered": "2026-12-18T13:47:13Z",
+  "yaml_hash": "34b299ab2f41df22b7f3b509c810fc741b9151a1f05596d421f71705cb162bea",
+  "tx": "0x6337f7e1168245a5c2aa240920815beced2b84b9f56e22dee22797a4e2a9a42d",
+  "update_txs": [],
+  "url": "https://official-sanctions-screen.vercel.app/d/official-sanctions-check.yaml",
   "scored_epoch": null,
   "rank": null,
   "score": null

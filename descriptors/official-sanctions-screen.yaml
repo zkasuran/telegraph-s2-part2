@@ -6,12 +6,13 @@ name: Official sanctions lists screen (OFAC, UN, UK, Canada, EU)
 description: 'Screens a person, company, vessel, aircraft or crypto wallet against sanctions lists read from their publishers: the US Treasury
   OFAC SDN list and OFAC non-SDN consolidated lists, the UN Security Council Consolidated List, the UK Sanctions List (FCDO), Canada''s SEMA and
   JVCFOA list and the EU consolidated list (the last public file, published 2026-10-23, because the EU download now needs an EU Login). About
-  39,500 entries and 100,000 names, re-read every day. Names are compared word by word after removing accents, punctuation and legal forms, so
-  "Vladimir Putin" matches "PUTIN, Vladimir Vladimirovich", "Bashar Al Asad" matches "AL-ASSAD, Bashar" and a Cyrillic name matches its Latin
-  listing. Aliases, original-script names, spelling variants and a family name with only the first given name are matched. Weak aliases and look-alike
-  names are returned as possible matches, never as matches. Wallet addresses, IMO numbers and ID numbers are matched exactly. The request can
-  name lists ("on the OFAC SDN list") and the answer then covers those lists. Every answer gives the verdict first, then the listed entries (list,
-  id, programs, matched name), the lists checked with their publication dates and the best match score. Name matching is not identity confirmation.'
+  39,500 entries and 111,000 names, re-read every hour. Names are compared word by word after removing accents, punctuation and legal forms, so
+  "Vladimir Putin" matches "PUTIN, Vladimir Vladimirovich", "Bashar Al Asad" matches "AL-ASSAD, Bashar", "M/T Long Xing 627" matches the vessel
+  LONG XING 627 and a Cyrillic or Arabic-script name matches its Latin listing. Aliases, original-script names, spelling variants and a family
+  name with only the first given name are matched. A weak alias written exactly is a match for review; look-alike names are returned as possible
+  matches and not as matches. Wallet addresses, IMO numbers and ID numbers are matched exactly. The request can name lists ("on the OFAC SDN list")
+  and the answer then covers those lists. Name matching is not identity confirmation. Every answer gives the verdict first, then the listed entries
+  (list, id, programs, matched name), the lists checked (plain names, with their publication dates in lists_checked) and the best match score.'
 base_url: https://official-sanctions-screen.vercel.app
 auth:
   type: none
@@ -84,7 +85,7 @@ output_schema:
   properties:
     answer:
       type: string
-      description: The verdict first (Listed, Possible match or No match), then the entries and the lists checked with their dates.
+      description: The verdict first (Listed, Possible match or No match), then the entries and what to do.
     brief:
       type: string
       maxLength: 80
@@ -99,7 +100,7 @@ output_schema:
       description: Whether the name matched an entry on a sanctions list.
     match_score:
       type: number
-      description: Best name-match score, 0 to 1.
+      description: Best name-match score, 0 to 1, also for a name that is not listed.
     confidence:
       type: number
     name:
@@ -107,7 +108,7 @@ output_schema:
       description: The name or address screened.
     matches:
       type: array
-      description: Matching entries, best first (at most 5).
+      description: Matching entries, best first (at most 4).
       items:
         type: object
         properties:
@@ -134,7 +135,12 @@ output_schema:
       type: array
       items:
         type: string
-      description: Lists checked, each with its publication date.
+      description: Lists checked, by name (OFAC SDN, UN Security Council and so on).
+    lists_checked:
+      type: array
+      items:
+        type: string
+      description: The same lists, each with its publication date.
     match_count:
       type: integer
     screened_at:
@@ -144,26 +150,6 @@ output_schema:
   - matched
   - name
   - lists
-intent_mapping:
-  SANCTIONS_SCREENING_MATCH_GENERAL:
-    endpoint: /screen
-    input:
-      name:
-        from: name
-        how: The person, company, vessel or wallet address to screen, exactly as given. Put the user's whole request in question.
-    output:
-      name:
-        path: name
-      matched:
-        path: matched
-      matches:
-        path: matches
-        how: Copy every item whole, as written.
-      lists:
-        path: lists
-      match_score:
-        path: match_score
-        unit: fraction (0-1)
 semantics:
   signal_mapping:
     label_field: label

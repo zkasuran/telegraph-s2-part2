@@ -363,6 +363,41 @@ def parse_uk(path):
 
 
 # ---------------------------------------------------------------- Canada
+CA_LABEL = re.compile(r"\b(?:Belarusian|Belarussian|Russian|Ukrainian|Persian|Farsi|Arabic|Chinese|Korean|Burmese|Hebrew|Georgian|Armenian|Turkish|Latin|Cyrillic)\b[\s\u00a0]*:", re.I)
+HAS_LATIN = re.compile(r"[A-Za-z]")
+HAS_LETTER = re.compile(r"[^\W\d_]", re.U)
+
+
+def ca_alias_pieces(text, entity_like):
+    """Canada writes the aliases of a listing as one string: several names separated by commas, semicolons, slashes or "or", sometimes
+    labelled "Belarusian:" or "Russian:". Returns (alias, kind) pairs: a name of two words or more is a strong alias, a single word is kept
+    only for an entity, a name in another script is an original-script name."""
+    t = clean((text or "").replace("\u00a0", " "))
+    if not t:
+        return []
+    t = CA_LABEL.sub(";", t)
+    parts = [clean(x).strip(" .\"'«»") for x in re.split(r"\s*;\s*|\s*,\s*|\s+or\s+|\s*/\s*", t)]
+    parts = [x for x in parts if x and HAS_LETTER.search(x)]
+    out = []
+    for x in parts:
+        variants = [x]
+        if "(" in x and ")" in x:
+            variants.append(clean(re.sub(r"\([^)]*\)", " ", x)))
+        for v in variants:
+            v = v.strip(" .\"'«»")
+            if not v or not HAS_LETTER.search(v):
+                continue
+            words = len(v.split())
+            if not HAS_LATIN.search(v):
+                if len(re.findall(r"[^\W\d_]", v)) >= 4:
+                    out.append((v, "o"))
+            elif words >= 2:
+                out.append((v, "s"))
+            elif entity_like and len(v) >= 4:
+                out.append((v, "w"))
+    return out
+
+
 def parse_ca(path):
     out = []
     root = ET.parse(path).getroot()
@@ -379,9 +414,13 @@ def parse_ca(path):
         dob = ""
         ship = ""
         imo = ""
+        alias_text = []
         for c in r:
             tag = strip_ns(c.tag)
             v = clean(c.text)
+            if tag.startswith("Aliases"):
+                alias_text.append(c.text or "")
+                continue
             if tag.startswith("LastName"):
                 last = v
             elif tag.startswith("GivenName"):
@@ -414,6 +453,10 @@ def parse_ca(path):
             ent["dob"] = [dob]
         if imo:
             ent["imo"] = re.findall(r"\d{7}", imo)
+        for at in alias_text:
+            for piece, kind in ca_alias_pieces(at, typ == "e"):
+                if piece.lower() != name.lower():
+                    add_alias(ent["al"], piece, kind)
         out.append(ent)
     return out, latest, len(out)
 

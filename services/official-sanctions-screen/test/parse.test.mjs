@@ -1,4 +1,4 @@
-// Request parsing: the name to screen is found in bare names and in sentences. Run: node --test test/
+// Request parsing: the name to screen is found in bare names and in sentences. Run: node --test test/*.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readIndex, buildSearch } from "../lib/index.mjs";

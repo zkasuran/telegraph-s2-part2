@@ -1,5 +1,5 @@
 import { loadSearch } from "../lib/load.mjs";
-import { screen } from "../lib/answer.mjs";
+import { screen, compact } from "../lib/answer.mjs";
 
 export const config = { maxDuration: 30 };
 
@@ -43,7 +43,7 @@ export default async function handler(req, res) {
       out = { ok: true, service: "official-sanctions-screen", index_built: S.built_at, entries: S.entries.length, lists: S.lists.map((L) => ({ list: L.name, published: L.published, records: L.records })) };
     } else if (route === "lists") {
       out = { lists: S.lists.map((L) => ({ code: L.code, list: L.name, full_name: L.full, authority: L.authority, published: L.published, records: L.records, source: L.url, licence: L.licence, ...(L.note ? { note: L.note } : {}) })) };
-    } else if (route === "screen") {
+    } else if (route === "screen" || route === "compact") {
       const q = Object.fromEntries(url.searchParams.entries());
       const body = req.method === "POST" ? await readBody(req) : {};
       const src = { ...q, ...body };
@@ -55,12 +55,14 @@ export default async function handler(req, res) {
       };
       if (!input.name && !input.question) {
         out = { answer: "No name was given. Send name=<person, company, vessel or wallet address>.", brief: "No name given", label: "REVIEW", matched: false, match_score: 0, confidence: 0, name: "", matches: [], lists: [] };
+        if (route === "compact") out = compact(out);
       } else {
         out = screen(S, input);
+        if (route === "compact") out = compact(out);
       }
       console.log(JSON.stringify({ route, m: req.method, ms: Date.now() - t0, name: (input.name || "").slice(0, 120), q: (input.question || "").slice(0, 160), label: out.label, matched: out.matched, score: out.match_score, n: out.matches?.length, ua: String(req.headers["user-agent"] || "").slice(0, 40) }));
     } else {
-      out = { error: "unknown_route", routes: ["/screen", "/lists", "/health"] };
+      out = { error: "unknown_route", routes: ["/screen", "/compact", "/lists", "/health"] };
     }
   } catch (e) {
     out = { answer: "The screening service could not complete this request.", brief: "Service error", label: "REVIEW", matched: false, match_score: 0, confidence: 0, error: String(e?.message || e).slice(0, 160) };

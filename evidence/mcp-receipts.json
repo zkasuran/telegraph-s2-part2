@@ -893,5 +893,210 @@
     "timestamp": 1797564680
    }
   }
+ },
+ {
+  "at": "2026-12-18T15:59:41Z",
+  "slug": "official-sanctions-screen",
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "request": "Is the carrier Mahan Air on the OFAC SDN list? Screen it before we pay the freight invoice.",
+  "result": {
+   "answer": {
+    "name": "Mahan Air",
+    "matched": true,
+    "matches": [
+     "MAHAN AIR",
+     "Mahan Air",
+     "Mahan Air"
+    ],
+    "lists": [
+     "OFAC SDN",
+     "OFAC non-SDN",
+     "UN Security Council",
+     "UK Sanctions List",
+     "Canada SEMA",
+     "EU consolidated"
+    ],
+    "match_score": 1
+   },
+   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "miner": "Official sanctions lists screen (OFAC, UN, UK, Canada, EU) (id 6481)",
+   "result_shape": "intent",
+   "field_status": {
+    "name": "ok",
+    "matched": "ok",
+    "matches": "ok",
+    "lists": "ok",
+    "match_score": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "official-sanctions-screen",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x0848f60bf72822f8f7b4da091ededcc6d977a25a9b2b8cad8a17098180484445",
+     "signal_hash": "0xeefaae3e5ba14c6506ed62517eab285f83d1b6063be2c1486bff52e98bfe8b86",
+     "raw_result": {
+      "answer": "Listed. \"Mahan Air\" matches MAHAN AIR (entity, OFAC SDN id 12927, programs NPWMD, IFSR, SDGT). Matched on OFAC SDN, Canada SEMA and EU consolidated (3 entries). Action: do not proceed; escalate to compliance and check the official entry before any payment or onboarding. Lists checked: OFAC SDN 2026-12-17; OFAC non-SDN 2026-11-04; UN Security Council 2026-12-18; UK Sanctions List 2026-12-17; Canada SEMA 2026-12-08; EU consolidated 2026-10-23.",
+      "brief": "Match: OFAC SDN, Canada SEMA, EU consolidated",
+      "confidence": 0.99,
+      "label": "BLOCK",
+      "lists": [
+       "OFAC SDN",
+       "OFAC non-SDN",
+       "UN Security Council",
+       "UK Sanctions List",
+       "Canada SEMA",
+       "EU consolidated"
+      ],
+      "lists_checked": [
+       "OFAC SDN (2026-12-17)",
+       "OFAC non-SDN (2026-11-04)",
+       "UN Security Council (2026-12-18)",
+       "UK Sanctions List (2026-12-17)",
+       "Canada SEMA (2026-12-08)",
+       "EU consolidated (2026-10-23)"
+      ],
+      "match_count": 3,
+      "match_score": 1,
+      "matched": true,
+      "matches": [
+       {
+        "country": "Iran",
+        "id": "12927",
+        "list": "OFAC SDN",
+        "matched_by": "primary name",
+        "matched_name": "MAHAN AIR",
+        "name": "MAHAN AIR",
+        "programs": [
+         "NPWMD",
+         "IFSR",
+         "SDGT"
+        ],
+        "score": 1,
+        "type": "entity"
+       },
+       {
+        "id": "Schedule 1, Part 1, item 149",
+        "list": "Canada SEMA",
+        "listed": "2016-02-05",
+        "matched_by": "primary name",
+        "matched_name": "Mahan Air",
+        "name": "Mahan Air",
+        "programs": [
+         "Iran"
+        ],
+        "score": 1,
+        "type": "entity"
+       },
+       {
+        "id": "EU.12240.1",
+        "list": "EU consolidated",
+        "matched_by": "alias",
+        "matched_name": "Mahan Air",
+        "name": "Mahan Air",
+        "score": 1,
+        "type": "entity"
+       }
+      ],
+      "name": "Mahan Air",
+      "screened_at": "2026-12-18T15:59:50Z"
+     }
+    }
+   ],
+   "signal_hash": "0xeefaae3e5ba14c6506ed62517eab285f83d1b6063be2c1486bff52e98bfe8b86",
+   "receipt": {
+    "receipt_hash": "0x0848f60bf72822f8f7b4da091ededcc6d977a25a9b2b8cad8a17098180484445",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6481",
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 219,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797609591
+   }
+  }
+ },
+ {
+  "at": "2026-12-18T16:04:38Z",
+  "slug": "official-sanctions-check",
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "request": "Is the Russian bank Sberbank on the OFAC SDN list? Screen it before we open the account.",
+  "result": {
+   "answer": {
+    "name": "Sberbank",
+    "matched": true,
+    "matches": [
+     "JOINT STOCK COMPANY SBERBANK (OFAC SDN; entity; UKRAINE-EO13662, RUSSIA-EO14024; id 18715)",
+     "Sberbank (EU consolidated; entity; id EU.8537.32)",
+     "JOINT STOCK COMPANY SBERBANK (OFAC non-SDN; entity; UKRAINE-EO13662, RUSSIA-EO14024; id 18715)",
+     "Sberbank (Canada SEMA; entity; Russia; id Schedule 1, Part 2, item 74)"
+    ],
+    "lists": [
+     "OFAC SDN",
+     "OFAC non-SDN",
+     "UN Security Council",
+     "UK Sanctions List",
+     "Canada SEMA",
+     "EU consolidated"
+    ],
+    "match_score": 1
+   },
+   "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+   "miner": "Official sanctions lists check (OFAC, UN, UK, Canada, EU), compact answer (id 6482)",
+   "result_shape": "intent",
+   "field_status": {
+    "name": "ok",
+    "matched": "ok",
+    "matches": "ok",
+    "lists": "ok",
+    "match_score": "ok"
+   },
+   "cost_usd": 0.01,
+   "payments": [
+    {
+     "miner": "official-sanctions-check",
+     "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+     "amount_uusdc": 10000,
+     "receipt_hash": "0x2bb1a76c83bf847d1683b86001df7804cbc36633851bfc351ec77d612381b610",
+     "signal_hash": "0x7323ac362b5f7098e416c8d36c9d3c934ba310740c5cd6951f57fe60d1b0784c",
+     "raw_result": {
+      "answer": "Listed: \"Sberbank\" matches JOINT STOCK COMPANY SBERBANK (OFAC SDN; entity; UKRAINE-EO13662, RUSSIA-EO14024; id 18715) and 3 more listed entries.",
+      "lists": [
+       "OFAC SDN",
+       "OFAC non-SDN",
+       "UN Security Council",
+       "UK Sanctions List",
+       "Canada SEMA",
+       "EU consolidated"
+      ],
+      "match_score": 1,
+      "matched": true,
+      "matches": [
+       "JOINT STOCK COMPANY SBERBANK (OFAC SDN; entity; UKRAINE-EO13662, RUSSIA-EO14024; id 18715)",
+       "Sberbank (EU consolidated; entity; id EU.8537.32)",
+       "JOINT STOCK COMPANY SBERBANK (OFAC non-SDN; entity; UKRAINE-EO13662, RUSSIA-EO14024; id 18715)",
+       "Sberbank (Canada SEMA; entity; Russia; id Schedule 1, Part 2, item 74)"
+      ],
+      "name": "Sberbank"
+     }
+    }
+   ],
+   "signal_hash": "0x7323ac362b5f7098e416c8d36c9d3c934ba310740c5cd6951f57fe60d1b0784c",
+   "receipt": {
+    "receipt_hash": "0x2bb1a76c83bf847d1683b86001df7804cbc36633851bfc351ec77d612381b610",
+    "rail": "escrow",
+    "payer": "0x943c429cdb98c53151f81f4c81c842da1fd504e5",
+    "miner": "6482",
+    "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+    "amount_uusdc": "10000",
+    "epoch_id": 219,
+    "settlement": "epoch",
+    "chain": "telegraph",
+    "timestamp": 1797609886
+   }
+  }
  }
 ]
