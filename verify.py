@@ -43,8 +43,9 @@ def main():
     # 2. the services' own copy of each descriptor is the same file
     for m in manifest:
         a = (ROOT / "descriptors" / f"{m['slug']}.yaml").read_bytes()
-        b = (ROOT / "services" / "public" / "d" / f"{m['slug']}.yaml").read_bytes()
-        check(f"services/public/d/{m['slug']}.yaml equals descriptors/", a == b)
+        own = ROOT / "services" / m["slug"] / "public" / "d" / f"{m['slug']}.yaml"
+        path = own if own.exists() else ROOT / "services" / "public" / "d" / f"{m['slug']}.yaml"
+        check(f"{path.relative_to(ROOT)} equals descriptors/", a == path.read_bytes())
 
     # 3. the evaluation cards hold no row text and the node-state file matches its parts
     state = json.loads((ROOT / "eval-pool" / "node-state.json").read_text())
@@ -64,7 +65,10 @@ def main():
     # 5. the node holds the registrations and the same descriptor hashes
     for r in regs:
         m = get(f"/api/miners/{r['id']}")["miner"]
-        check(f"registration {r['id']} {r['slug']}: node hash equals the manifest and the miner is active", m["yaml_hash"] == r["yaml_hash"] and m["activation_status"] == "active", m["activation_status"])
+        if r.get("status") == "active":
+            check(f"registration {r['id']} {r['slug']}: node hash equals the manifest and the miner is active", m["yaml_hash"] == r["yaml_hash"] and m["activation_status"] == "active", m["activation_status"])
+        else:
+            check(f"registration {r['id']} {r['slug']}: node hash equals the manifest (state {m['activation_status']}, recorded as {r.get('status')})", m["yaml_hash"] == r["yaml_hash"], m["activation_status"])
         h = hashlib.sha256(urllib.request.urlopen(urllib.request.Request(m["yaml_url"], headers={"User-Agent": "curl/8.5.0"}), timeout=60).read()).hexdigest()
         check(f"  served descriptor {m['yaml_url'].rsplit('/', 1)[-1]} equals the registered hash", h == m["yaml_hash"])
 

@@ -17,4 +17,4 @@ One real request per service through Telegraph MCP (`telegraph_ask_miner`, escro
 | 2026-12-18 03:30:37 | google-news-headlines | NEWS_SEARCH_GENERAL | What is the latest news on the James Webb Space Telescope? | 0.01 USD | `0xfd86a5b175cb486f...` | 215 |
 | 2026-12-18 03:31:06 | code-review-static-scan | CODE_REVIEW_GENERAL | Review this Python function for bugs: (code in the log) | 0.01 USD | `0x6d29ff9b656d2648...` | 215 |
 
-12 of 12 services answered with a receipt. The full answers, receipts and signal hashes are in [mcp-receipts.json](mcp-receipts.json): each `receipt_hash` is the node's own receipt for the payment (0.01 USD each, 0.12 USD in total).
+12 of 13 services answered with a receipt. The full answers, receipts and signal hashes are in [mcp-receipts.json](mcp-receipts.json): each `receipt_hash` is the node's own receipt for the payment (0.01 USD each, 0.12 USD in total).

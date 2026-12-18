@@ -1,0 +1,10 @@
+{
+  "name": "official-sanctions-screen",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sanctions screening against the official OFAC, UN, UK, Canada and EU lists for Telegraph SANCTIONS_SCREENING_MATCH_GENERAL.",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/" }
+}

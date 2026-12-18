@@ -130,5 +130,16 @@
   "intents": [
    "CODE_REVIEW_GENERAL"
   ]
+ },
+ {
+  "intent": "SANCTIONS_SCREENING_MATCH_GENERAL",
+  "slug": "official-sanctions-screen",
+  "route": "screen",
+  "sha256": "7497e8993f228fa62ac6df2e0dd217f4e0b84b477af71fafd91b30f7d3db2aba",
+  "fee_address": "0x8b224783fe5b3c52b7db0cb9b1754f8812b75287",
+  "min_price_usdc": 10000,
+  "intents": [
+   "SANCTIONS_SCREENING_MATCH_GENERAL"
+  ]
  }
 ]

@@ -1,0 +1,13 @@
+{
+  "regions": ["syd1"],
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "data/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/:route*", "destination": "/api/index?route=:route*" }
+  ]
+}

@@ -27,6 +27,7 @@ ASKS = {
     "wikidata-company-profile": ("B2B_IDENTITY_ENRICHMENT_GENERAL", "Give me the company profile for adyen.com: headquarters, industry and employees."),
     "google-news-headlines": ("NEWS_SEARCH_GENERAL", "What is the latest news on the James Webb Space Telescope?"),
     "code-review-static-scan": ("CODE_REVIEW_GENERAL", "Review this Python function for bugs:\n\ndef paginate(items, page, size):\n    start = page * size\n    return items[start:start + size]\n\ndef average(xs):\n    return sum(xs) / len(xs)"),
+    "official-sanctions-screen": ("SANCTIONS_SCREENING_MATCH_GENERAL", "Is the carrier Mahan Air on the OFAC SDN list? Screen it before we pay the freight invoice."),
 }
 
 

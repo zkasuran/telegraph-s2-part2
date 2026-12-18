@@ -1,0 +1,46 @@
+# Fresh queries written for this check (2026-12-18). Not taken from the evaluation pool or from any scorer.
+# listed organisations
+VTB Bank
+Gazprom Neft
+Wagner Group
+Hamas
+Hezbollah
+Islamic Revolutionary Guard Corps
+Rosneft
+Lazarus Group
+Aeroflot
+Novatek
+Transneft
+Huawei Technologies Co., Ltd.
+# listed people
+Kim Jong Un
+Alexander Lukashenko
+Ramzan Kadyrov
+Evgeny Prigozhin
+Sergei Shoigu
+Mikhail Fridman
+# spelling and transliteration variants
+Vladmir Putin
+Alexandr Lukashenka
+Muammar Gadhafi
+Yevgeniy Prigozhin
+Ramzan Kadirov
+Mohamed Gaddafi
+Bashar al Assad
+# clean companies and people
+Apple Inc.
+Siemens AG
+Saudi Aramco
+Emirates NBD
+John Smith
+Maria Garcia
+Wei Zhang
+Adaeze Okonkwo
+# wallets and vessels
+TFwjPScaJRCbSWVAywE1S1WgaUgSnyYUbD
+0xd90e2f925DA726b50C4Ed8D0Fb90Ad053324F31b
+0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9
+IMO 9562233
+# other scripts
+Владимир Путин
+Сбербанк

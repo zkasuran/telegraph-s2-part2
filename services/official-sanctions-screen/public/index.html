@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Official sanctions lists screen</title>
+<style>
+:root{color-scheme:light dark}body{font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:46rem;margin:3rem auto;padding:0 1rem}
+h1{font-size:1.7rem;margin:.2rem 0}code,pre{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}pre{background:rgba(127,127,127,.12);padding:.8rem 1rem;border-radius:8px;overflow:auto}
+.lead{font-size:1.1rem}table{border-collapse:collapse;width:100%}td,th{padding:.35rem .5rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
+</style></head><body>
+<h1>Is this name on a sanctions list?</h1>
+<p class="lead">Send a person, company, vessel or wallet address. The answer says <b>Listed</b>, <b>Possible match</b> or <b>No match</b> first, then shows the entries, the lists checked and when each list was published.</p>
+<pre>GET /screen?name=Mahan%20Air
+GET /screen?name=Sberbank&amp;question=Is%20Sberbank%20on%20the%20EU%20list%3F
+GET /screen?name=0x7FF9cFad3877F21d41Da833E2F775dB0569eE3D9
+GET /screen?name=Ivan%20Petrov,%20DOB%201974,%20Cyprus</pre>
+<p>Names are matched word by word with aliases, original-script names, spelling variants and transliteration. Wallet addresses, IMO numbers and ID numbers are exact. Weak aliases and look-alikes come back as possible matches, never as matches.</p>
+<h2>Lists</h2>
+<table id="lists"><tr><th>List</th><th>Published</th><th>Entries</th></tr></table>
+<p>Read from the publishers: US Treasury OFAC, UN Security Council, UK FCDO, Global Affairs Canada and the European Commission. Name matching is not identity confirmation: check a date of birth or ID before acting.</p>
+<p><a href="/lists">/lists</a> · <a href="/health">/health</a> · <a href="https://github.com/zkasuran/telegraph-s2-part2/tree/main/services/official-sanctions-screen">Source (Apache-2.0)</a></p>
+<script>fetch('/lists').then(r=>r.json()).then(d=>{const t=document.getElementById('lists');for(const L of d.lists){const r=t.insertRow();r.insertCell().textContent=L.list;r.insertCell().textContent=L.published;r.insertCell().textContent=L.records.toLocaleString()}})</script>
+</body></html>

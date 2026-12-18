@@ -1,40 +1,41 @@
 # Telegraph Season II Part 2: miners, adapters and evaluation material
 
-Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The 12 miners were registered and the evaluation rows uploaded on 17 December. Of the adapters, 9 were registered from 17 December and 13 on 15 and 16 December. The numbers below were read from the node on 2026-12-18 08:36 UTC. `python3 verify.py` repeats the checks against the node.
+Miners, adapters and evaluation material made after round one closed (8 December 2026), for Telegraph Season II Part 2 (17 December 2026 to 1 January 2027). One wallet, `0x8b22...5287`, on the Telegraph devnode (Ethereum Sepolia testnet). Solo entry by zkasuran. The first twelve miners were registered and the evaluation rows uploaded on 17 December. The sanctions screen (official-sanctions-screen, registration 6481) was built and registered on 18 December; the node lists it as pending. Of the adapters, 11 were registered from 17 December and 13 on 15 and 16 December. The numbers below were read from the node on 2026-12-18 11:25 UTC. `python3 verify.py` repeats the checks against the node.
 
 | Track | What is here | State on the node |
 |---|---|---|
-| Miners | 12 services in `services/`, one descriptor each in `descriptors/` | 12 of 12 active, every one approved by the node's validation |
-| WASM adapters | 22 adapters, folder per registration in `wasm/` | all 22 canonical and active, rank 1 in their Intent |
+| Miners | 13 services in `services/`, one descriptor each in `descriptors/` | 12 of 13 active, 1 awaiting the node's validation (queued) |
+| WASM adapters | 24 adapters, folder per registration in `wasm/` | all 24 canonical and active, rank 1 in their Intent |
 | Evaluation pool material | 46 Intents, provenance card each in `eval-pool/cards/` | 6,834 rows held, 6,660 eligible |
 | MCP use | one real ask per service through Telegraph MCP, receipt kept | `evidence/` |
 
 ## Miners
 
-Twelve public-data services answer for twelve Telegraph Intents. Each route reads named public sources (PubMed, arXiv, ClinicalTrials.gov, openFDA, WHO GHO, Wikipedia, company registers, SEC EDGAR, GLEIF, Wikidata, the Surface Transportation Board, Google News) and answers in the Intent's own fields. Code and run instructions: [services/README.md](services/README.md). The live app is https://telegraph-answers-p2.vercel.app. The services were written on 15 and 16 December and registered at 00:20 UTC on 17 December. The company route (SEC EDGAR, GLEIF and STB branches, 6371) was rebuilt on 17 and 18 December after the node's validation: it was rejected at 2 of 5, updated twice on the same registration id and approved at 5 of 5 on 18 December at 01:00 UTC.
+Thirteen public-data services answer for nine Telegraph Intents. Each route reads named public sources (PubMed, arXiv, ClinicalTrials.gov, openFDA, WHO GHO, Wikipedia, company registers, SEC EDGAR, GLEIF, Wikidata, the Surface Transportation Board, Google News, the official sanctions lists of OFAC, the UN, the UK, Canada and the EU) and answers in the Intent's own fields. Code and run instructions: [services/README.md](services/README.md). The live app is https://telegraph-answers-p2.vercel.app. The first twelve services were written on 15 and 16 December and registered at 00:20 UTC on 17 December. The sanctions screen has its own service in `services/official-sanctions-screen/` (live at https://official-sanctions-screen.vercel.app): it screens a name or wallet against the OFAC SDN and non-SDN, UN, UK, Canada and EU lists, answers with the verdict first and shows the publication date of every list. Its README says how names are matched, how it was tested on fresh inputs and that the wallet also holds the Evaluator adapter for this Intent. The company route (SEC EDGAR, GLEIF and STB branches, 6371) was rebuilt on 17 and 18 December after the node's validation: it was rejected at 2 of 5, updated twice on the same registration id and approved at 5 of 5 on 18 December at 01:00 UTC.
 
 | Registration | Service | Intent | Node validation | Latest epoch score (rank among miners of the Intent) | Descriptor SHA-256 |
 |---|---|---|---|---|---|
-| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 217: 0.9747 (rank 8 of 25 scored) | `299dbaf31f9c4139...` |
-| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 217: 0.9989 (rank 1 of 25 scored) | `1c6dec53939e5331...` |
-| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 216: 0.9999 (rank 3 of 21 scored) | `14214d9de545c513...` |
-| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 216: 0.9999 (rank 2 of 21 scored) | `73ff11fbb183d4be...` |
-| 6367 | [wikipedia-fact-check](descriptors/wikipedia-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8583 (rank 2 of 21 scored) | `bdbab692a921d922...` |
-| 6368 | [pubmed-fact-check](descriptors/pubmed-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8974 (rank 1 of 21 scored) | `a8e9ae909a7218ea...` |
-| 6369 | [wikipedia-question-answering](descriptors/wikipedia-question-answering.yaml) | QUESTION_ANSWERING_GENERAL | approved 5 of 5, active | epoch 216: 0.7465 (rank 3 of 12 scored) | `85067057f1b2cada...` |
-| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 216: 0.9255 (rank 10 of 13 scored) | `256ec2190e74293c...` |
-| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 216: 0.9751 (rank 7 of 8 scored) | `e37384140eb332d9...` |
-| 6372 | [google-news-headlines](descriptors/google-news-headlines.yaml) | NEWS_SEARCH_GENERAL | approved 4 of 5, active | epoch 217: 0.9999 (rank 6 of 23 scored) | `34ee26af7421640f...` |
-| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 216: 0.9999 (rank 1 of 21 scored) | `06461101e3fa32ba...` |
-| 6374 | [code-review-static-scan](descriptors/code-review-static-scan.yaml) | CODE_REVIEW_GENERAL | approved 4 of 5, active | epoch 216: 1 (rank 3 of 3 scored) | `71294224e9c28a48...` |
+| 6363 | [pubmed-paper-search](descriptors/pubmed-paper-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 3 of 5, active | epoch 217: 0.9747 (rank 8 of 17 scored) | `299dbaf31f9c4139...` |
+| 6364 | [arxiv-preprint-search](descriptors/arxiv-preprint-search.yaml) | ACADEMIC_SEARCH_GENERAL | approved 5 of 5, active | epoch 217: 0.9989 (rank 1 of 17 scored) | `1c6dec53939e5331...` |
+| 6365 | [clinical-trials-research](descriptors/clinical-trials-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.997 (rank 1 of 31 scored) | `14214d9de545c513...` |
+| 6366 | [fda-drug-research](descriptors/fda-drug-research.yaml) | RESEARCH_QUERY_GENERAL | approved 4 of 5, active | epoch 217: 0.9916 (rank 4 of 31 scored) | `73ff11fbb183d4be...` |
+| 6367 | [wikipedia-fact-check](descriptors/wikipedia-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8583 (rank 2 of 13 scored) | `bdbab692a921d922...` |
+| 6368 | [pubmed-fact-check](descriptors/pubmed-fact-check.yaml) | FACT_CHECK_GENERAL | approved 5 of 5, active | epoch 217: 0.8974 (rank 1 of 13 scored) | `a8e9ae909a7218ea...` |
+| 6369 | [wikipedia-question-answering](descriptors/wikipedia-question-answering.yaml) | QUESTION_ANSWERING_GENERAL | approved 5 of 5, active | epoch 218: 0.0008 (rank 10 of 16 scored) | `85067057f1b2cada...` |
+| 6370 | [european-company-registers](descriptors/european-company-registers.yaml) | CORPORATE_REGISTRY_LOOKUP_GENERAL | approved 5 of 5, active | epoch 217: 0.9993 (rank 6 of 15 scored) | `256ec2190e74293c...` |
+| 6371 | [wikidata-company-profile](descriptors/wikidata-company-profile.yaml) | B2B_IDENTITY_ENRICHMENT_GENERAL | approved 5 of 5, active | epoch 217: 0.0019 (rank 10 of 8 scored) | `e37384140eb332d9...` |
+| 6372 | [google-news-headlines](descriptors/google-news-headlines.yaml) | NEWS_SEARCH_GENERAL | approved 4 of 5, active | epoch 218: 0.0217 (rank 5 of 23 scored) | `34ee26af7421640f...` |
+| 6373 | [who-health-statistics-research](descriptors/who-health-statistics-research.yaml) | RESEARCH_QUERY_GENERAL | approved 5 of 5, active | epoch 217: 0.9713 (rank 8 of 31 scored) | `06461101e3fa32ba...` |
+| 6374 | [code-review-static-scan](descriptors/code-review-static-scan.yaml) | CODE_REVIEW_GENERAL | approved 4 of 5, active | epoch 218: 1 (rank 2 of 10 scored) | `71294224e9c28a48...` |
+| 6481 | [official-sanctions-screen](descriptors/official-sanctions-screen.yaml) | SANCTIONS_SCREENING_MATCH_GENERAL | queued, pending | not scored yet | `7497e8993f228fa6...` |
 
-Each descriptor is served byte for byte as registered (`descriptors/manifest.json` holds the SHA-256 of all twelve and the node's hash equals it). The registration and update transactions are in `evidence/registrations.json`. Scores are the node's own record of epoch 217.
+Each descriptor is served byte for byte as registered (`descriptors/manifest.json` holds the SHA-256 of all thirteen and the node's hash equals it). The registration and update transactions are in `evidence/registrations.json`. Scores are the node's own record of epoch 218.
 
 ## WASM adapters
 
-22 adapters registered after the round-one form closed (8 December 2026, 08:00 UTC) are canonical and active on the node today, each rank 1 in its Intent. 9 were registered from 17 December. 13 were registered on 15 and 16 December, ahead of the Part 2 window: 11 became canonical before 17 December and 2 on or after it. The page of each adapter and the table show both dates. The node's own decision for each adapter is saved beside its page. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
+24 adapters registered after the round-one form closed (8 December 2026, 08:00 UTC) are canonical and active on the node today, each rank 1 in its Intent. 11 were registered from 17 December. 13 were registered on 15 and 16 December, ahead of the Part 2 window: 11 became canonical before 17 December and 2 on or after it. The page of each adapter and the table show both dates. The node's own decision for each adapter is saved beside its page. Intent definitions: https://devnode.telegraphprotocol.com/engine/v1/intents.
 
-### Registered from 17 December (9)
+### Registered from 17 December (11)
 
 | Registration | Intent | Node decision | Win rate | Registered | Canonical since |
 |---|---|---|---|---|---|
@@ -47,6 +48,8 @@ Each descriptor is served byte for byte as registered (`descriptors/manifest.jso
 | [1528](wasm/DOCUMENT_AUTHENTICITY-1528/README.md) | DOCUMENT_AUTHENTICITY | first_canonical | 81.5% of 27 pairs | 2026-12-17 17:31 | 2026-12-18 00:56 |
 | [1543](wasm/CRYPTO_TRANSFER_VERIFY-1543/README.md) | CRYPTO_TRANSFER_VERIFY | first_canonical | 77.8% of 27 pairs | 2026-12-18 02:28 | 2026-12-18 06:56 |
 | [1544](wasm/DATACENTER_TELEMETRY_VERIFY-1544/README.md) | DATACENTER_TELEMETRY_VERIFY | first_canonical | 75.0% of 24 pairs | 2026-12-18 02:28 | 2026-12-18 06:40 |
+| [1552](wasm/CODE_GENERATION-1552/README.md) | CODE_GENERATION | won | 72.7% of 22 pairs | 2026-12-18 05:21 | 2026-12-18 10:03 |
+| [1554](wasm/TRANSACTION_RISK-1554/README.md) | TRANSACTION_RISK | first_canonical | 100.0% of 23 pairs | 2026-12-18 05:21 | 2026-12-18 10:25 |
 
 ### Registered on 15 and 16 December, before the window opened (13)
 
